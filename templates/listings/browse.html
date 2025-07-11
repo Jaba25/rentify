@@ -1,0 +1,457 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+{% load category_trans %}
+
+{% block title %}{% trans "Browse Listings - Rentify Georgia" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+.category-list {
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+}
+
+.category-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f3f4;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.category-item:hover {
+    background-color: #f8f9fa;
+}
+
+.category-item:last-child {
+    border-bottom: none;
+}
+
+.category-item.active {
+    background-color: #e3f2fd;
+    color: #1976d2;
+    font-weight: 500;
+}
+
+.category-item.parent-category {
+    font-weight: 500;
+    background-color: #fafafa;
+}
+
+.category-item.parent-category:hover {
+    background-color: #f0f0f0;
+}
+
+.child-categories {
+    display: none;
+    background-color: #fff;
+    border-left: 3px solid #e3f2fd;
+    margin-left: 10px;
+}
+
+.child-categories.show {
+    display: block;
+}
+
+.child-category-item {
+    padding: 10px 20px;
+    border-bottom: 1px solid #f8f9fa;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.child-category-item:hover {
+    background-color: #f8f9fa;
+}
+
+.child-category-item:last-child {
+    border-bottom: none;
+}
+
+.child-category-item.active {
+    background-color: #e8f5e8;
+    color: #2e7d32;
+    font-weight: 500;
+}
+
+.expand-icon {
+    transition: transform 0.2s ease;
+}
+
+.expand-icon.rotated {
+    transform: rotate(90deg);
+}
+
+.listing-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.listing-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.listing-image {
+    transition: transform 0.2s;
+}
+
+.listing-card:hover .listing-image {
+    transform: scale(1.05);
+}
+
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.category-count {
+    font-size: 0.85em;
+    color: #6c757d;
+    background: #f8f9fa;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function toggleParentCategory(parentSlug, element) {
+    const childContainer = element.nextElementSibling;
+    const expandIcon = element.querySelector('.expand-icon');
+    
+    if (childContainer && childContainer.classList.contains('child-categories')) {
+        childContainer.classList.toggle('show');
+        expandIcon.classList.toggle('rotated');
+    }
+}
+
+function selectCategory(categorySlug) {
+    // Set the category filter and submit the form
+    document.getElementById('categoryInput').value = categorySlug;
+    document.getElementById('filterForm').submit();
+}
+
+function selectCategoryFromDropdown(categorySlug) {
+    // Handle dropdown category selection
+    document.getElementById('categoryInput').value = categorySlug;
+    document.getElementById('filterForm').submit();
+}
+
+function clearCategoryFilter() {
+    // Clear category filter and reload
+    const url = new URL(window.location);
+    url.searchParams.delete('category');
+    url.searchParams.delete('page');
+    window.location.href = url.toString();
+}
+
+// Handle browser back/forward buttons
+window.addEventListener('popstate', function(e) {
+    location.reload();
+});
+
+// Initialize category list on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const selectedCategory = '{{ current_filters.category }}';
+    if (selectedCategory) {
+        // Find and highlight the selected category
+        const categoryItems = document.querySelectorAll('.child-category-item, .parent-category-all');
+        categoryItems.forEach(item => {
+            const onclick = item.getAttribute('onclick');
+            if (onclick && onclick.includes(selectedCategory)) {
+                item.classList.add('active');
+                
+                // If it's a child category, expand its parent
+                if (item.classList.contains('child-category-item')) {
+                    const childContainer = item.closest('.child-categories');
+                    if (childContainer) {
+                        childContainer.classList.add('show');
+                        const parentItem = childContainer.previousElementSibling;
+                        if (parentItem) {
+                            const expandIcon = parentItem.querySelector('.expand-icon');
+                            if (expandIcon) {
+                                expandIcon.classList.add('rotated');
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="bg-light py-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <h2>{% trans "Browse Listings" %}</h2>
+                <p class="text-muted">{% trans "Find the perfect rental for your needs" %}</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="{% url 'listings:create' %}" class="btn btn-primary">
+                    <i class="bi bi-plus-circle me-2"></i>{% trans "List an Item" %}
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-4">
+    <!-- Category Browsing Section -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        {% trans "Choose Category" %}
+                        {% if current_filters.category %}
+                            <button class="btn btn-outline-secondary btn-sm float-end" onclick="clearCategoryFilter()">
+                                <i class="bi bi-x me-1"></i>{% trans "Clear" %}
+                            </button>
+                        {% endif %}
+                    </h6>
+                </div>
+                <div class="card-body p-0">
+                    <div class="category-list">
+                        {% for parent in parent_categories %}
+                            <div class="category-item parent-category" onclick="toggleParentCategory('{{ parent.slug }}', this)">
+                                <span>{{ parent.name|translate_category }}</span>
+                                <div>
+                                    <span class="category-count me-2">{{ parent.get_listings_count }}</span>
+                                    <i class="bi bi-chevron-right expand-icon"></i>
+                                </div>
+                            </div>
+                            <div class="child-categories">
+                                <!-- All items in parent category -->
+                                <div class="child-category-item parent-category-all" onclick="selectCategory('{{ parent.slug }}')">
+                                    <span>{% trans "All" %} {{ parent.name|translate_category }}</span>
+                                    <span class="category-count">{{ parent.get_listings_count }}</span>
+                                </div>
+                                <!-- Child categories -->
+                                {% for child in parent.get_all_children %}
+                                    <div class="child-category-item" onclick="selectCategory('{{ child.slug }}')">
+                                        <span>{{ child.name|translate_category }}</span>
+                                        <span class="category-count">{{ child.get_listings_count }}</span>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <!-- Search and Filters -->
+            <div class="card mb-3">
+                <div class="card-body">
+                    <form method="get" class="row g-3" id="filterForm">
+                        <!-- Search -->
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" name="search" placeholder="{% trans 'Search listings...' %}" 
+                                   value="{{ current_filters.search }}">
+                        </div>
+                        
+                        <!-- Category Filter (Hidden - controlled by category list) -->
+                        <input type="hidden" name="category" id="categoryInput" value="{{ current_filters.category }}">
+                        
+                        <!-- Location Filter -->
+                        <div class="col-md-3">
+                            <input type="text" class="form-control" name="location" placeholder="{% trans 'City...' %}" 
+                                   value="{{ current_filters.location }}">
+                        </div>
+                        
+                        <!-- Search Button -->
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-search me-2"></i>{% trans "Search" %}
+                            </button>
+                        </div>
+                        
+                        <!-- Price Range -->
+                        <div class="col-md-4">
+                            <input type="number" class="form-control" name="min_price" placeholder="{% trans 'Min price (₾)' %}" 
+                                   value="{{ current_filters.min_price }}">
+                        </div>
+                        <div class="col-md-4">
+                            <input type="number" class="form-control" name="max_price" placeholder="{% trans 'Max price (₾)' %}" 
+                                   value="{{ current_filters.max_price }}">
+                        </div>
+                        
+                        <!-- Sort -->
+                        <div class="col-md-4">
+                            <select name="sort" class="form-select" onchange="this.form.submit()">
+                                <option value="newest" {% if current_filters.sort == 'newest' %}selected{% endif %}>{% trans "Newest First" %}</option>
+                                <option value="price_low" {% if current_filters.sort == 'price_low' %}selected{% endif %}>{% trans "Price: Low to High" %}</option>
+                                <option value="price_high" {% if current_filters.sort == 'price_high' %}selected{% endif %}>{% trans "Price: High to Low" %}</option>
+                                <option value="popular" {% if current_filters.sort == 'popular' %}selected{% endif %}>{% trans "Most Popular" %}</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Current Filter Display -->
+            {% if current_filters.category or current_filters.search or current_filters.location %}
+                <div class="mb-3">
+                    <small class="text-muted">{% trans "Filters:" %} </small>
+                    {% if current_filters.category %}
+                        {% for category in categories %}
+                            {% if category.slug == current_filters.category %}
+                                <span class="badge bg-primary me-1">{{ category.name|translate_category }}</span>
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
+                    {% if current_filters.search %}
+                        <span class="badge bg-secondary me-1">{% trans "Search:" %} "{{ current_filters.search }}"</span>
+                    {% endif %}
+                    {% if current_filters.location %}
+                        <span class="badge bg-info me-1">{% trans "Location:" %} {{ current_filters.location }}</span>
+                    {% endif %}
+                </div>
+            {% endif %}
+            
+            <!-- Results Count -->
+            <div class="mb-3">
+                <p class="text-muted mb-0">
+                    {% if page_obj %}
+                        {% trans "Showing" %} {{ page_obj.start_index }}-{{ page_obj.end_index }} {% trans "of" %} {{ page_obj.paginator.count }} {% trans "results" %}
+                    {% else %}
+                        {% with total=listings|length %}
+                            {% trans "Showing" %} {{ total }} {% if total == 1 %}{% trans "result" %}{% else %}{% trans "results" %}{% endif %}
+                        {% endwith %}
+                    {% endif %}
+                </p>
+            </div>
+            
+            <!-- Listings Grid -->
+            {% if listings %}
+                <div class="row">
+                    {% for listing in listings %}
+                        <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
+                            <div class="card listing-card h-100">
+                                <div class="position-relative">
+                            {% if listing.images.first %}
+                                <img src="{{ listing.images.first.image.url }}" class="card-img-top listing-image" 
+                                     alt="{{ listing.title }}" style="height: 200px; object-fit: cover;">
+                            {% else %}
+                                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" 
+                                     style="height: 200px;">
+                                    <i class="bi bi-image text-muted" style="font-size: 3rem;"></i>
+                                </div>
+                            {% endif %}
+                            
+                            {% if listing.is_featured %}
+                                <span class="badge bg-warning position-absolute top-0 start-0 m-2">
+                                    <i class="bi bi-star-fill"></i> {% trans "Featured" %}
+                                </span>
+                            {% endif %}
+                            
+                            <span class="badge bg-success position-absolute top-0 end-0 m-2">
+                                ₾{{ listing.price_per_day }}/{% trans "day" %}
+                            </span>
+                        </div>
+                        
+                        <div class="card-body d-flex flex-column">
+                            <h6 class="card-title">{{ listing.title|truncatechars:50 }}</h6>
+                            <p class="card-text text-muted small">
+                                <i class="bi bi-geo-alt"></i> {{ listing.city }}
+                                <span class="ms-2">
+                                    <i class="bi bi-tag"></i> {{ listing.category.name|translate_category }}
+                                </span>
+                            </p>
+                            <p class="card-text flex-grow-1">{{ listing.description|truncatechars:80 }}</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <div class="small text-muted">
+                                    {% if listing.average_rating > 0 %}
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        {{ listing.average_rating }} ({{ listing.total_reviews }})
+                                    {% else %}
+                                        <span class="text-muted">{% trans "No reviews yet" %}</span>
+                                    {% endif %}
+                                </div>
+                                <a href="{{ listing.get_absolute_url }}" class="btn btn-primary btn-sm">
+                                    {% trans "View Details" %}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if page_obj and page_obj.paginator.num_pages > 1 %}
+            <nav aria-label="Listings pagination">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?{% for key, value in current_filters.items %}{% if value %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}">
+                                {% trans "Previous" %}
+                            </a>
+                        </li>
+                    {% endif %}
+                    
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                            <li class="page-item active">
+                                <span class="page-link">{{ num }}</span>
+                            </li>
+                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                            <li class="page-item">
+                                <a class="page-link" href="?{% for key, value in current_filters.items %}{% if value %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ num }}">
+                                    {{ num }}
+                                </a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?{% for key, value in current_filters.items %}{% if value %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}">
+                                {% trans "Next" %}
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+    {% else %}
+        <!-- No Results -->
+        <div class="text-center py-5">
+            <i class="bi bi-search text-muted mb-3" style="font-size: 4rem;"></i>
+            <h4>{% trans "No listings found" %}</h4>
+            <p class="text-muted">{% trans "Try adjusting your search criteria or" %} 
+                <a href="{% url 'listings:browse' %}">{% trans "browse all listings" %}</a>
+            </p>
+            {% if user.is_authenticated %}
+                <a href="{% url 'listings:create' %}" class="btn btn-primary mt-3">
+                    <i class="bi bi-plus-circle me-2"></i>{% trans "List the First Item" %}
+                </a>
+            {% endif %}
+        </div>
+    {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %} 

@@ -1,0 +1,289 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load category_trans %}
+
+{% block title %}{{ category.name|translate_category }} - Rentify Georgia{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <!-- Category Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'listings:browse' %}">Browse</a></li>
+                    {% if category.parent %}
+                        <li class="breadcrumb-item"><a href="{% url 'listings:category' category.parent.slug %}">{{ category.parent.name|translate_category }}</a></li>
+                    {% endif %}
+                    <li class="breadcrumb-item active">{{ category.name|translate_category }}</li>
+                </ol>
+            </nav>
+            
+            <div class="d-flex align-items-center mb-3">
+                <div class="me-3">
+                    <i class="{{ category.icon }} text-primary" style="font-size: 3rem;"></i>
+                </div>
+                <div>
+                    <h1 class="mb-1">{{ category.name|translate_category }}</h1>
+                    <p class="text-muted mb-0">{{ category.description }}</p>
+                </div>
+            </div>
+            
+            <!-- Subcategories -->
+            {% if subcategories %}
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Subcategories</h5>
+                        <div class="row">
+                            {% for subcategory in subcategories %}
+                                <div class="col-md-3 col-sm-6 mb-2">
+                                    <a href="{% url 'listings:category' subcategory.slug %}" 
+                                       class="btn btn-outline-primary btn-sm w-100">
+                                        <i class="{{ subcategory.icon }} me-1"></i>
+                                        {{ subcategory.name|translate_category }}
+                                    </a>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Filters and Sorting -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <form method="get" class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Search</label>
+                            <input type="text" class="form-control" name="search" 
+                                   value="{{ request.GET.search }}" placeholder="Search in {{ category.name|translate_category }}...">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Location</label>
+                            <input type="text" class="form-control" name="location" 
+                                   value="{{ request.GET.location }}" placeholder="City">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Min Price</label>
+                            <input type="number" class="form-control" name="min_price" 
+                                   value="{{ request.GET.min_price }}" placeholder="₾0">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Max Price</label>
+                            <input type="number" class="form-control" name="max_price" 
+                                   value="{{ request.GET.max_price }}" placeholder="₾999">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Sort By</label>
+                            <select class="form-select" name="sort">
+                                <option value="newest" {% if request.GET.sort == 'newest' %}selected{% endif %}>Newest</option>
+                                <option value="price_low" {% if request.GET.sort == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+                                <option value="price_high" {% if request.GET.sort == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+                                <option value="popular" {% if request.GET.sort == 'popular' %}selected{% endif %}>Most Popular</option>
+                            </select>
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="submit" class="btn btn-primary w-100">Filter</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Summary -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="mb-0">
+                        {{ page_obj.paginator.count }} item{{ page_obj.paginator.count|pluralize }} found
+                        {% if request.GET.search %}for "{{ request.GET.search }}"{% endif %}
+                    </h5>
+                </div>
+                <div>
+                    {% if page_obj.has_other_pages %}
+                        <span class="text-muted">
+                            Showing {{ page_obj.start_index }}-{{ page_obj.end_index }} of {{ page_obj.paginator.count }}
+                        </span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Listings Grid -->
+    {% if listings %}
+        <div class="row">
+            {% for listing in listings %}
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card listing-card h-100">
+                        <div class="position-relative">
+                            {% if listing.images.first %}
+                                <img src="{{ listing.images.first.image.url }}" 
+                                     class="card-img-top" 
+                                     style="height: 250px; object-fit: cover;"
+                                     alt="{{ listing.title }}">
+                            {% else %}
+                                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" 
+                                     style="height: 250px;">
+                                    <i class="bi bi-image text-muted" style="font-size: 3rem;"></i>
+                                </div>
+                            {% endif %}
+                            
+                            <!-- Status Badge -->
+                            {% if listing.is_featured %}
+                                <span class="badge bg-warning position-absolute top-0 start-0 m-2">
+                                    <i class="bi bi-star-fill"></i> Featured
+                                </span>
+                            {% endif %}
+                            
+                            <!-- Delivery Badge -->
+                            {% if listing.delivery_option != 'pickup' %}
+                                <span class="badge bg-success position-absolute top-0 end-0 m-2">
+                                    <i class="bi bi-truck"></i> Delivery
+                                </span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="card-body d-flex flex-column">
+                            <h6 class="card-title">{{ listing.title|truncatechars:50 }}</h6>
+                            
+                            <div class="row text-center mb-3">
+                                <div class="col-4">
+                                    <div class="text-primary">
+                                        <i class="bi bi-currency-dollar"></i>
+                                    </div>
+                                    <small class="text-muted">₾{{ listing.price_per_day }}/day</small>
+                                </div>
+                                <div class="col-4">
+                                    <div class="text-warning">
+                                        <i class="bi bi-star"></i>
+                                    </div>
+                                    <small class="text-muted">
+                                        {% if listing.average_rating > 0 %}
+                                            {{ listing.average_rating }}
+                                        {% else %}
+                                            No rating
+                                        {% endif %}
+                                    </small>
+                                </div>
+                                <div class="col-4">
+                                    <div class="text-info">
+                                        <i class="bi bi-eye"></i>
+                                    </div>
+                                    <small class="text-muted">{{ listing.views }} view{{ listing.views|pluralize }}</small>
+                                </div>
+                            </div>
+                            
+                            <p class="card-text small text-muted mb-2">
+                                <i class="bi bi-geo-alt"></i> {{ listing.city }}
+                                <span class="ms-2">
+                                    <i class="bi bi-clock"></i> {{ listing.min_rental_days }}-{{ listing.max_rental_days }} days
+                                </span>
+                            </p>
+                            
+                            <p class="card-text flex-grow-1">{{ listing.description|truncatechars:100 }}</p>
+                            
+                            <div class="mt-auto">
+                                <a href="{{ listing.get_absolute_url }}" class="btn btn-primary w-100">
+                                    <i class="bi bi-eye me-1"></i>View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+            <nav aria-label="Category listings pagination" class="mt-5">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                                Previous
+                            </a>
+                        </li>
+                    {% endif %}
+                    
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                            <li class="page-item active">
+                                <span class="page-link">{{ num }}</span>
+                            </li>
+                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ num }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">{{ num }}</a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.next_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                                Next
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+    {% else %}
+        <!-- Empty State -->
+        <div class="text-center py-5">
+            <div class="mb-4">
+                <i class="{{ category.icon }} text-muted" style="font-size: 5rem;"></i>
+            </div>
+            <h4>No items found in {{ category.name|translate_category }}</h4>
+            <p class="text-muted mb-4">
+                {% if request.GET.search or request.GET.location or request.GET.min_price or request.GET.max_price %}
+                    Try adjusting your search filters or browse other categories.
+                {% else %}
+                    Be the first to list an item in this category!
+                {% endif %}
+            </p>
+            
+            <div class="d-flex gap-2 justify-content-center">
+                <a href="{% url 'listings:browse' %}" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-left me-1"></i>Browse All Items
+                </a>
+                <a href="{% url 'listings:create' %}" class="btn btn-primary">
+                    <i class="bi bi-plus-circle me-1"></i>List Your Item
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+{% block extra_css %}
+<style>
+.listing-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.listing-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    content: ">";
+}
+
+.card {
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+</style>
+{% endblock %}
+{% endblock %} 

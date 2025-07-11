@@ -1,0 +1,512 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load category_trans %}
+
+{% block title %}{{ listing.title }} - Rentify Georgia{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <!-- Listing Images -->
+            <div class="mb-4">
+                {% if listing.images.all %}
+                    <!-- Main Image Display -->
+                    <div class="position-relative">
+                        <div id="listingCarousel" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-inner rounded shadow">
+                                {% for image in listing.images.all %}
+                                    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                        <img src="{{ image.image.url }}" 
+                                             class="d-block w-100 listing-main-image" 
+                                             alt="{{ image.caption|default:listing.title }}"
+                                             style="height: 450px; object-fit: cover; cursor: pointer;"
+                                             data-bs-toggle="modal" 
+                                             data-bs-target="#imageModal"
+                                             data-image-url="{{ image.image.url }}">
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            {% if listing.images.count > 1 %}
+                                <button class="carousel-control-prev" type="button" data-bs-target="#listingCarousel" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon carousel-control-shadow"></span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#listingCarousel" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon carousel-control-shadow"></span>
+                                </button>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Image Counter -->
+                        {% if listing.images.count > 1 %}
+                            <div class="position-absolute top-0 end-0 m-3">
+                                <span class="badge bg-dark bg-opacity-75 px-3 py-2">
+                                    <i class="bi bi-images me-1"></i>
+                                    <span id="currentImage">1</span> / {{ listing.images.count }}
+                                </span>
+                            </div>
+                        {% endif %}
+                        
+                        <!-- View All Images Button -->
+                        {% if listing.images.count > 1 %}
+                            <div class="position-absolute bottom-0 end-0 m-3">
+                                <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#allImagesModal">
+                                    <i class="bi bi-grid-3x3-gap me-1"></i>View All ({{ listing.images.count }})
+                                </button>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Image Thumbnails -->
+                    {% if listing.images.count > 1 %}
+                        <div class="mt-3">
+                            <div class="row g-2">
+                                {% for image in listing.images.all %}
+                                    <div class="col-2">
+                                        <img src="{{ image.image.url }}" 
+                                             class="img-fluid rounded thumbnail-image {% if forloop.first %}active{% endif %}" 
+                                             style="height: 60px; width: 100%; object-fit: cover; cursor: pointer; border: 2px solid transparent;"
+                                             onclick="goToSlide({{ forloop.counter0 }})"
+                                             data-slide="{{ forloop.counter0 }}">
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <div class="bg-light d-flex align-items-center justify-content-center rounded shadow-sm" 
+                         style="height: 450px;">
+                        <div class="text-center text-muted">
+                            <i class="bi bi-image" style="font-size: 4rem;"></i>
+                            <p class="mt-2 mb-0">No images available</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Listing Details -->
+            <div class="mb-4">
+                <h1>{{ listing.title }}</h1>
+                <div class="d-flex align-items-center mb-3">
+                    <span class="badge bg-primary me-2">{{ listing.category.name|translate_category }}</span>
+                    <span class="text-muted">
+                        <i class="bi bi-geo-alt"></i> {{ listing.city }}
+                    </span>
+                    <span class="ms-auto">
+                        {% if listing.average_rating > 0 %}
+                            <i class="bi bi-star-fill text-warning"></i>
+                            {{ listing.average_rating }} ({{ listing.total_reviews }} review{{ listing.total_reviews|pluralize }})
+                        {% else %}
+                            <span class="text-muted">No reviews yet</span>
+                        {% endif %}
+                    </span>
+                </div>
+                
+                <p class="lead">{{ listing.description }}</p>
+            </div>
+
+            <!-- Item Specifications -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Item Details</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Condition:</strong> {{ listing.get_condition_display }}</p>
+                            {% if listing.brand %}
+                                <p><strong>Brand:</strong> {{ listing.brand }}</p>
+                            {% endif %}
+                            {% if listing.model %}
+                                <p><strong>Model:</strong> {{ listing.model }}</p>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            {% if listing.year %}
+                                <p><strong>Year:</strong> {{ listing.year }}</p>
+                            {% endif %}
+                            <p><strong>Delivery:</strong> {{ listing.get_delivery_option_display }}</p>
+                            <p><strong>Min Rental:</strong> {{ listing.min_rental_days }} day{{ listing.min_rental_days|pluralize }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rules and Policies -->
+            {% if listing.rules or listing.damage_policy %}
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Rules & Policies</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if listing.rules %}
+                            <h6>Usage Rules:</h6>
+                            <p>{{ listing.rules|linebreaks }}</p>
+                        {% endif %}
+                        {% if listing.damage_policy %}
+                            <h6>Damage Policy:</h6>
+                            <p>{{ listing.damage_policy|linebreaks }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Reviews -->
+            {% if reviews %}
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Reviews</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for review in reviews %}
+                            <div class="border-bottom pb-3 mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <strong>{{ review.reviewer.first_name|default:review.reviewer.username }}</strong>
+                                    <div class="ms-2">
+                                        {% for i in "12345" %}
+                                            {% if forloop.counter <= review.rating %}
+                                                <i class="bi bi-star-fill text-warning"></i>
+                                            {% else %}
+                                                <i class="bi bi-star text-muted"></i>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                    <span class="text-muted ms-auto">{{ review.created_at|date:"M d, Y" }}</span>
+                                </div>
+                                <p>{{ review.comment }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Pricing Card -->
+            <div class="card mb-4 sticky-top pricing-card" style="top: 20px; z-index: 10;">
+                <div class="card-body">
+                    <h4 class="text-center mb-3">
+                        ₾{{ listing.price_per_day }}<small class="text-muted">/day</small>
+                    </h4>
+                    
+                    {% if listing.price_per_week %}
+                        <p class="text-center text-muted">
+                            ₾{{ listing.price_per_week }}/week
+                        </p>
+                    {% endif %}
+
+                    {% if listing.security_deposit > 0 %}
+                        <p class="text-center">
+                            <small class="text-muted">+ ₾{{ listing.security_deposit }} security deposit</small>
+                        </p>
+                    {% endif %}
+
+                    <div class="d-grid gap-2">
+                        {% if user.is_authenticated %}
+                            {% if user != listing.owner %}
+                                <a href="{% url 'bookings:create' listing.slug %}" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-calendar-check"></i> Book Now
+                                </a>
+                                <a href="{% url 'core:message_owner' listing.slug %}" class="btn btn-outline-primary">
+                                    <i class="bi bi-chat-dots"></i> Message Owner
+                                </a>
+                            {% else %}
+                                <a href="{% url 'listings:edit' listing.slug %}" class="btn btn-warning">
+                                    <i class="bi bi-pencil"></i> Edit Listing
+                                </a>
+                            {% endif %}
+                        {% else %}
+                            <a href="{% url 'users:login' %}?next={{ request.path }}" class="btn btn-primary btn-lg">
+                                Login to Book
+                            </a>
+                        {% endif %}
+                    </div>
+
+                    <!-- Owner Info -->
+                    <div class="border-top pt-3 mt-3">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" 
+                                 style="width: 50px; height: 50px;">
+                                <i class="bi bi-person text-white"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">{{ listing.owner.first_name|default:listing.owner.username }}</h6>
+                                <small class="text-muted">Owner since {{ listing.owner.date_joined|date:"Y" }}</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Options -->
+                    {% if listing.delivery_option != 'pickup' %}
+                        <div class="border-top pt-3 mt-3">
+                            <h6><i class="bi bi-truck"></i> Delivery Available</h6>
+                            {% if listing.delivery_fee > 0 %}
+                                <p class="small text-muted">Delivery fee: ₾{{ listing.delivery_fee }}</p>
+                            {% else %}
+                                <p class="small text-success">Free delivery!</p>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Similar Listings -->
+            {% if similar_listings %}
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">Similar Items</h6>
+                    </div>
+                    <div class="card-body">
+                        {% for similar in similar_listings %}
+                            <div class="d-flex mb-3">
+                                {% if similar.images.first %}
+                                    <img src="{{ similar.images.first.image.url }}" 
+                                         class="rounded me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                {% else %}
+                                    <div class="bg-light rounded me-3 d-flex align-items-center justify-content-center" 
+                                         style="width: 60px; height: 60px;">
+                                        <i class="bi bi-image text-muted"></i>
+                                    </div>
+                                {% endif %}
+                                <div class="flex-grow-1">
+                                    <h6 class="small mb-1">
+                                        <a href="{{ similar.get_absolute_url }}" class="text-decoration-none">
+                                            {{ similar.title|truncatechars:40 }}
+                                        </a>
+                                    </h6>
+                                    <p class="small text-muted mb-0">₾{{ similar.price_per_day }}/day</p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Image Modal -->
+<div class="modal fade" id="imageModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ listing.title }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center p-0">
+                <img id="modalImage" src="" class="img-fluid" style="max-height: 70vh;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- All Images Modal -->
+{% if listing.images.count > 1 %}
+<div class="modal fade" id="allImagesModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">All Images - {{ listing.title }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    {% for image in listing.images.all %}
+                        <div class="col-md-6 col-lg-4">
+                            <img src="{{ image.image.url }}" 
+                                 class="img-fluid rounded shadow-sm" 
+                                 style="width: 100%; height: 200px; object-fit: cover; cursor: pointer;"
+                                 onclick="showImageInModal('{{ image.image.url }}')"
+                                 alt="{{ image.caption|default:listing.title }}">
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% block extra_css %}
+<style>
+/* Responsive image sizing */
+@media (max-width: 768px) {
+    .listing-main-image {
+        height: 300px !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .listing-main-image {
+        height: 250px !important;
+    }
+}
+
+/* Thumbnail styling */
+.thumbnail-image {
+    transition: all 0.2s ease;
+}
+
+.thumbnail-image:hover {
+    transform: scale(1.05);
+    border-color: #0d6efd !important;
+}
+
+.thumbnail-image.active {
+    border-color: #0d6efd !important;
+    box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.25);
+}
+
+/* Image counter styling */
+.position-absolute .badge {
+    backdrop-filter: blur(10px);
+}
+
+/* Carousel controls enhancement */
+.carousel-control-prev,
+.carousel-control-next {
+    width: 5%;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    width: 30px;
+    height: 30px;
+}
+
+.carousel-control-shadow {
+    filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.5));
+}
+
+/* Modal image styling */
+#modalImage {
+    border-radius: 8px;
+}
+
+/* Card improvements */
+.card {
+    border: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Sticky sidebar adjustment */
+@media (min-width: 992px) {
+    .sticky-top {
+        top: 20px !important;
+        z-index: 10;
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+    }
+}
+
+/* Prevent sticky overlap issues */
+.sticky-top.card {
+    transition: all 0.3s ease;
+}
+
+.sticky-top.card:focus-within {
+    transform: translateY(5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+/* Ensure proper spacing and prevent overlap */
+@media (max-width: 991px) {
+    .sticky-top {
+        position: relative !important;
+        top: auto !important;
+    }
+}
+
+/* Pricing card specific styling */
+.pricing-card {
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+.pricing-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+/* Prevent content overlap when sticky card is active */
+@media (min-width: 992px) {
+    .pricing-card.sticky-top {
+        margin-right: 15px;
+    }
+    
+    /* Ensure owner info and other elements have proper spacing */
+    .pricing-card .border-top {
+        margin-top: 1rem !important;
+        padding-top: 1rem !important;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Image carousel functionality
+let currentSlide = 0;
+const totalSlides = {{ listing.images.count|default:0 }};
+
+// Go to specific slide
+function goToSlide(slideIndex) {
+    currentSlide = slideIndex;
+    
+    // Update carousel
+    const carousel = bootstrap.Carousel.getOrCreateInstance(document.getElementById('listingCarousel'));
+    carousel.to(slideIndex);
+    
+    // Update thumbnail active state
+    document.querySelectorAll('.thumbnail-image').forEach((img, index) => {
+        if (index === slideIndex) {
+            img.classList.add('active');
+        } else {
+            img.classList.remove('active');
+        }
+    });
+    
+    // Update counter
+    const counter = document.getElementById('currentImage');
+    if (counter) {
+        counter.textContent = slideIndex + 1;
+    }
+}
+
+// Listen for carousel slide events
+document.getElementById('listingCarousel')?.addEventListener('slide.bs.carousel', function(e) {
+    const newIndex = e.to;
+    goToSlide(newIndex);
+});
+
+// Show image in modal
+function showImageInModal(imageUrl) {
+    document.getElementById('modalImage').src = imageUrl;
+    const modal = new bootstrap.Modal(document.getElementById('imageModal'));
+    modal.show();
+}
+
+// Initialize image modal from main images
+document.querySelectorAll('.listing-main-image').forEach(img => {
+    img.addEventListener('click', function() {
+        showImageInModal(this.dataset.imageUrl);
+    });
+});
+
+// Keyboard navigation for image modal
+document.addEventListener('keydown', function(e) {
+    const imageModal = document.getElementById('imageModal');
+    if (imageModal.classList.contains('show')) {
+        if (e.key === 'ArrowLeft' && currentSlide > 0) {
+            goToSlide(currentSlide - 1);
+        } else if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) {
+            goToSlide(currentSlide + 1);
+        }
+    }
+});
+</script>
+{% endblock %}
+{% endblock %} 

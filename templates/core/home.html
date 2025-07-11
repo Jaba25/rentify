@@ -1,0 +1,316 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+{% load category_trans %}
+
+{% block title %}{% trans "Rentify Georgia - Need it once? Rent it instead." %}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="hero-title">{% trans "Need it once? Rent it instead." %}</h1>
+                <p class="hero-subtitle">
+                    {% trans "Discover thousands of items available for rent in Georgia. From tools to electronics, find what you need without buying." %}
+                </p>
+                
+                <!-- Search Bar -->
+                <div class="search-container row g-2 mx-auto" style="max-width: 600px;">
+                    <form class="d-flex" method="GET" action="{% url 'listings:browse' %}">
+                        <div class="col-md-4">
+                            <select name="category" class="form-select search-input">
+                                <option value="">{% trans "All Categories" %}</option>
+                                {% for category in categories %}
+                                    <option value="{{ category.slug }}">{{ category.name|translate_category }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" name="location" class="form-control search-input" placeholder="{% trans 'City or Location' %}">
+                        </div>
+                        <div class="col-md-4">
+                            <button type="submit" class="btn btn-warning search-btn w-100">
+                                <i class="bi bi-search me-2"></i>{% trans "Search" %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- CTA Buttons -->
+                <div class="mt-4">
+                    <a href="{% url 'listings:create' %}" class="btn btn-outline-light btn-lg me-3">
+                        <i class="bi bi-plus-circle me-2"></i>{% trans "List Your Item" %}
+                    </a>
+                    <a href="{% url 'listings:browse' %}" class="btn btn-light btn-lg">
+                        <i class="bi bi-search me-2"></i>{% trans "Start Renting" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-number">{{ stats.total_items }}+</div>
+                <div class="stat-label">{% trans "Items Available" %}</div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-number">{{ stats.happy_users }}+</div>
+                <div class="stat-label">{% trans "Happy Users" %}</div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-number">{{ stats.cities }}+</div>
+                <div class="stat-label">{% trans "Cities Covered" %}</div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-number">{{ stats.avg_rating }}/5</div>
+                <div class="stat-label">{% trans "Average Rating" %}</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Categories -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="text-gradient">{% trans "Browse Popular Categories" %}</h2>
+            <p class="text-muted">{% trans "Find exactly what you're looking for" %}</p>
+        </div>
+        
+        <div class="row">
+            {% for category in categories %}
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="{% url 'listings:category' category.slug %}" class="category-card d-block h-100 shadow-soft">
+                    <div class="category-icon">
+                        <i class="bi bi-{{ category.icon }}"></i>
+                    </div>
+                    <h5 class="mb-0">{{ category.name|translate_category }}</h5>
+                </a>
+            </div>
+            {% empty %}
+            <!-- Default categories if none exist -->
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="{% url 'listings:browse' %}?category=electronics" class="category-card d-block h-100 shadow-soft">
+                    <div class="category-icon">
+                        <i class="bi bi-laptop"></i>
+                    </div>
+                    <h5 class="mb-0">{% trans "Electronics" %}</h5>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="{% url 'listings:browse' %}?category=tools" class="category-card d-block h-100 shadow-soft">
+                    <div class="category-icon">
+                        <i class="bi bi-tools"></i>
+                    </div>
+                    <h5 class="mb-0">{% trans "Tools" %}</h5>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="{% url 'listings:browse' %}?category=vehicles" class="category-card d-block h-100 shadow-soft">
+                    <div class="category-icon">
+                        <i class="bi bi-car-front"></i>
+                    </div>
+                    <h5 class="mb-0">{% trans "Vehicles" %}</h5>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="{% url 'listings:browse' %}?category=sports" class="category-card d-block h-100 shadow-soft">
+                    <div class="category-icon">
+                        <i class="bi bi-bicycle"></i>
+                    </div>
+                    <h5 class="mb-0">{% trans "Sports" %}</h5>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- How it Works -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2>{% trans "How Rentify Works" %}</h2>
+            <p class="text-muted">{% trans "Three simple steps to start renting" %}</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4 text-center mb-4">
+                <div class="step-number">1</div>
+                <h4>{% trans "Search & Browse" %}</h4>
+                <p class="text-muted">{% trans "Find the perfect item for your needs. Filter by location, price, and category." %}</p>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+                <div class="step-number">2</div>
+                <h4>{% trans "Book & Pay" %}</h4>
+                <p class="text-muted">{% trans "Select your dates, send a booking request, and pay securely through our platform." %}</p>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+                <div class="step-number">3</div>
+                <h4>{% trans "Pickup & Enjoy" %}</h4>
+                <p class="text-muted">{% trans "Coordinate pickup or delivery with the owner and enjoy your rental!" %}</p>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{% url 'core:how_it_works' %}" class="btn btn-primary">{% trans "Learn More" %}</a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Listings -->
+{% if featured_listings %}
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2>{% trans "Featured Listings" %}</h2>
+            <p class="text-muted">{% trans "Popular items available for rent" %}</p>
+        </div>
+        
+        <div class="row">
+            {% for listing in featured_listings %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100">
+                    {% if listing.images.exists %}
+                        <img src="{{ listing.images.first.image.url }}" class="card-img-top" alt="{{ listing.title }}">
+                    {% else %}
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <i class="bi bi-image text-muted" style="font-size: 3rem;"></i>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="badge bg-primary">{{ listing.category.name|translate_category }}</span>
+                            {% if listing.owner.userprofile.is_verified %}
+                                <span class="badge badge-verified">
+                                    <i class="bi bi-shield-check me-1"></i>{% trans "Verified" %}
+                                </span>
+                            {% endif %}
+                        </div>
+                        
+                        <h5 class="card-title">{{ listing.title }}</h5>
+                        <p class="card-text text-muted">{{ listing.description|truncatewords:15 }}</p>
+                        
+                        <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="price">₾{{ listing.price_per_day }}</span>
+                                    <span class="price-small">/{% trans "day" %}</span>
+                                </div>
+                                <div class="text-muted">
+                                    <i class="bi bi-geo-alt me-1"></i>{{ listing.city }}
+                                </div>
+                            </div>
+                            <a href="{{ listing.get_absolute_url }}" class="btn btn-outline-primary w-100 mt-2">
+                                {% trans "View Details" %}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{% url 'listings:browse' %}" class="btn btn-primary">{% trans "View All Listings" %}</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Testimonials -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2>{% trans "What Our Users Say" %}</h2>
+            <p class="text-muted">{% trans "Real experiences from the Rentify community" %}</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="testimonial-card text-center">
+                    <div class="testimonial-rating mb-3">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="mb-3">"{% trans "Amazing platform! I rented a camera for my wedding and saved hundreds. The owner was super helpful and the process was seamless." %}"</p>
+                    <div class="d-flex align-items-center justify-content-center">
+                        <img src="{% static 'images/user1.jpg' %}" class="profile-img me-3" alt="Nana K." onerror="this.src='https://via.placeholder.com/40x40?text=NK'">
+                        <div>
+                            <strong>Nana K.</strong><br>
+                            <small class="text-muted">{% trans "Tbilisi" %}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="testimonial-card text-center">
+                    <div class="testimonial-rating mb-3">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="mb-3">"{% trans "I list my tools on Rentify and make great extra income. The platform is user-friendly and the support team is excellent." %}"</p>
+                    <div class="d-flex align-items-center justify-content-center">
+                        <img src="{% static 'images/user2.jpg' %}" class="profile-img me-3" alt="Giorgi M." onerror="this.src='https://via.placeholder.com/40x40?text=GM'">
+                        <div>
+                            <strong>Giorgi M.</strong><br>
+                            <small class="text-muted">{% trans "Batumi" %}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="testimonial-card text-center">
+                    <div class="testimonial-rating mb-3">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="mb-3">"{% trans "Perfect for someone like me who moves a lot. I can rent furniture and appliances instead of buying. Highly recommend!" %}"</p>
+                    <div class="d-flex align-items-center justify-content-center">
+                        <img src="{% static 'images/user3.jpg' %}" class="profile-img me-3" alt="Ana S." onerror="this.src='https://via.placeholder.com/40x40?text=AS'">
+                        <div>
+                            <strong>Ana S.</strong><br>
+                            <small class="text-muted">{% trans "Kutaisi" %}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2>{% trans "Ready to Start Renting?" %}</h2>
+        <p class="lead mb-4">{% trans "Join thousands of users who are already saving money and space with Rentify." %}</p>
+        <div>
+            <a href="{% url 'users:register' %}" class="btn btn-light btn-lg me-3">
+                <i class="bi bi-person-plus me-2"></i>{% trans "Sign Up Now" %}
+            </a>
+            <a href="{% url 'listings:create' %}" class="btn btn-outline-light btn-lg">
+                <i class="bi bi-plus-circle me-2"></i>{% trans "List an Item" %}
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %} 

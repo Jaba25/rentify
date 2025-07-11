@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Login - Rentify Georgia" %}{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <h3 class="text-primary">{% trans "Welcome Back" %}</h3>
+                        <p class="text-muted">{% trans "Sign in to your account" %}</p>
+                    </div>
+
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            <h6>{% trans "Please correct the following errors:" %}</h6>
+                            <ul class="mb-0">
+                                {% for field, errors in form.errors.items %}
+                                    {% for error in errors %}
+                                        <li>{% if field != '__all__' %}{{ field|title }}: {% endif %}{{ error }}</li>
+                                    {% endfor %}
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.username.id_for_label }}" class="form-label">
+                                <i class="bi bi-person me-1"></i>{% trans "Username" %}
+                            </label>
+                            <input type="text" 
+                                   class="form-control {% if form.username.errors %}is-invalid{% endif %}" 
+                                   id="{{ form.username.id_for_label }}"
+                                   name="{{ form.username.name }}" 
+                                   value="{{ form.username.value|default:'' }}"
+                                   placeholder="{% trans 'Enter your username' %}"
+                                   required>
+                            {% if form.username.errors %}
+                                <div class="invalid-feedback">
+                                    {{ form.username.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.password.id_for_label }}" class="form-label">
+                                <i class="bi bi-lock me-1"></i>{% trans "Password" %}
+                            </label>
+                            <input type="password" 
+                                   class="form-control {% if form.password.errors %}is-invalid{% endif %}" 
+                                   id="{{ form.password.id_for_label }}"
+                                   name="{{ form.password.name }}"
+                                   placeholder="{% trans 'Enter your password' %}"
+                                   required>
+                            {% if form.password.errors %}
+                                <div class="invalid-feedback">
+                                    {{ form.password.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe" name="remember_me">
+                            <label class="form-check-label" for="rememberMe">
+                                {% trans "Remember me" %}
+                            </label>
+                        </div>
+
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>{% trans "Sign In" %}
+                            </button>
+                        </div>
+
+                        {% if next %}
+                            <input type="hidden" name="next" value="{{ next }}">
+                        {% endif %}
+                    </form>
+
+                    <div class="text-center">
+                        <hr>
+                        <p class="text-muted">
+                            {% trans "Don't have an account?" %} 
+                            <a href="{% url 'users:register' %}{% if next %}?next={{ next }}{% endif %}" 
+                               class="text-decoration-none fw-bold">
+                                {% trans "Sign up here" %}
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="row mt-4 text-center">
+                <div class="col-4">
+                    <div class="text-primary mb-2">
+                        <i class="bi bi-shield-check" style="font-size: 2rem;"></i>
+                    </div>
+                    <small class="text-muted">{% trans "Secure & Safe" %}</small>
+                </div>
+                <div class="col-4">
+                    <div class="text-primary mb-2">
+                        <i class="bi bi-people" style="font-size: 2rem;"></i>
+                    </div>
+                    <small class="text-muted">{% trans "Trusted Community" %}</small>
+                </div>
+                <div class="col-4">
+                    <div class="text-primary mb-2">
+                        <i class="bi bi-lightning" style="font-size: 2rem;"></i>
+                    </div>
+                    <small class="text-muted">{% trans "Quick Rental" %}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_css %}
+<style>
+.card {
+    border: none;
+    border-radius: 15px;
+}
+
+.form-control:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.btn-primary {
+    border-radius: 8px;
+}
+</style>
+{% endblock %}
+{% endblock %} 

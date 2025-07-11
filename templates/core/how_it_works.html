@@ -1,0 +1,411 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "How it Works - Rentify Georgia" %}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">{% trans "How Rentify Georgia Works" %}</h1>
+                <p class="lead mb-4">
+                    {% trans "Discover how our platform makes renting and sharing items safe, simple, and rewarding for everyone in Georgia." %}
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="{% url 'listings:browse' %}" class="btn btn-light btn-lg">
+                        <i class="bi bi-search me-2"></i>{% trans "Start Renting" %}
+                    </a>
+                    <a href="{% url 'listings:create' %}" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-plus-circle me-2"></i>{% trans "List an Item" %}
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="mt-4 mt-lg-0">
+                    <i class="bi bi-arrow-repeat text-white opacity-75" style="font-size: 8rem;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- For Renters Section -->
+<div class="container my-5">
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h2 class="display-5 fw-bold text-primary mb-4">{% trans "For Renters" %}</h2>
+            <p class="lead text-muted">{% trans "Find exactly what you need, when you need it" %}</p>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4"
+                         style="width: 80px; height: 80px;">
+                        <i class="bi bi-search text-primary" style="font-size: 2rem;"></i>
+                    </div>
+                    <h5 class="fw-bold">{% trans "1. Search & Browse" %}</h5>
+                    <p class="text-muted mb-4">
+                        {% trans "Use our advanced search to find items by category, location, or keywords. Filter by price, availability, and ratings." %}
+                    </p>
+                    <div class="small text-primary">
+                        <i class="bi bi-check-circle me-1"></i>{% trans "Advanced filters" %}<br>
+                        <i class="bi bi-check-circle me-1"></i>{% trans "Location-based search" %}<br>
+                        <i class="bi bi-check-circle me-1"></i>{% trans "Photo galleries" %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4"
+                         style="width: 80px; height: 80px;">
+                        <i class="bi bi-calendar-check text-success" style="font-size: 2rem;"></i>
+                    </div>
+                    <h5 class="fw-bold">{% trans "2. Book Your Item" %}</h5>
+                    <p class="text-muted mb-4">
+                        {% trans "Select your dates, add special instructions, and submit your booking request. The owner will review and approve." %}
+                    </p>
+                    <div class="small text-success">
+                        <i class="bi bi-check-circle me-1"></i>{% trans "Instant booking" %}<br>
+                        <i class="bi bi-check-circle me-1"></i>{% trans "Flexible dates" %}<br>
+                        <i class="bi bi-check-circle me-1"></i>{% trans "Special requests" %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="bg-info bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4"
+                         style="width: 80px; height: 80px;">
+                        <i class="bi bi-shield-check text-info" style="font-size: 2rem;"></i>
+                    </div>
+                    <h5 class="fw-bold">{% trans "3. Secure Payment" %}</h5>
+                    <p class="text-muted mb-4">
+                        {% trans "Pay securely through our platform. Your payment is protected and only released after successful pickup." %}
+                    </p>
+                    <div class="small text-info">
+                        <i class="bi bi-check-circle me-1"></i>{% trans "Secure payments" %}<br>
+                        <i class="bi bi-check-circle me-1"></i>{% trans "Protection guarantee" %}<br>
+                        <i class="bi bi-check-circle me-1"></i>{% trans "Easy refunds" %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4"
+                         style="width: 80px; height: 80px;">
+                        <i class="bi bi-truck text-warning" style="font-size: 2rem;"></i>
+                    </div>
+                    <h5 class="fw-bold">{% trans "4. Pickup & Enjoy" %}</h5>
+                    <p class="text-muted mb-4">
+                        {% trans "Coordinate pickup with the owner, enjoy your rental, and return it in good condition. Leave a review!" %}
+                    </p>
+                    <div class="small text-warning">
+                        <i class="bi bi-check-circle me-1"></i>{% trans "Flexible pickup" %}<br>
+                        <i class="bi bi-check-circle me-1"></i>{% trans "Delivery options" %}<br>
+                        <i class="bi bi-check-circle me-1"></i>{% trans "Rate & review" %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- For Owners Section -->
+<div class="bg-light py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="display-5 fw-bold text-primary mb-4">{% trans "For Item Owners" %}</h2>
+                <p class="lead text-muted">{% trans "Turn your unused items into income streams" %}</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4"
+                             style="width: 80px; height: 80px;">
+                            <i class="bi bi-camera text-primary" style="font-size: 2rem;"></i>
+                        </div>
+                        <h5 class="fw-bold">{% trans "1. List Your Item" %}</h5>
+                        <p class="text-muted mb-4">
+                            {% trans "Take great photos, write a detailed description, set your price, and publish your listing in minutes." %}
+                        </p>
+                        <div class="small text-primary">
+                            <i class="bi bi-check-circle me-1"></i>{% trans "Professional tools" %}<br>
+                            <i class="bi bi-check-circle me-1"></i>{% trans "Pricing guidance" %}<br>
+                            <i class="bi bi-check-circle me-1"></i>{% trans "Easy editing" %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4"
+                             style="width: 80px; height: 80px;">
+                            <i class="bi bi-people text-success" style="font-size: 2rem;"></i>
+                        </div>
+                        <h5 class="fw-bold">{% trans "2. Get Bookings" %}</h5>
+                        <p class="text-muted mb-4">
+                            {% trans "Receive booking requests from verified renters. Review requests and approve the ones that work for you." %}
+                        </p>
+                        <div class="small text-success">
+                            <i class="bi bi-check-circle me-1"></i>{% trans "Verified renters" %}<br>
+                            <i class="bi bi-check-circle me-1"></i>{% trans "Request management" %}<br>
+                            <i class="bi bi-check-circle me-1"></i>{% trans "Communication tools" %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-info bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4"
+                             style="width: 80px; height: 80px;">
+                            <i class="bi bi-handshake text-info" style="font-size: 2rem;"></i>
+                        </div>
+                        <h5 class="fw-bold">{% trans "3. Meet & Handover" %}</h5>
+                        <p class="text-muted mb-4">
+                            {% trans "Coordinate with the renter for pickup. Check ID, explain usage, and confirm the condition before handover." %}
+                        </p>
+                        <div class="small text-info">
+                            <i class="bi bi-check-circle me-1"></i>{% trans "ID verification" %}<br>
+                            <i class="bi bi-check-circle me-1"></i>{% trans "Damage protection" %}<br>
+                            <i class="bi bi-check-circle me-1"></i>{% trans "Pickup tracking" %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4"
+                             style="width: 80px; height: 80px;">
+                            <i class="bi bi-currency-dollar text-warning" style="font-size: 2rem;"></i>
+                        </div>
+                        <h5 class="fw-bold">{% trans "4. Get Paid" %}</h5>
+                        <p class="text-muted mb-4">
+                            {% trans "Receive payment automatically when the item is returned. Build your reputation with reviews and ratings." %}
+                        </p>
+                        <div class="small text-warning">
+                            <i class="bi bi-check-circle me-1"></i>{% trans "Automatic payment" %}<br>
+                            <i class="bi bi-check-circle me-1"></i>{% trans "Fast payouts" %}<br>
+                            <i class="bi bi-check-circle me-1"></i>{% trans "Earnings tracking" %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Safety & Trust Section -->
+<div class="container my-5">
+    <div class="row align-items-center">
+        <div class="col-lg-6">
+            <h2 class="display-6 fw-bold mb-4">{% trans "Safety & Trust" %}</h2>
+            <p class="lead mb-4">
+                {% trans "Your security is our priority. We've built multiple layers of protection to ensure safe transactions." %}
+            </p>
+            
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-shield-check text-success me-3 mt-1" style="font-size: 1.5rem;"></i>
+                        <div>
+                            <h6 class="fw-bold">{% trans "Identity Verification" %}</h6>
+                            <small class="text-muted">{% trans "All users verify their identity with government-issued ID" %}</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-credit-card text-primary me-3 mt-1" style="font-size: 1.5rem;"></i>
+                        <div>
+                            <h6 class="fw-bold">{% trans "Secure Payments" %}</h6>
+                            <small class="text-muted">{% trans "All payments processed through encrypted, secure systems" %}</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-umbrella text-info me-3 mt-1" style="font-size: 1.5rem;"></i>
+                        <div>
+                            <h6 class="fw-bold">{% trans "Damage Protection" %}</h6>
+                            <small class="text-muted">{% trans "Security deposits and insurance protect against damage" %}</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-headset text-warning me-3 mt-1" style="font-size: 1.5rem;"></i>
+                        <div>
+                            <h6 class="fw-bold">{% trans "24/7 Support" %}</h6>
+                            <small class="text-muted">{% trans "Our team is available around the clock to help resolve issues" %}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <a href="{% url 'core:trust_safety' %}" class="btn btn-outline-primary">
+                    {% trans "Learn More About Safety" %} <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-6 text-center">
+            <div class="mt-4 mt-lg-0">
+                <i class="bi bi-shield-shaded text-primary opacity-75" style="font-size: 10rem;"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Getting Started Section -->
+<div class="bg-primary text-white py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-6 fw-bold mb-4">{% trans "Ready to Get Started?" %}</h2>
+                <p class="lead mb-4">
+                    {% trans "Join thousands of Georgians who are already earning money from their unused items or finding exactly what they need to rent." %}
+                </p>
+                
+                <div class="row g-3 justify-content-center">
+                    <div class="col-sm-auto">
+                        <a href="{% url 'users:register' %}" class="btn btn-light btn-lg">
+                            <i class="bi bi-person-plus me-2"></i>{% trans "Create Account" %}
+                        </a>
+                    </div>
+                    <div class="col-sm-auto">
+                        <a href="{% url 'listings:browse' %}" class="btn btn-outline-light btn-lg">
+                            <i class="bi bi-search me-2"></i>{% trans "Browse Items" %}
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <small class="opacity-75">
+                        <i class="bi bi-check-circle me-1"></i>{% trans "Free to join" %}
+                        <span class="mx-3">•</span>
+                        <i class="bi bi-check-circle me-1"></i>{% trans "No subscription fees" %}
+                        <span class="mx-3">•</span>
+                        <i class="bi bi-check-circle me-1"></i>{% trans "Start earning today" %}
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FAQ Section -->
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h2 class="text-center mb-5">{% trans "Frequently Asked Questions" %}</h2>
+            
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item border-0 mb-3 shadow-sm">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            {% trans "How do I know if a renter is trustworthy?" %}
+                        </button>
+                    </h3>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            {% trans "All renters must verify their identity with government-issued ID. You can also check their profile, reviews from other owners, and booking history before accepting a request." %}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item border-0 mb-3 shadow-sm">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            {% trans "What happens if an item gets damaged?" %}
+                        </button>
+                    </h3>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            {% trans "Security deposits cover minor damages. For major issues, our damage protection policy and support team will help resolve disputes fairly and quickly." %}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item border-0 mb-3 shadow-sm">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            {% trans "How much can I earn renting out my items?" %}
+                        </button>
+                    </h3>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            {% trans "Popular items like cameras, tools, and outdoor gear can earn ₾20-100+ per day. Our pricing tool helps you set competitive rates." %}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item border-0 mb-3 shadow-sm">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                            {% trans "How quickly do I get paid?" %}
+                        </button>
+                    </h3>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            {% trans "Payments are processed automatically 24 hours after the item is returned and confirmed to be in good condition. Funds typically reach your account within 1-3 business days." %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="{% url 'core:help' %}" class="btn btn-outline-primary">
+                    {% trans "More Questions? Visit Help Center" %} <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_css %}
+<style>
+.card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1) !important;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: var(--bs-primary);
+    color: white;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+    border-color: var(--bs-primary);
+}
+</style>
+{% endblock %}
+{% endblock %} 

@@ -1,0 +1,376 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}List an Item - Rentify Georgia{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-plus-circle me-2"></i>List Your Item for Rent
+                    </h4>
+                    <p class="mb-0 mt-2 opacity-75">Share your items with the community and earn money!</p>
+                </div>
+                <div class="card-body p-4">
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            <h6>Please correct the following errors:</h6>
+                            <ul class="mb-0">
+                                {% for field, errors in form.errors.items %}
+                                    {% for error in errors %}
+                                        <li>{% if field != '__all__' %}{{ field|title }}: {% endif %}{{ error }}</li>
+                                    {% endfor %}
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <!-- Basic Information -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="text-primary mb-3">
+                                    <i class="bi bi-info-circle me-2"></i>Basic Information
+                                </h5>
+                            </div>
+                            
+                            <div class="col-12 mb-3">
+                                <label for="{{ form.title.id_for_label }}" class="form-label">
+                                    <i class="bi bi-pencil me-1"></i>Title *
+                                </label>
+                                <input type="text" 
+                                       class="form-control {% if form.title.errors %}is-invalid{% endif %}" 
+                                       id="{{ form.title.id_for_label }}"
+                                       name="{{ form.title.name }}" 
+                                       value="{{ form.title.value|default:'' }}"
+                                       placeholder="e.g., Professional DSLR Camera Canon EOS R5"
+                                       required>
+                                {% if form.title.errors %}
+                                    <div class="invalid-feedback">{{ form.title.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.category.id_for_label }}" class="form-label">
+                                    <i class="bi bi-tag me-1"></i>Category *
+                                </label>
+                                <select class="form-select {% if form.category.errors %}is-invalid{% endif %}" 
+                                        id="{{ form.category.id_for_label }}"
+                                        name="{{ form.category.name }}" required>
+                                    <option value="">Select a category</option>
+                                    {% for value, label in form.category.field.choices %}
+                                        {% if value %}
+                                            <option value="{{ value }}" {% if form.category.value == value %}selected{% endif %}>
+                                                {{ label }}
+                                            </option>
+                                        {% endif %}
+                                    {% endfor %}
+                                </select>
+                                {% if form.category.errors %}
+                                    <div class="invalid-feedback">{{ form.category.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.condition.id_for_label }}" class="form-label">
+                                    <i class="bi bi-star me-1"></i>Condition *
+                                </label>
+                                <select class="form-select {% if form.condition.errors %}is-invalid{% endif %}" 
+                                        id="{{ form.condition.id_for_label }}"
+                                        name="{{ form.condition.name }}" required>
+                                    <option value="">Select condition</option>
+                                    {% for value, label in form.condition.field.choices %}
+                                        <option value="{{ value }}" {% if form.condition.value == value %}selected{% endif %}>
+                                            {{ label }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                                {% if form.condition.errors %}
+                                    <div class="invalid-feedback">{{ form.condition.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-12 mb-3">
+                                <label for="{{ form.description.id_for_label }}" class="form-label">
+                                    <i class="bi bi-card-text me-1"></i>Description *
+                                </label>
+                                <textarea class="form-control {% if form.description.errors %}is-invalid{% endif %}" 
+                                          id="{{ form.description.id_for_label }}"
+                                          name="{{ form.description.name }}" 
+                                          rows="4" 
+                                          placeholder="Describe your item in detail. Include features, specifications, and any special instructions."
+                                          required>{{ form.description.value|default:'' }}</textarea>
+                                {% if form.description.errors %}
+                                    <div class="invalid-feedback">{{ form.description.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Pricing -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="text-primary mb-3">
+                                    <i class="bi bi-currency-dollar me-2"></i>Pricing
+                                </h5>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                                        <label for="{{ form.price_per_day.id_for_label }}" class="form-label">
+                            Daily Rate (₾) *
+                        </label>
+                                <input type="number" 
+                                       class="form-control {% if form.price_per_day.errors %}is-invalid{% endif %}" 
+                                       id="{{ form.price_per_day.id_for_label }}"
+                                       name="{{ form.price_per_day.name }}" 
+                                       value="{{ form.price_per_day.value|default:'' }}"
+                                       step="0.01" min="0.01"
+                                       placeholder="10.00"
+                                       required>
+                                {% if form.price_per_day.errors %}
+                                    <div class="invalid-feedback">{{ form.price_per_day.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                                        <label for="{{ form.price_per_week.id_for_label }}" class="form-label">
+                            Weekly Rate (₾)
+                        </label>
+                                <input type="number" 
+                                       class="form-control {% if form.price_per_week.errors %}is-invalid{% endif %}" 
+                                       id="{{ form.price_per_week.id_for_label }}"
+                                       name="{{ form.price_per_week.name }}" 
+                                       value="{{ form.price_per_week.value|default:'' }}"
+                                       step="0.01" min="0"
+                                       placeholder="60.00">
+                                {% if form.price_per_week.errors %}
+                                    <div class="invalid-feedback">{{ form.price_per_week.errors.0 }}</div>
+                                {% endif %}
+                                <div class="form-text">Optional: Offer a discount for weekly rentals</div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                                        <label for="{{ form.security_deposit.id_for_label }}" class="form-label">
+                            Security Deposit (₾)
+                        </label>
+                                <input type="number" 
+                                       class="form-control {% if form.security_deposit.errors %}is-invalid{% endif %}" 
+                                       id="{{ form.security_deposit.id_for_label }}"
+                                       name="{{ form.security_deposit.name }}" 
+                                       value="{{ form.security_deposit.value|default:'0' }}"
+                                       step="0.01" min="0"
+                                       placeholder="0.00">
+                                {% if form.security_deposit.errors %}
+                                    <div class="invalid-feedback">{{ form.security_deposit.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Location & Delivery -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="text-primary mb-3">
+                                    <i class="bi bi-geo-alt me-2"></i>Location & Delivery
+                                </h5>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.city.id_for_label }}" class="form-label">
+                                    <i class="bi bi-geo-alt me-1"></i>City *
+                                </label>
+                                <input type="text" 
+                                       class="form-control {% if form.city.errors %}is-invalid{% endif %}" 
+                                       id="{{ form.city.id_for_label }}"
+                                       name="{{ form.city.name }}" 
+                                       value="{{ form.city.value|default:'' }}"
+                                       placeholder="e.g., Tbilisi"
+                                       required>
+                                {% if form.city.errors %}
+                                    <div class="invalid-feedback">{{ form.city.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.delivery_option.id_for_label }}" class="form-label">
+                                    <i class="bi bi-truck me-1"></i>Delivery Options
+                                </label>
+                                <select class="form-select {% if form.delivery_option.errors %}is-invalid{% endif %}" 
+                                        id="{{ form.delivery_option.id_for_label }}"
+                                        name="{{ form.delivery_option.name }}">
+                                    {% for value, label in form.delivery_option.field.choices %}
+                                        <option value="{{ value }}" {% if form.delivery_option.value == value %}selected{% endif %}>
+                                            {{ label }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                                {% if form.delivery_option.errors %}
+                                    <div class="invalid-feedback">{{ form.delivery_option.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.delivery_fee.id_for_label }}" class="form-label">
+                                    <i class="bi bi-currency-dollar me-1"></i>Delivery Fee (₾)
+                                </label>
+                                <input type="number" 
+                                       class="form-control {% if form.delivery_fee.errors %}is-invalid{% endif %}" 
+                                       id="{{ form.delivery_fee.id_for_label }}"
+                                       name="{{ form.delivery_fee.name }}" 
+                                       value="{{ form.delivery_fee.value|default:'0' }}"
+                                       step="0.01" min="0"
+                                       placeholder="0.00">
+                                {% if form.delivery_fee.errors %}
+                                    <div class="invalid-feedback">{{ form.delivery_fee.errors.0 }}</div>
+                                {% endif %}
+                                <div class="form-text">Leave as 0 for free delivery/pickup</div>
+                            </div>
+                        </div>
+
+                        <!-- Rental Terms -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="text-primary mb-3">
+                                    <i class="bi bi-calendar-range me-2"></i>Rental Terms
+                                </h5>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.min_rental_days.id_for_label }}" class="form-label">
+                                    Minimum Rental Days
+                                </label>
+                                <input type="number" 
+                                       class="form-control {% if form.min_rental_days.errors %}is-invalid{% endif %}" 
+                                       id="{{ form.min_rental_days.id_for_label }}"
+                                       name="{{ form.min_rental_days.name }}" 
+                                       value="{{ form.min_rental_days.value|default:'1' }}"
+                                       min="1" max="365"
+                                       placeholder="1">
+                                {% if form.min_rental_days.errors %}
+                                    <div class="invalid-feedback">{{ form.min_rental_days.errors.0 }}</div>
+                                {% endif %}
+                                <div class="form-text">Minimum days required for rental</div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.max_rental_days.id_for_label }}" class="form-label">
+                                    Maximum Rental Days
+                                </label>
+                                <input type="number" 
+                                       class="form-control {% if form.max_rental_days.errors %}is-invalid{% endif %}" 
+                                       id="{{ form.max_rental_days.id_for_label }}"
+                                       name="{{ form.max_rental_days.name }}" 
+                                       value="{{ form.max_rental_days.value|default:'30' }}"
+                                       min="1" max="365"
+                                       placeholder="30">
+                                {% if form.max_rental_days.errors %}
+                                    <div class="invalid-feedback">{{ form.max_rental_days.errors.0 }}</div>
+                                {% endif %}
+                                <div class="form-text">Maximum days allowed for rental</div>
+                            </div>
+                            
+                            <div class="col-12 mb-3">
+                                <label for="{{ form.rules.id_for_label }}" class="form-label">
+                                    <i class="bi bi-list-check me-1"></i>Usage Rules (Optional)
+                                </label>
+                                <textarea class="form-control {% if form.rules.errors %}is-invalid{% endif %}" 
+                                          id="{{ form.rules.id_for_label }}"
+                                          name="{{ form.rules.name }}" 
+                                          rows="3" 
+                                          placeholder="e.g., No outdoor use in rain, Must be returned clean, etc.">{{ form.rules.value|default:'' }}</textarea>
+                                {% if form.rules.errors %}
+                                    <div class="invalid-feedback">{{ form.rules.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-12 mb-3">
+                                <label for="{{ form.damage_policy.id_for_label }}" class="form-label">
+                                    <i class="bi bi-shield-exclamation me-1"></i>Damage Policy (Optional)
+                                </label>
+                                <textarea class="form-control {% if form.damage_policy.errors %}is-invalid{% endif %}" 
+                                          id="{{ form.damage_policy.id_for_label }}"
+                                          name="{{ form.damage_policy.name }}" 
+                                          rows="3" 
+                                          placeholder="Describe your damage policy and what renters are responsible for...">{{ form.damage_policy.value|default:'' }}</textarea>
+                                {% if form.damage_policy.errors %}
+                                    <div class="invalid-feedback">{{ form.damage_policy.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Photos -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="text-primary mb-3">
+                                    <i class="bi bi-camera me-2"></i>Photos
+                                </h5>
+                                <div class="mb-3">
+                                    <label for="images" class="form-label">
+                                        Upload Photos
+                                    </label>
+                                    <input type="file" 
+                                           class="form-control" 
+                                           id="images"
+                                           name="images" 
+                                           multiple 
+                                           accept="image/*">
+                                    <div class="form-text">
+                                        Upload multiple photos to showcase your item. First photo will be the main image.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terms and Submit -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-check mb-3">
+                                    <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                                    <label class="form-check-label" for="agreeTerms">
+                                        I confirm that I own this item and agree to the 
+                                        <a href="{% url 'core:terms' %}" target="_blank">Terms of Service</a>
+                                    </label>
+                                </div>
+                                
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                    <a href="{% url 'users:profile' %}" class="btn btn-outline-secondary me-md-2">
+                                        Cancel
+                                    </a>
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="bi bi-check-circle me-2"></i>List My Item
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_css %}
+<style>
+.card {
+    border: none;
+    border-radius: 15px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.btn-primary {
+    border-radius: 8px;
+}
+
+.card-header {
+    border-radius: 15px 15px 0 0 !important;
+}
+</style>
+{% endblock %}
+{% endblock %} 
