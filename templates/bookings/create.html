@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load i18n %}
+
+{% block title %}{% trans "Book this item" %} {{ listing.title }} - Kiro{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Header -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-3">
+                            {% if listing.images.first %}
+                                <img src="{{ listing.images.first.image.url }}" 
+                                     class="img-fluid rounded" 
+                                     style="width: 100%; height: 150px; object-fit: cover;">
+                            {% else %}
+                                <div class="bg-light rounded d-flex align-items-center justify-content-center" 
+                                     style="height: 150px;">
+                                    <i class="bi bi-image text-muted" style="font-size: 2rem;"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-9">
+                            <h2 class="mb-2">{{ listing.title }}</h2>
+                            <p class="text-muted mb-2">
+                                <i class="bi bi-geo-alt me-2"></i>{{ listing.city }}
+                            </p>
+                            <p class="text-muted mb-3">
+                                <i class="bi bi-person me-2"></i>{% trans "Owned by" %} {{ listing.owner.first_name|default:listing.owner.username }}
+                            </p>
+                            <div class="d-flex align-items-center">
+                                <span class="h4 text-primary me-3">₾{{ listing.price_per_day }}/day</span>
+                                {% if listing.security_deposit > 0 %}
+                                    <span class="text-muted">+ ₾{{ listing.security_deposit }} deposit</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Form -->
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="bi bi-calendar-check me-2"></i>{% trans "Confirm your booking" %}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" id="bookingForm">
+                        {% csrf_token %}
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="id_start_date" class="form-label">{% trans "Start date" %}</label>
+                                {{ form.start_date }}
+                                {% if form.start_date.errors %}
+                                    <div class="text-danger small">{{ form.start_date.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_end_date" class="form-label">{% trans "End date" %}</label>
+                                {{ form.end_date }}
+                                {% if form.end_date.errors %}
+                                    <div class="text-danger small">{{ form.end_date.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Price Breakdown -->
+                        <div id="priceBreakdown" class="mt-4 p-3 bg-light rounded" style="display: none;">
+                            <h6 class="mb-3">Price Breakdown</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="d-flex justify-content-between">
+                                        <span>Daily Rate:</span>
+                                        <span>₾{{ listing.price_per_day }}</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <span>Duration:</span>
+                                        <span id="duration">-</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <span>Subtotal:</span>
+                                        <span id="subtotal">₾0</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    {% if listing.delivery_fee > 0 %}
+                                    <div class="d-flex justify-content-between">
+                                        <span>Delivery Fee:</span>
+                                        <span>₾{{ listing.delivery_fee }}</span>
+                                    </div>
+                                    {% endif %}
+                                    {% if listing.security_deposit > 0 %}
+                                    <div class="d-flex justify-content-between">
+                                        <span>Security Deposit:</span>
+                                        <span>₾{{ listing.security_deposit }}</span>
+                                    </div>
+                                    {% endif %}
+                                    <div class="d-flex justify-content-between">
+                                        <span>Service Fee (5%):</span>
+                                        <span id="serviceFee">₾0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between h5">
+                                <span>Total:</span>
+                                <span id="totalAmount" class="text-success">₾0</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <label for="id_pickup_address" class="form-label">Pickup Address</label>
+                            {{ form.pickup_address }}
+                            {% if form.pickup_address.errors %}
+                                <div class="text-danger small">{{ form.pickup_address.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mt-3">
+                            <label for="id_delivery_address" class="form-label">Delivery Address (Optional)</label>
+                            {{ form.delivery_address }}
+                            {% if form.delivery_address.errors %}
+                                <div class="text-danger small">{{ form.delivery_address.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mt-3">
+                            <label for="id_special_instructions" class="form-label">Special Instructions (Optional)</label>
+                            {{ form.special_instructions }}
+                            {% if form.special_instructions.errors %}
+                                <div class="text-danger small">{{ form.special_instructions.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mt-4">
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle me-2"></i>
+                                <strong>Note:</strong> This is a booking request. You won't be charged until the owner approves your request.
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3 mt-4">
+                            <a href="{{ listing.get_absolute_url }}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left me-2"></i>Back to Item
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg flex-grow-1">
+                                <i class="bi bi-send me-2"></i>Send Booking Request
+                            </button>
+                        </div>
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger mt-3">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const startDateInput = document.getElementById('id_start_date');
+    const endDateInput = document.getElementById('id_end_date');
+    const priceBreakdown = document.getElementById('priceBreakdown');
+    
+    const listingData = {
+        pricePerDay: {{ listing.price_per_day }},
+        deliveryFee: {{ listing.delivery_fee }},
+        securityDeposit: {{ listing.security_deposit }}
+    };
+    
+    function calculatePrice() {
+        const startDate = new Date(startDateInput.value);
+        const endDate = new Date(endDateInput.value);
+        
+        if (startDate && endDate && startDate < endDate) {
+            const timeDiff = endDate - startDate;
+            const daysDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+            
+            const subtotal = daysDiff * listingData.pricePerDay;
+            const serviceFee = subtotal * 0.05;
+            const total = subtotal + listingData.deliveryFee + listingData.securityDeposit + serviceFee;
+            
+            // Update display
+            document.getElementById('duration').textContent = `${daysDiff} day${daysDiff > 1 ? 's' : ''}`;
+            document.getElementById('subtotal').textContent = `₾${subtotal.toFixed(2)}`;
+            document.getElementById('serviceFee').textContent = `₾${serviceFee.toFixed(2)}`;
+            document.getElementById('totalAmount').textContent = `₾${total.toFixed(2)}`;
+            
+            priceBreakdown.style.display = 'block';
+        } else {
+            priceBreakdown.style.display = 'none';
+        }
+    }
+    
+    if (startDateInput) {
+        startDateInput.addEventListener('change', calculatePrice);
+    }
+    
+    if (endDateInput) {
+        endDateInput.addEventListener('change', calculatePrice);
+    }
+    
+    // Initialize if values are already set
+    if (startDateInput.value && endDateInput.value) {
+        calculatePrice();
+    }
+});
+</script>
+{% endblock %}
+{% endblock %} 

@@ -10,7 +10,7 @@ urlpatterns = [
     path('<slug:slug>/', views.ListingDetailView.as_view(), name='detail'),
     path('<slug:slug>/edit/', views.UpdateListingView.as_view(), name='edit'),
     path('<slug:slug>/delete/', views.DeleteListingView.as_view(), name='delete'),
-    path('<slug:slug>/review/', views.AddReviewView.as_view(), name='add_review'),
+    path('<slug:slug>/review/', views.add_review, name='add_review'),
     
     # AJAX endpoints
     path('api/search-suggestions/', views.search_suggestions, name='search_suggestions'),

@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}My Bookings - Rentify Georgia{% endblock %}
+{% block title %}My Bookings - Kiro{% endblock %}
 
 {% block content %}
 <div class="container my-4">
@@ -209,7 +209,7 @@
                                         {% if booking.status == 'active' %}
                                             <a href="{% url 'core:contact_owner' booking.listing.slug %}" 
                                                class="btn btn-outline-info btn-sm">
-                                                <i class="bi bi-chat-dots me-1"></i>Contact
+                                                <i class="bi bi-chat-dots me-1"></i>{% trans "Contact" %}
                                             </a>
                                         {% endif %}
                                     </div>
@@ -284,9 +284,9 @@
             <p class="text-muted mb-4">
                 {% if status_filter != 'all' %}
                     No bookings found with status "{{ status_filter|title }}".
-                    <a href="?status=all" class="text-decoration-none">View all bookings</a>
+                    <a href="?status=all" class="text-decoration-none">{% trans "View all bookings" %}</a>
                 {% else %}
-                    Start exploring amazing items available for rent!
+                    {% trans "Start exploring amazing items available for rent!" %}
                 {% endif %}
             </p>
             <a href="{% url 'listings:browse' %}" class="btn btn-primary btn-lg">

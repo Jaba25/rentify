@@ -19,12 +19,25 @@ class BrowseListingsView(ListView):
     paginate_by = 12
     
     def get_queryset(self):
+        # Optimized queryset with better select_related and prefetch_related
         queryset = Listing.objects.filter(status='active').select_related(
-            'owner', 'category'
-        ).prefetch_related('images')
+            'owner__userprofile', 'category'
+        ).prefetch_related('images').only(
+            'id', 'title', 'slug', 'price_per_day', 'city', 'created_at', 'views',
+            'delivery_option', 'status', 'owner__username', 'owner__userprofile__is_verified',
+            'category__name', 'category__slug'
+        )
         
-        # Search functionality
-        search = self.request.GET.get('search')
+        # Get filter parameters once
+        search = self.request.GET.get('search', '').strip()
+        category = self.request.GET.get('category', '').strip()
+        location = self.request.GET.get('location', '').strip()
+        min_price = self.request.GET.get('min_price', '').strip()
+        max_price = self.request.GET.get('max_price', '').strip()
+        delivery = self.request.GET.get('delivery', '').strip()
+        sort_by = self.request.GET.get('sort', 'newest')
+        
+        # Apply filters efficiently
         if search:
             queryset = queryset.filter(
                 Q(title__icontains=search) | 
@@ -32,76 +45,88 @@ class BrowseListingsView(ListView):
                 Q(category__name__icontains=search)
             )
         
-        # Category filter
-        category = self.request.GET.get('category')
         if category:
             queryset = queryset.filter(category__slug=category)
         
-        # Location filter
-        location = self.request.GET.get('location')
         if location:
-            queryset = queryset.filter(city__icontains=location)
+            queryset = queryset.filter(city=location)
         
-        # Price filter
-        min_price = self.request.GET.get('min_price')
-        max_price = self.request.GET.get('max_price')
         if min_price:
-            queryset = queryset.filter(price_per_day__gte=min_price)
+            try:
+                queryset = queryset.filter(price_per_day__gte=float(min_price))
+            except ValueError:
+                pass
+                
         if max_price:
-            queryset = queryset.filter(price_per_day__lte=max_price)
+            try:
+                queryset = queryset.filter(price_per_day__lte=float(max_price))
+            except ValueError:
+                pass
         
-        # Delivery filter
-        delivery = self.request.GET.get('delivery')
         if delivery:
             queryset = queryset.filter(delivery_option__in=['delivery', 'both'])
         
-        # Sorting
-        sort_by = self.request.GET.get('sort', 'newest')
+        # Optimized sorting
         if sort_by == 'price_low':
-            queryset = queryset.order_by('price_per_day')
+            queryset = queryset.order_by('price_per_day', 'id')
         elif sort_by == 'price_high':
-            queryset = queryset.order_by('-price_per_day')
+            queryset = queryset.order_by('-price_per_day', 'id')
         elif sort_by == 'popular':
-            queryset = queryset.order_by('-views', '-created_at')
+            queryset = queryset.order_by('-views', '-created_at', 'id')
         else:  # newest
-            queryset = queryset.order_by('-created_at')
+            queryset = queryset.order_by('-created_at', 'id')
         
         return queryset
     
     def get_context_data(self, **kwargs):
+        from django.core.cache import cache
         context = super().get_context_data(**kwargs)
         
-        # Get all categories for dropdown (backwards compatibility)
-        context['categories'] = Category.objects.filter(is_active=True)
+        # Cache categories for 1 hour
+        categories = cache.get('browse_categories')
+        if categories is None:
+            categories = list(Category.objects.filter(is_active=True).only('id', 'name', 'slug'))
+            cache.set('browse_categories', categories, 3600)
+        context['categories'] = categories
         
-        # Get parent categories for hierarchical browsing
-        context['parent_categories'] = Category.objects.filter(
-            parent__isnull=True, 
-            is_active=True
-        ).order_by('order', 'name')
+        # Cache parent categories for 1 hour
+        parent_categories = cache.get('browse_parent_categories')
+        if parent_categories is None:
+            parent_categories = list(Category.objects.filter(
+                parent__isnull=True, 
+                is_active=True
+            ).order_by('order', 'name').only('id', 'name', 'slug', 'order'))
+            cache.set('browse_parent_categories', parent_categories, 3600)
+        context['parent_categories'] = parent_categories
         
-        # Get current selected parent for child category display
-        selected_category_slug = self.request.GET.get('category', '')
+        # Handle selected category efficiently
+        selected_category_slug = self.request.GET.get('category', '').strip()
         context['selected_parent'] = None
         context['child_categories'] = []
         
         if selected_category_slug:
-            try:
-                selected_category = Category.objects.get(slug=selected_category_slug)
+            # Cache category lookup
+            cache_key = f'category_{selected_category_slug}'
+            selected_category = cache.get(cache_key)
+            if selected_category is None:
+                try:
+                    selected_category = Category.objects.select_related('parent').prefetch_related('children').get(slug=selected_category_slug)
+                    cache.set(cache_key, selected_category, 1800)  # 30 minutes
+                except Category.DoesNotExist:
+                    selected_category = None
+            
+            if selected_category:
                 if selected_category.parent:
-                    # If selected category is a child, show its parent and siblings
                     context['selected_parent'] = selected_category.parent
-                    context['child_categories'] = selected_category.parent.children.filter(is_active=True)
-                elif selected_category.is_parent:
-                    # If selected category is a parent, show its children
+                    context['child_categories'] = list(selected_category.parent.children.filter(is_active=True))
+                elif hasattr(selected_category, 'children'):
                     context['selected_parent'] = selected_category
-                    context['child_categories'] = selected_category.children.filter(is_active=True)
-            except Category.DoesNotExist:
-                pass
+                    context['child_categories'] = list(selected_category.children.filter(is_active=True))
         
+        # Store current filters
         context['current_filters'] = {
             'search': self.request.GET.get('search', ''),
-            'category': self.request.GET.get('category', ''),
+            'category': selected_category_slug,
             'location': self.request.GET.get('location', ''),
             'min_price': self.request.GET.get('min_price', ''),
             'max_price': self.request.GET.get('max_price', ''),
@@ -126,16 +151,42 @@ class ListingDetailView(DetailView):
         return obj
     
     def get_context_data(self, **kwargs):
+        from django.utils import timezone
         context = super().get_context_data(**kwargs)
+        
+        # Add today's date for the booking form
+        context['today'] = timezone.now().date()
         
         # Get reviews
         context['reviews'] = self.object.reviews.filter(
             is_approved=True
         ).select_related('reviewer')[:5]
         
-        # Review form for authenticated users
+        # Check if user can review this listing
+        context['can_review'] = False
+        context['review_message'] = ''
+        
         if self.request.user.is_authenticated:
-            context['review_form'] = ReviewForm()
+            if self.request.user == self.object.owner:
+                context['review_message'] = 'You cannot review your own listing.'
+            elif Review.objects.filter(listing=self.object, reviewer=self.request.user).exists():
+                context['review_message'] = 'You have already reviewed this item.'
+            else:
+                # Check if user has completed a rental for this item
+                from bookings.models import Booking
+                has_rented = Booking.objects.filter(
+                    listing=self.object,
+                    renter=self.request.user,
+                    status='completed'
+                ).exists()
+                
+                if has_rented:
+                    context['can_review'] = True
+                    context['review_form'] = ReviewForm()
+                else:
+                    context['review_message'] = 'You can only review items you have rented and completed.'
+        else:
+            context['review_message'] = 'Please log in to write a review.'
         
         # Other listings by the same owner
         context['other_listings'] = Listing.objects.filter(
@@ -242,7 +293,7 @@ class CategoryListView(ListView):
         
         location = self.request.GET.get('location')
         if location:
-            queryset = queryset.filter(city__icontains=location)
+            queryset = queryset.filter(city=location)
         
         min_price = self.request.GET.get('min_price')
         if min_price:
@@ -275,25 +326,50 @@ class CategoryListView(ListView):
         return context
 
 
-class AddReviewView(LoginRequiredMixin, CreateView):
-    model = Review
-    form_class = ReviewForm
+@login_required
+def add_review(request, slug):
+    """Function-based view to handle review submission"""
+    listing = get_object_or_404(Listing, slug=slug)
     
-    def form_valid(self, form):
-        listing = get_object_or_404(Listing, slug=self.kwargs['slug'])
-        
-        # Check if user has already reviewed this listing
-        if Review.objects.filter(listing=listing, reviewer=self.request.user).exists():
-            messages.error(self.request, 'You have already reviewed this listing.')
-            return redirect(listing.get_absolute_url())
-        
-        form.instance.listing = listing
-        form.instance.reviewer = self.request.user
-        
-        response = super().form_valid(form)
-        
-        messages.success(self.request, 'Your review has been added successfully!')
+    # Check if user is trying to review their own listing
+    if request.user == listing.owner:
+        messages.error(request, 'You cannot review your own listing.')
         return redirect(listing.get_absolute_url())
+    
+    # Check if user has already reviewed this listing
+    if Review.objects.filter(listing=listing, reviewer=request.user).exists():
+        messages.error(request, 'You have already reviewed this listing.')
+        return redirect(listing.get_absolute_url())
+    
+    # Check if user has actually rented this item (completed booking)
+    from bookings.models import Booking
+    has_rented = Booking.objects.filter(
+        listing=listing,
+        renter=request.user,
+        status='completed'
+    ).exists()
+    
+    if not has_rented:
+        messages.error(request, 'You can only review items you have rented and completed.')
+        return redirect(listing.get_absolute_url())
+    
+    if request.method == 'POST':
+        form = ReviewForm(request.POST)
+        if form.is_valid():
+            try:
+                review = form.save(commit=False)
+                review.listing = listing
+                review.reviewer = request.user
+                review.save()
+                
+                messages.success(request, 'Your review has been added successfully!')
+                return redirect(listing.get_absolute_url())
+            except Exception as e:
+                messages.error(request, 'There was an error saving your review. Please try again.')
+        else:
+            messages.error(request, 'Please provide both a rating (1-5 stars) and a comment.')
+    
+    return redirect(listing.get_absolute_url())
 
 
 def search_suggestions(request):
@@ -302,25 +378,31 @@ def search_suggestions(request):
     if len(query) < 2:
         return JsonResponse({'suggestions': []})
     
-    # Get listing suggestions
+    # Get listing suggestions with images
     listings = Listing.objects.filter(
         Q(title__icontains=query) | Q(description__icontains=query),
         status='active'
-    )[:5]
+    ).prefetch_related('images')[:5]
     
     # Get category suggestions
     categories = Category.objects.filter(name__icontains=query)[:3]
     
     suggestions = []
     
-    # Add listing suggestions
+    # Add listing suggestions with image, name, and price
     for listing in listings:
+        image_url = None
+        if listing.images.exists():
+            image_url = listing.images.first().image.url
+        
         suggestions.append({
             'type': 'listing',
             'title': listing.title,
             'url': listing.get_absolute_url(),
             'price': str(listing.price_per_day),
-            'location': listing.city
+            'location': listing.city,
+            'image': image_url,
+            'category': listing.category.name if listing.category else ''
         })
     
     # Add category suggestions

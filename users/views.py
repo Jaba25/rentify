@@ -12,6 +12,7 @@ from .models import UserProfile, Verification
 from .forms import CustomUserCreationForm, UserProfileForm, VerificationForm
 from listings.models import Listing
 from bookings.models import Booking
+from core.models import Notification
 
 
 class CustomLoginView(LoginView):
@@ -41,7 +42,7 @@ class RegisterView(FormView):
         
         messages.success(
             self.request, 
-            'Welcome to Rentify Georgia! Your account has been created successfully.'
+            'Welcome to Kiro! Your account has been created successfully.'
         )
         return super().form_valid(form)
 
@@ -232,4 +233,16 @@ class PublicProfileView(TemplateView):
             'verified': profile.is_verified,
         }
         
-        return context 
+        return context
+
+
+class NotificationListView(LoginRequiredMixin, ListView):
+    model = Notification
+    template_name = 'users/notifications.html'
+    context_object_name = 'notifications'
+    paginate_by = 20
+    
+    def get_queryset(self):
+        return Notification.objects.filter(
+            recipient=self.request.user
+        ).order_by('-created_at') 

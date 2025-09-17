@@ -1,0 +1,402 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Help Center - Kiro" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+.help-hero {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    padding: 80px 0;
+}
+
+.help-search {
+    background: white;
+    border-radius: 50px;
+    padding: 15px 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-top: 30px;
+}
+
+.help-category {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+
+.help-category:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.help-category i {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.faq-item {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.faq-question {
+    padding: 20px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-question:hover {
+    background: #f8f9fa;
+}
+
+.faq-answer {
+    padding: 0 20px 20px;
+    color: #6c757d;
+    display: none;
+}
+
+.faq-answer.show {
+    display: block;
+}
+
+.faq-icon {
+    transition: transform 0.3s ease;
+}
+
+.faq-icon.rotated {
+    transform: rotate(180deg);
+}
+
+.contact-cta {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.btn-outline-light:hover {
+    background: white;
+    color: #667eea;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="help-hero">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-3">{% trans "How can we help you?" %}</h1>
+        <p class="lead">{% trans "Find answers to common questions or get in touch with our support team" %}</p>
+        
+        <!-- Search Box -->
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="help-search">
+                    <div class="input-group">
+                        <input type="text" class="form-control border-0" placeholder="{% trans 'Search for help...' %}" id="helpSearch">
+                        <button class="btn btn-primary" type="button">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Help Categories -->
+<div class="container my-5">
+    <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+            <div class="help-category">
+                <i class="bi bi-person-plus"></i>
+                <h5>{% trans "Getting Started" %}</h5>
+                <p class="text-muted">{% trans "Learn how to create an account and start renting" %}</p>
+                <a href="#getting-started" class="btn btn-outline-primary btn-sm">{% trans "Learn More" %}</a>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+            <div class="help-category">
+                <i class="bi bi-plus-circle"></i>
+                <h5>{% trans "Listing Items" %}</h5>
+                <p class="text-muted">{% trans "How to list your items and manage your listings" %}</p>
+                <a href="#listing-items" class="btn btn-outline-primary btn-sm">{% trans "Learn More" %}</a>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+            <div class="help-category">
+                <i class="bi bi-calendar-check"></i>
+                <h5>{% trans "Booking & Renting" %}</h5>
+                <p class="text-muted">{% trans "Everything about booking and renting items" %}</p>
+                <a href="#booking-renting" class="btn btn-outline-primary btn-sm">{% trans "Learn More" %}</a>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+            <div class="help-category">
+                <i class="bi bi-credit-card"></i>
+                <h5>{% trans "Payments & Billing" %}</h5>
+                <p class="text-muted">{% trans "Payment methods, billing, and refunds" %}</p>
+                <a href="#payments-billing" class="btn btn-outline-primary btn-sm">{% trans "Learn More" %}</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FAQ Section -->
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h2>{% trans "Frequently Asked Questions" %}</h2>
+        <p class="text-muted">{% trans "Quick answers to the most common questions" %}</p>
+    </div>
+    
+    <!-- Getting Started FAQs -->
+    <div id="getting-started" class="mb-5">
+        <h3 class="mb-4">{% trans "Getting Started" %}</h3>
+        
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+                {% trans "How do I create an account?" %}
+                <i class="bi bi-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+                {% trans "Click 'Sign Up' in the top menu, fill in your details, and verify your email address. You can also sign up using your Google or Facebook account for faster registration." %}
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+                {% trans "Is Kiro free to use?" %}
+                <i class="bi bi-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+                {% trans "Yes! Creating an account and browsing items is completely free. We only charge a small service fee when you successfully complete a rental transaction." %}
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+                {% trans "What areas do you serve?" %}
+                <i class="bi bi-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+                {% trans "We currently serve major cities across Georgia including Tbilisi, Batumi, Kutaisi, and other locations. Check the location filter when browsing to see items available in your area." %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Listing Items FAQs -->
+    <div id="listing-items" class="mb-5">
+        <h3 class="mb-4">{% trans "Listing Items" %}</h3>
+        
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+                {% trans "What can I rent out on Kiro?" %}
+                <i class="bi bi-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+                {% trans "You can rent out almost anything! From electronics and tools to party equipment and vehicles. Items must be legal, safe, and in good working condition. Check our prohibited items list for restrictions." %}
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+                {% trans "How do I set the right price for my item?" %}
+                <i class="bi bi-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+                {% trans "Research similar items on our platform and consider factors like item value, demand, and rental duration. Start with competitive pricing and adjust based on booking frequency." %}
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+                {% trans "Do I need insurance for my items?" %}
+                <i class="bi bi-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+                {% trans "We provide basic damage protection for qualifying rentals. However, we recommend checking with your insurance provider about coverage for rental activities." %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Booking & Renting FAQs -->
+    <div id="booking-renting" class="mb-5">
+        <h3 class="mb-4">{% trans "Booking & Renting" %}</h3>
+        
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+                {% trans "How do I book an item?" %}
+                <i class="bi bi-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+                {% trans "Find the item you want, click 'Request to Rent', fill in your rental dates and details, then submit your request. The owner will review and respond to your booking request." %}
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+                {% trans "What happens after I submit a booking request?" %}
+                <i class="bi bi-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+                {% trans "The item owner will receive your request and can either approve or decline it. You'll get a notification with their decision. If approved, you can proceed with payment." %}
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+                {% trans "Can I cancel a booking?" %}
+                <i class="bi bi-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+                {% trans "Yes, you can cancel bookings according to our cancellation policy. Cancellation terms may vary depending on how far in advance you cancel." %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Payments & Billing FAQs -->
+    <div id="payments-billing" class="mb-5">
+        <h3 class="mb-4">{% trans "Payments & Billing" %}</h3>
+        
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+                {% trans "What payment methods do you accept?" %}
+                <i class="bi bi-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+                {% trans "We accept major credit cards, debit cards, and bank transfers. All payments are processed securely through our platform." %}
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+                {% trans "When do I get paid as an owner?" %}
+                <i class="bi bi-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+                {% trans "Payment is released to owners after the successful completion of the rental period and confirmation that the item was returned in good condition." %}
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+                {% trans "What are the service fees?" %}
+                <i class="bi bi-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+                {% trans "We charge a small service fee on completed transactions to cover platform costs, payment processing, and customer support. Fees are clearly displayed before you confirm any booking." %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Database FAQs -->
+    {% if faqs %}
+        <div class="mb-5">
+            <h3 class="mb-4">{% trans "Additional Questions" %}</h3>
+            {% for faq in faqs %}
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        {{ faq.question }}
+                        <i class="bi bi-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        {{ faq.answer|linebreaks }}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+
+<!-- Contact CTA -->
+<div class="container">
+    <div class="contact-cta">
+        <h3>{% trans "Still need help?" %}</h3>
+        <p class="mb-4">{% trans "Can't find what you're looking for? Our support team is here to help!" %}</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{% url 'core:contact' %}" class="btn btn-outline-light">
+                <i class="bi bi-envelope me-2"></i>{% trans "Contact Support" %}
+            </a>
+            <a href="mailto:support@kirogeorgia.com" class="btn btn-light">
+                <i class="bi bi-envelope-fill me-2"></i>{% trans "Email Us" %}
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function toggleFAQ(button) {
+    const answer = button.nextElementSibling;
+    const icon = button.querySelector('.faq-icon');
+    
+    // Close all other FAQs
+    document.querySelectorAll('.faq-answer.show').forEach(item => {
+        if (item !== answer) {
+            item.classList.remove('show');
+            item.previousElementSibling.querySelector('.faq-icon').classList.remove('rotated');
+        }
+    });
+    
+    // Toggle current FAQ
+    answer.classList.toggle('show');
+    icon.classList.toggle('rotated');
+}
+
+// Search functionality
+document.getElementById('helpSearch').addEventListener('input', function() {
+    const searchTerm = this.value.toLowerCase();
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question').textContent.toLowerCase();
+        const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+        
+        if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+            item.style.display = 'block';
+        } else {
+            item.style.display = searchTerm ? 'none' : 'block';
+        }
+    });
+});
+
+// Smooth scrolling for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+</script>
+{% endblock %}

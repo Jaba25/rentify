@@ -1,4 +1,4 @@
-// Rentify Georgia - Main JavaScript
+// Kiro - Main JavaScript
 
 document.addEventListener('DOMContentLoaded', function() {
     

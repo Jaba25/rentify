@@ -6,6 +6,7 @@ from django.utils.text import slugify
 from django.utils import timezone
 
 
+
 class Category(models.Model):
     name = models.CharField(max_length=100)
     slug = models.SlugField(unique=True)
@@ -130,6 +131,12 @@ class Listing(models.Model):
         if not self.slug:
             # Generate slug from title
             base_slug = slugify(self.title)
+            
+            # If slugify returns empty (common with non-Latin scripts like Georgian), create a fallback
+            if not base_slug:
+                # Create a temporary slug, will be updated after save when we have an ID
+                base_slug = f"listing-temp-{timezone.now().timestamp()}"
+            
             slug = base_slug
             counter = 1
             
@@ -141,6 +148,20 @@ class Listing(models.Model):
             self.slug = slug
         
         super().save(*args, **kwargs)
+        
+        # If we used a temporary slug and now have an ID, update it
+        if self.slug.startswith('listing-temp-') and self.pk:
+            base_slug = f"listing-{self.pk}"
+            slug = base_slug
+            counter = 1
+            
+            while Listing.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                slug = f"{base_slug}-{counter}"
+                counter += 1
+            
+            self.slug = slug
+            # Save again with the proper slug
+            super().save(update_fields=['slug'])
 
     def get_absolute_url(self):
         return reverse('listings:detail', kwargs={'slug': self.slug})
@@ -163,6 +184,71 @@ class Listing(models.Model):
             end_date__gte=start_date
         )
         return not overlapping_bookings.exists()
+    
+    def get_booked_dates(self):
+        """Get all booked dates for this listing"""
+        from bookings.models import Booking
+        from datetime import timedelta
+        
+        booked_dates = []
+        bookings = Booking.objects.filter(
+            listing=self,
+            status__in=['confirmed', 'active']
+        )
+        
+        for booking in bookings:
+            current_date = booking.start_date
+            while current_date <= booking.end_date:
+                booked_dates.append(current_date.strftime('%Y-%m-%d'))
+                current_date += timedelta(days=1)
+        
+        return booked_dates
+    
+    def get_availability_status(self):
+        """Get current availability status"""
+        from bookings.models import Booking
+        from django.utils import timezone
+        
+        # Check if currently rented
+        today = timezone.now().date()
+        active_booking = Booking.objects.filter(
+            listing=self,
+            status='active',
+            start_date__lte=today,
+            end_date__gte=today
+        ).first()
+        
+        if active_booking:
+            return {
+                'status': 'rented',
+                'message': f'Currently rented until {active_booking.end_date}',
+                'available_from': active_booking.end_date
+            }
+        
+        # Check upcoming bookings
+        upcoming_booking = Booking.objects.filter(
+            listing=self,
+            status='confirmed',
+            start_date__gt=today
+        ).order_by('start_date').first()
+        
+        if upcoming_booking:
+            return {
+                'status': 'available',
+                'message': f'Available until {upcoming_booking.start_date}',
+                'next_booking': upcoming_booking.start_date
+            }
+        
+        return {
+            'status': 'available',
+            'message': 'Available for booking',
+            'next_booking': None
+        }
+    
+    @property
+    def reviewers(self):
+        """Get all users who have reviewed this listing"""
+        return [review.reviewer for review in self.reviews.filter(is_approved=True)]
 
 
 class ListingImage(models.Model):

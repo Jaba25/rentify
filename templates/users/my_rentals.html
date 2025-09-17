@@ -2,7 +2,7 @@
 {% load static %}
 {% load category_trans %}
 
-{% block title %}My Rentals - Rentify Georgia{% endblock %}
+{% block title %}My Rentals - Kiro{% endblock %}
 
 {% block content %}
 <div class="container my-4">
@@ -222,7 +222,7 @@
                                         {% endif %}
                                         
                                         {% if booking.status in 'confirmed,active' %}
-                                            <a href="{% url 'core:message_renter' booking.id %}" 
+                                            <a href="{% url 'bookings:detail' booking.id %}#messages" 
                                                class="btn btn-outline-info btn-sm">
                                                 <i class="bi bi-chat-dots me-1"></i>Message
                                             </a>

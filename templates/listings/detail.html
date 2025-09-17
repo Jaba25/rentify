@@ -1,8 +1,10 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load i18n %}
 {% load category_trans %}
+{% load category_georgian %}
 
-{% block title %}{{ listing.title }} - Rentify Georgia{% endblock %}
+{% block title %}{{ listing.title }} - Kiro{% endblock %}
 
 {% block content %}
 <div class="container my-4">
@@ -52,7 +54,7 @@
                         {% if listing.images.count > 1 %}
                             <div class="position-absolute bottom-0 end-0 m-3">
                                 <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#allImagesModal">
-                                    <i class="bi bi-grid-3x3-gap me-1"></i>View All ({{ listing.images.count }})
+                                    <i class="bi bi-grid-3x3-gap me-1"></i>{% trans "View All" %} ({{ listing.images.count }})
                                 </button>
                             </div>
                         {% endif %}
@@ -79,7 +81,7 @@
                          style="height: 450px;">
                         <div class="text-center text-muted">
                             <i class="bi bi-image" style="font-size: 4rem;"></i>
-                            <p class="mt-2 mb-0">No images available</p>
+                            <p class="mt-2 mb-0">{% trans "No images available" %}</p>
                         </div>
                     </div>
                 {% endif %}
@@ -89,7 +91,7 @@
             <div class="mb-4">
                 <h1>{{ listing.title }}</h1>
                 <div class="d-flex align-items-center mb-3">
-                    <span class="badge bg-primary me-2">{{ listing.category.name|translate_category }}</span>
+                    <span class="badge bg-primary me-2">{{ listing.category.name|translate_category_georgian }}</span>
                     <span class="text-muted">
                         <i class="bi bi-geo-alt"></i> {{ listing.city }}
                     </span>
@@ -137,49 +139,162 @@
             {% if listing.rules or listing.damage_policy %}
                 <div class="card mb-4">
                     <div class="card-header">
-                        <h5 class="mb-0">Rules & Policies</h5>
+                        <h5 class="mb-0">{% trans "Rules & Policies" %}</h5>
                     </div>
                     <div class="card-body">
                         {% if listing.rules %}
-                            <h6>Usage Rules:</h6>
+                            <h6>{% trans "Usage Rules:" %}</h6>
                             <p>{{ listing.rules|linebreaks }}</p>
                         {% endif %}
                         {% if listing.damage_policy %}
-                            <h6>Damage Policy:</h6>
+                            <h6>{% trans "Damage Policy:" %}</h6>
                             <p>{{ listing.damage_policy|linebreaks }}</p>
                         {% endif %}
                     </div>
                 </div>
             {% endif %}
 
-            <!-- Reviews -->
-            {% if reviews %}
-                <div class="card">
-                    <div class="card-header">
-                        <h5 class="mb-0">Reviews</h5>
-                    </div>
-                    <div class="card-body">
-                        {% for review in reviews %}
-                            <div class="border-bottom pb-3 mb-3">
-                                <div class="d-flex align-items-center mb-2">
-                                    <strong>{{ review.reviewer.first_name|default:review.reviewer.username }}</strong>
-                                    <div class="ms-2">
-                                        {% for i in "12345" %}
-                                            {% if forloop.counter <= review.rating %}
-                                                <i class="bi bi-star-fill text-warning"></i>
-                                            {% else %}
-                                                <i class="bi bi-star text-muted"></i>
-                                            {% endif %}
-                                        {% endfor %}
-                                    </div>
-                                    <span class="text-muted ms-auto">{{ review.created_at|date:"M d, Y" }}</span>
-                                </div>
-                                <p>{{ review.comment }}</p>
+            <!-- Reviews Section -->
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-star-fill text-warning me-2"></i>Reviews
+                        {% if listing.total_reviews > 0 %}
+                            <span class="badge bg-primary ms-2">{{ listing.total_reviews }}</span>
+                        {% endif %}
+                    </h5>
+                    {% if listing.average_rating > 0 %}
+                        <div class="d-flex align-items-center">
+                            <span class="h5 mb-0 me-2">{{ listing.average_rating }}</span>
+                            <div class="star-rating-display">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= listing.average_rating %}
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                    {% else %}
+                                        <i class="bi bi-star text-muted"></i>
+                                    {% endif %}
+                                {% endfor %}
                             </div>
-                        {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    {% if reviews %}
+                        <!-- Reviews List -->
+                        <div class="reviews-list">
+                            {% for review in reviews %}
+                                <div class="review-item border-bottom pb-3 mb-3">
+                                    <div class="d-flex align-items-start">
+                                        <div class="review-avatar me-3">
+                                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" 
+                                                 style="width: 40px; height: 40px;">
+                                                <i class="bi bi-person text-white"></i>
+                                            </div>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                                <div>
+                                                    <h6 class="mb-1">{{ review.reviewer.first_name|default:review.reviewer.username }}</h6>
+                                                    <div class="star-rating-small">
+                                                        {% for i in "12345" %}
+                                                            {% if forloop.counter <= review.rating %}
+                                                                <i class="bi bi-star-fill text-warning"></i>
+                                                            {% else %}
+                                                                <i class="bi bi-star text-muted"></i>
+                                                            {% endif %}
+                                                        {% endfor %}
+                                                    </div>
+                                                </div>
+                                                <small class="text-muted">{{ review.created_at|date:"M d, Y" }}</small>
+                                            </div>
+                                            <p class="mb-0">{{ review.comment }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        
+                        {% if listing.total_reviews > 5 %}
+                            <div class="text-center mt-3">
+                                <button class="btn btn-outline-primary" onclick="loadMoreReviews()">
+                                    <i class="bi bi-arrow-down me-2"></i>{% trans "Load More Reviews" %}
+                                </button>
+                            </div>
+                        {% endif %}
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="bi bi-chat-quote text-muted" style="font-size: 3rem;"></i>
+                            <h6 class="text-muted mt-2">No reviews yet</h6>
+                            <p class="text-muted">Be the first to review this item!</p>
+                        </div>
+                    {% endif %}
+                    
+                    <!-- Add Review Form -->
+                    <div class="add-review-section mt-4 pt-4 border-top">
+                        <h6 class="mb-3">
+                            <i class="bi bi-pencil-square me-2"></i>Write a Review
+                        </h6>
+                        
+                        {% if can_review %}
+                            <!-- Show messages if any -->
+                            {% if messages %}
+                                {% for message in messages %}
+                                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                        {{ message }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                            
+                            <form id="reviewForm" method="post" action="{% url 'listings:add_review' listing.slug %}">
+                                {% csrf_token %}
+                                
+                                <!-- Star Rating Input -->
+                                <div class="mb-3">
+                                    <label class="form-label">Your Rating <span class="text-danger">*</span></label>
+                                    <div class="star-rating-input" data-rating="0">
+                                        <i class="bi bi-star star-input" data-value="1"></i>
+                                        <i class="bi bi-star star-input" data-value="2"></i>
+                                        <i class="bi bi-star star-input" data-value="3"></i>
+                                        <i class="bi bi-star star-input" data-value="4"></i>
+                                        <i class="bi bi-star star-input" data-value="5"></i>
+                                    </div>
+                                    <div class="rating-text mt-1">
+                                        <small class="text-muted" id="rating-description">Click stars to rate</small>
+                                    </div>
+                                    {{ review_form.rating }}
+                                </div>
+                                
+                                <!-- Comment Input -->
+                                <div class="mb-3">
+                                    <label for="{{ review_form.comment.id_for_label }}" class="form-label">Your Review <span class="text-danger">*</span></label>
+                                    {{ review_form.comment }}
+                                    <div class="form-text">Share your experience with this rental to help other users.</div>
+                                </div>
+                                
+                                <!-- Submit Button -->
+                                <div class="d-flex justify-content-end">
+                                    <button type="submit" class="btn btn-secondary" id="submitReview" disabled>
+                                        <i class="bi bi-exclamation-triangle me-2"></i>Complete Rating & Comment
+                                    </button>
+                                </div>
+                            </form>
+                        {% else %}
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle me-2"></i>
+                                {{ review_message }}
+                                {% if not user.is_authenticated %}
+                                    <div class="mt-2">
+                                        <a href="{% url 'users:login' %}?next={{ request.path }}" class="btn btn-outline-primary btn-sm">
+                                            <i class="bi bi-box-arrow-in-right me-2"></i>Login to Review
+                                        </a>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endif %}
                     </div>
                 </div>
-            {% endif %}
+            </div>
         </div>
 
         <!-- Sidebar -->
@@ -203,45 +318,64 @@
                         </p>
                     {% endif %}
 
-                    <div class="d-grid gap-2">
-                        {% if user.is_authenticated %}
-                            {% if user != listing.owner %}
-                                <a href="{% url 'bookings:create' listing.slug %}" class="btn btn-primary btn-lg">
-                                    <i class="bi bi-calendar-check"></i> Book Now
+                    {% if user.is_authenticated %}
+                        {% if user != listing.owner %}
+                            <!-- Simple Booking Button -->
+                            <div class="d-grid gap-2 mb-3">
+                                <button type="button" class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                    <i class="bi bi-calendar-check me-2"></i>Request to Rent
+                                </button>
+                            </div>
+                            
+                            <div class="text-center mb-3">
+                                <small class="text-muted">You won't be charged yet</small>
+                            </div>
+                            
+                            <div class="mt-3">
+                                <a href="{% url 'core:contact_owner' listing.slug %}" class="btn btn-outline-primary w-100">
+                                    <i class="bi bi-chat-dots me-2"></i>Message Owner
                                 </a>
-                                <a href="{% url 'core:message_owner' listing.slug %}" class="btn btn-outline-primary">
-                                    <i class="bi bi-chat-dots"></i> Message Owner
-                                </a>
-                            {% else %}
-                                <a href="{% url 'listings:edit' listing.slug %}" class="btn btn-warning">
-                                    <i class="bi bi-pencil"></i> Edit Listing
-                                </a>
-                            {% endif %}
+                            </div>
                         {% else %}
-                            <a href="{% url 'users:login' %}?next={{ request.path }}" class="btn btn-primary btn-lg">
-                                Login to Book
-                            </a>
+                            <div class="d-grid gap-2">
+                                <a href="{% url 'listings:edit' listing.slug %}" class="btn btn-warning">
+                                    <i class="bi bi-pencil me-2"></i>Edit Listing
+                                </a>
+                                <a href="{% url 'users:my_rentals' %}" class="btn btn-outline-primary">
+                                    <i class="bi bi-calendar-check me-2"></i>View Bookings
+                                </a>
+                            </div>
                         {% endif %}
-                    </div>
+                    {% else %}
+                        <div class="d-grid gap-2">
+                            <a href="{% url 'users:login' %}?next={{ request.path }}" class="btn btn-primary btn-lg">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Login to Book
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
 
-                    <!-- Owner Info -->
-                    <div class="border-top pt-3 mt-3">
-                        <div class="d-flex align-items-center">
-                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" 
-                                 style="width: 50px; height: 50px;">
-                                <i class="bi bi-person text-white"></i>
-                            </div>
-                            <div>
-                                <h6 class="mb-0">{{ listing.owner.first_name|default:listing.owner.username }}</h6>
-                                <small class="text-muted">Owner since {{ listing.owner.date_joined|date:"Y" }}</small>
-                            </div>
+
+
+            <!-- Owner Info -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" 
+                             style="width: 50px; height: 50px;">
+                            <i class="bi bi-person text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0">{{ listing.owner.first_name|default:listing.owner.username }}</h6>
+                            <small class="text-muted">Owner since {{ listing.owner.date_joined|date:"Y" }}</small>
                         </div>
                     </div>
 
                     <!-- Delivery Options -->
                     {% if listing.delivery_option != 'pickup' %}
                         <div class="border-top pt-3 mt-3">
-                            <h6><i class="bi bi-truck"></i> Delivery Available</h6>
+                            <h6><i class="bi bi-truck me-2"></i>Delivery Available</h6>
                             {% if listing.delivery_fee > 0 %}
                                 <p class="small text-muted">Delivery fee: ₾{{ listing.delivery_fee }}</p>
                             {% else %}
@@ -323,6 +457,168 @@
                         </div>
                     {% endfor %}
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Booking Modal -->
+{% if user.is_authenticated and user != listing.owner %}
+<div class="modal fade" id="bookingModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-calendar-check me-2"></i>Request to Rent - {{ listing.title }}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="rentalRequestForm" method="post" action="{% url 'bookings:create' listing.slug %}">
+                    {% csrf_token %}
+                    
+                    <!-- Rental Dates with Calendar -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">{% trans "Select dates" %}</h6>
+                        <div id="booking-calendar"></div>
+                        
+                        <!-- Hidden date inputs for form submission -->
+                        <input type="hidden" id="start_date" name="start_date" required>
+                        <input type="hidden" id="end_date" name="end_date" required>
+                        
+                        <!-- Selected dates display -->
+                        <div id="selected-dates-display" class="mt-3 p-3 bg-light rounded" style="display: none;">
+                            <div class="row text-center">
+                                <div class="col-md-4">
+                                    <strong>{% trans "Start date" %}:</strong><br>
+                                    <span id="display-start-date">-</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <strong>{% trans "End date" %}:</strong><br>
+                                    <span id="display-end-date">-</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <strong>{% trans "Total days" %}:</strong><br>
+                                    <span id="display-total-days">-</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pricing breakdown -->
+                        <div id="pricing-breakdown"></div>
+                    </div>
+                    
+                    <!-- Contact Info -->
+                    <div class="mb-4">
+                        <label for="phone_number" class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="phone_number" name="phone_number" 
+                               placeholder="Enter your phone number" required>
+                        <div class="form-text">We'll use this to contact you about your rental request.</div>
+                    </div>
+                    
+                    <!-- Reason for Rental -->
+                    <div class="mb-4">
+                        <label for="rental_reason" class="form-label">Why do you need this item?</label>
+                        <textarea class="form-control" id="rental_reason" name="rental_reason" 
+                                  rows="3" placeholder="Tell us about your project or event..." required></textarea>
+                        <div class="form-text">This helps the owner understand your needs and approve your request.</div>
+                    </div>
+                    
+                    <!-- Pickup & Delivery Addresses -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label for="pickup_address" class="form-label">Pickup Address</label>
+                            <textarea class="form-control" id="pickup_address" name="pickup_address" 
+                                      rows="2" placeholder="Where would you like to pick up the item?" required></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="delivery_address" class="form-label">Delivery Address (Optional)</label>
+                            <textarea class="form-control" id="delivery_address" name="delivery_address" 
+                                      rows="2" placeholder="Delivery address if applicable"></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Special Instructions -->
+                    <div class="mb-4">
+                        <label for="special_instructions" class="form-label">Special Instructions (Optional)</label>
+                        <textarea class="form-control" id="special_instructions" name="special_instructions" 
+                                  rows="2" placeholder="Any special requests or questions..."></textarea>
+                    </div>
+                    
+                    <!-- Price Calculator -->
+                    <div id="modalPriceCalculator" class="card mb-4" style="display: none;">
+                        <div class="card-header">
+                            <h6 class="mb-0">Rental Summary</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center mb-3">
+                                <div class="col-4">
+                                    <div class="fw-bold text-primary" id="modalTotalDays">0</div>
+                                    <small class="text-muted">Days</small>
+                                </div>
+                                <div class="col-4">
+                                    <div class="fw-bold text-success" id="modalTotalPrice">₾0</div>
+                                    <small class="text-muted">Total</small>
+                                </div>
+                                <div class="col-4">
+                                    <div class="fw-bold text-warning" id="modalDeposit">₾0</div>
+                                    <small class="text-muted">Deposit (10%)</small>
+                                </div>
+                            </div>
+                            
+                            <div class="border-top pt-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>Subtotal (₾{{ listing.price_per_day }}/day):</span>
+                                    <span id="modalSubtotal">₾0</span>
+                                </div>
+                                {% if listing.delivery_fee > 0 %}
+                                <div class="d-flex justify-content-between">
+                                    <span>Delivery fee:</span>
+                                    <span>₾{{ listing.delivery_fee }}</span>
+                                </div>
+                                {% endif %}
+                                {% if listing.security_deposit > 0 %}
+                                <div class="d-flex justify-content-between">
+                                    <span>Security deposit:</span>
+                                    <span>₾{{ listing.security_deposit }}</span>
+                                </div>
+                                {% endif %}
+                                <div class="d-flex justify-content-between">
+                                    <span>Service fee (5%):</span>
+                                    <span id="modalServiceFee">₾0</span>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between fw-bold">
+                                    <span>Total Amount:</span>
+                                    <span id="modalTotalAmount">₾0</span>
+                                </div>
+                                <div class="d-flex justify-content-between text-warning">
+                                    <span><strong>Required Deposit (10%):</strong></span>
+                                    <span id="modalRequiredDeposit">₾0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                    
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <strong>Note:</strong> You'll need to pay a 10% deposit to secure your booking. The remaining balance will be due upon pickup or delivery.
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="submitRentalRequest">
+                            <i class="bi bi-send me-2"></i>Send Rental Request
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer" style="display: none;">
+                <!-- Footer hidden since buttons are now inside form -->
             </div>
         </div>
     </div>
@@ -419,6 +715,119 @@
     }
 }
 
+/* Booking Calendar Styles */
+#booking-calendar {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    margin-bottom: 1rem;
+}
+
+.calendar-day-header {
+    padding: 8px 4px;
+    font-size: 0.8rem;
+    color: #6c757d;
+    text-align: center;
+    font-weight: bold;
+}
+
+.calendar-day {
+    padding: 8px 4px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.calendar-day.available-date {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    cursor: pointer;
+}
+
+.calendar-day.available-date:hover {
+    background-color: #e9ecef;
+    border-color: #0d6efd;
+    transform: scale(1.05);
+}
+
+.calendar-day.booked-date {
+    background-color: #dc3545;
+    color: white;
+    cursor: not-allowed;
+    border: 1px solid #dc3545;
+}
+
+.calendar-day.booked-date::after {
+    content: '✕';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.calendar-day.selected-date {
+    background-color: #0d6efd;
+    color: white;
+    border: 1px solid #0d6efd;
+    font-weight: bold;
+}
+
+.calendar-day.past-date {
+    color: #adb5bd;
+    cursor: not-allowed;
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+}
+
+.calendar-day.other-month {
+    color: #adb5bd;
+    background-color: transparent;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.calendar-legend {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.calendar-legend .badge {
+    font-size: 0.7rem;
+}
+
+/* Responsive calendar */
+@media (max-width: 576px) {
+    .calendar-day {
+        min-height: 32px;
+        font-size: 0.8rem;
+        padding: 4px 2px;
+    }
+    
+    .calendar-day-header {
+        font-size: 0.7rem;
+        padding: 6px 2px;
+    }
+}
+
 /* Pricing card specific styling */
 .pricing-card {
     border-radius: 12px;
@@ -442,6 +851,110 @@
         margin-top: 1rem !important;
         padding-top: 1rem !important;
     }
+}
+
+/* Review Section Styling */
+.review-item {
+    transition: all 0.2s ease;
+}
+
+.review-item:hover {
+    background-color: rgba(0,0,0,0.02);
+    border-radius: 8px;
+    padding: 15px !important;
+    margin: -15px -15px 15px -15px !important;
+}
+
+.review-avatar {
+    flex-shrink: 0;
+}
+
+.star-rating-display i,
+.star-rating-small i {
+    font-size: 1rem;
+    margin-right: 2px;
+}
+
+.star-rating-small i {
+    font-size: 0.9rem;
+}
+
+/* Interactive Star Rating Input */
+.star-rating-input {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.star-rating-input .star-input {
+    font-size: 1.5rem;
+    color: #ddd;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.star-rating-input .star-input:hover {
+    color: #ffc107;
+    transform: scale(1.1);
+}
+
+.star-rating-input .star-input.active {
+    color: #ffc107;
+}
+
+.star-rating-input .star-input.bi-star-fill {
+    color: #ffc107;
+}
+
+/* Rating descriptions */
+.rating-text {
+    min-height: 20px;
+}
+
+#rating-description {
+    font-style: italic;
+    transition: all 0.3s ease;
+}
+
+/* Review form styling */
+.add-review-section {
+    background: rgba(0,0,0,0.02);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+#reviewForm textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+#submitReview:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Reviews list improvements */
+.reviews-list {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.reviews-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.reviews-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.reviews-list::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.reviews-list::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
 }
 </style>
 {% endblock %}
@@ -507,6 +1020,581 @@ document.addEventListener('keydown', function(e) {
         }
     }
 });
+
+// Booking form functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Modal booking functionality
+    const startDateInput = document.getElementById('rental_start_date');
+    const endDateInput = document.getElementById('rental_end_date');
+    const phoneInput = document.getElementById('phone_number');
+    const reasonInput = document.getElementById('rental_reason');
+    const submitBtn = document.getElementById('submitRentalRequest');
+    const priceCalculator = document.getElementById('modalPriceCalculator');
+    
+    if (startDateInput && endDateInput && phoneInput && reasonInput && submitBtn) {
+        const pricePerDay = {{ listing.price_per_day }};
+        const deliveryFee = {{ listing.delivery_fee|default:0 }};
+        const securityDeposit = {{ listing.security_deposit|default:0 }};
+        const serviceFeeRate = 0.05;
+        
+        // Star Rating System
+        initializeStarRating();
+        
+        function calculateModalPrice() {
+            if (!startDateInput.value || !endDateInput.value) {
+                priceCalculator.style.display = 'none';
+                return;
+            }
+            
+            const startDate = new Date(startDateInput.value);
+            const endDate = new Date(endDateInput.value);
+            
+            if (endDate <= startDate) {
+                priceCalculator.style.display = 'none';
+                return;
+            }
+            
+            const timeDiff = endDate - startDate;
+            const days = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+            
+            const subtotal = days * pricePerDay;
+            const serviceFee = subtotal * serviceFeeRate;
+            const total = subtotal + serviceFee + deliveryFee + securityDeposit;
+            const deposit = total * 0.1; // 10% deposit
+            
+            // Update display
+            document.getElementById('modalTotalDays').textContent = days;
+            document.getElementById('modalTotalPrice').textContent = `₾${total.toFixed(2)}`;
+            document.getElementById('modalDeposit').textContent = `₾${deposit.toFixed(2)}`;
+            document.getElementById('modalSubtotal').textContent = `₾${subtotal.toFixed(2)}`;
+            document.getElementById('modalServiceFee').textContent = `₾${serviceFee.toFixed(2)}`;
+            document.getElementById('modalTotalAmount').textContent = `₾${total.toFixed(2)}`;
+            document.getElementById('modalRequiredDeposit').textContent = `₾${deposit.toFixed(2)}`;
+            
+            priceCalculator.style.display = 'block';
+        }
+        
+        function updateEndDateMin() {
+            if (startDateInput.value) {
+                const startDate = new Date(startDateInput.value);
+                startDate.setDate(startDate.getDate() + 1);
+                endDateInput.min = startDate.toISOString().split('T')[0];
+            }
+        }
+        
+        function validateForm() {
+            const isValid = startDateInput.value && 
+                           endDateInput.value && 
+                           phoneInput.value.trim() && 
+                           reasonInput.value.trim();
+            
+            submitBtn.disabled = !isValid;
+            
+            if (isValid) {
+                calculateModalPrice();
+            }
+        }
+        
+        // Event listeners
+        startDateInput.addEventListener('change', function() {
+            updateEndDateMin();
+            validateForm();
+        });
+        
+        endDateInput.addEventListener('change', validateForm);
+        phoneInput.addEventListener('input', validateForm);
+        reasonInput.addEventListener('input', validateForm);
+        
+        // Handle form submission
+        submitBtn.addEventListener('click', function() {
+            if (!startDateInput.value || !endDateInput.value || !phoneInput.value.trim() || !reasonInput.value.trim()) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Disable button and show loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Sending Request...';
+            
+            // Create form data
+            const formData = new FormData();
+            formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
+            formData.append('start_date', startDateInput.value);
+            formData.append('end_date', endDateInput.value);
+            formData.append('phone_number', phoneInput.value);
+            formData.append('rental_reason', reasonInput.value);
+            formData.append('special_instructions', document.getElementById('modal_special_instructions').value);
+            
+            // Submit booking request
+            fetch(`/bookings/create/{{ listing.slug }}/`, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (response.ok) {
+                    return response.text();
+                } else {
+                    throw new Error('Request failed');
+                }
+            })
+            .then(html => {
+                // Success - close modal and redirect
+                alert('Booking request sent successfully!');
+                const modal = bootstrap.Modal.getInstance(document.getElementById('bookingModal'));
+                if (modal) modal.hide();
+                window.location.href = '/auth/my-bookings/';
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error submitting booking request. Please try again.');
+            })
+            .finally(() => {
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="bi bi-send me-2"></i>Send Rental Request';
+            });
+        });
+    }
+});
+
+// Initialize booking calendar when modal is shown
+document.addEventListener('DOMContentLoaded', function() {
+    let bookingCalendar = null;
+    
+    // Initialize calendar when booking modal is shown
+    const bookingModal = document.getElementById('bookingModal');
+    if (bookingModal) {
+        bookingModal.addEventListener('shown.bs.modal', function() {
+            if (!bookingCalendar) {
+                bookingCalendar = new BookingCalendar({{ listing.id }}, {
+                    dailyRate: {{ listing.price_per_day }},
+                    securityDeposit: {{ listing.security_deposit }},
+                    deliveryFee: {{ listing.delivery_fee|default:0 }},
+                    minDays: {{ listing.min_rental_days|default:1 }},
+                    maxDays: {{ listing.max_rental_days|default:30 }}
+                });
+                
+                // Update selected dates display when dates change
+                const originalUpdateDateInputs = bookingCalendar.updateDateInputs;
+                bookingCalendar.updateDateInputs = function() {
+                    originalUpdateDateInputs.call(this);
+                    updateSelectedDatesDisplay();
+                };
+            }
+        });
+    }
+    
+    function updateSelectedDatesDisplay() {
+        const startInput = document.getElementById('start_date');
+        const endInput = document.getElementById('end_date');
+        const display = document.getElementById('selected-dates-display');
+        
+        if (startInput.value && endInput.value) {
+            const startDate = new Date(startInput.value);
+            const endDate = new Date(endInput.value);
+            const days = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
+            
+            document.getElementById('display-start-date').textContent = startDate.toLocaleDateString('ka-GE');
+            document.getElementById('display-end-date').textContent = endDate.toLocaleDateString('ka-GE');
+            document.getElementById('display-total-days').textContent = days + ' დღე';
+            
+            display.style.display = 'block';
+        } else {
+            display.style.display = 'none';
+        }
+    }
+});
 </script>
+
+<!-- Include booking calendar script -->
+<script src="{% static 'js/booking-calendar.js' %}"></script>
 {% endblock %}
-{% endblock %} 
+<script>
+// Image carousel functionality
+let currentSlide = 0;
+const totalSlides = {{ listing.images.count|default:0 }};
+
+// Go to specific slide
+function goToSlide(slideIndex) {
+    currentSlide = slideIndex;
+    
+    // Update carousel
+    const carousel = bootstrap.Carousel.getOrCreateInstance(document.getElementById('listingCarousel'));
+    carousel.to(slideIndex);
+    
+    // Update thumbnail active state
+    document.querySelectorAll('.thumbnail-image').forEach((img, index) => {
+        if (index === slideIndex) {
+            img.classList.add('active');
+        } else {
+            img.classList.remove('active');
+        }
+    });
+    
+    // Update counter
+    const counter = document.getElementById('currentImage');
+    if (counter) {
+        counter.textContent = slideIndex + 1;
+    }
+}
+
+// Show image in modal
+function showImageInModal(imageUrl) {
+    document.getElementById('modalImage').src = imageUrl;
+    const modal = new bootstrap.Modal(document.getElementById('imageModal'));
+    modal.show();
+}
+
+// Star Rating System - Fixed Version
+function initializeStarRating() {
+    // Wait a bit for DOM to be fully ready
+    setTimeout(() => {
+        const starContainer = document.querySelector('.star-rating-input');
+        const ratingInput = document.getElementById('rating-input');
+        const ratingDescription = document.getElementById('rating-description');
+        const submitButton = document.getElementById('submitReview');
+        const commentTextarea = document.querySelector('#reviewForm textarea[name="comment"]');
+        
+        if (!starContainer || !submitButton) {
+            console.log('Star rating elements not found');
+            return;
+        }
+        
+        const stars = starContainer.querySelectorAll('.star-input');
+        if (stars.length === 0) {
+            console.log('No stars found');
+            return;
+        }
+        
+        const ratingTexts = {
+            1: 'Poor - Not satisfied',
+            2: 'Fair - Below expectations', 
+            3: 'Good - Met expectations',
+            4: 'Very Good - Exceeded expectations',
+            5: 'Excellent - Outstanding!'
+        };
+        
+        let currentRating = 0;
+        
+        // Make stars interactive
+        stars.forEach((star, index) => {
+            star.style.cursor = 'pointer';
+            star.style.fontSize = '1.5rem';
+            star.style.color = '#ddd';
+            star.style.transition = 'color 0.2s ease';
+            
+            // Hover effects
+            star.addEventListener('mouseenter', () => {
+                for (let i = 0; i <= index; i++) {
+                    stars[i].style.color = '#ffc107';
+                }
+                if (ratingDescription) {
+                    ratingDescription.textContent = ratingTexts[index + 1];
+                    ratingDescription.style.color = '#ffc107';
+                }
+            });
+            
+            star.addEventListener('mouseleave', () => {
+                // Reset to current rating
+                stars.forEach((s, i) => {
+                    if (i < currentRating) {
+                        s.style.color = '#ffc107';
+                        s.classList.remove('bi-star');
+                        s.classList.add('bi-star-fill');
+                    } else {
+                        s.style.color = '#ddd';
+                        s.classList.remove('bi-star-fill');
+                        s.classList.add('bi-star');
+                    }
+                });
+                
+                if (ratingDescription) {
+                    if (currentRating > 0) {
+                        ratingDescription.textContent = ratingTexts[currentRating];
+                        ratingDescription.style.color = '#ffc107';
+                    } else {
+                        ratingDescription.textContent = 'Click stars to rate';
+                        ratingDescription.style.color = '#6c757d';
+                    }
+                }
+            });
+            
+            // Click handler
+            star.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                currentRating = index + 1;
+                
+                // Update visual state
+                stars.forEach((s, i) => {
+                    if (i < currentRating) {
+                        s.style.color = '#ffc107';
+                        s.classList.remove('bi-star');
+                        s.classList.add('bi-star-fill');
+                    } else {
+                        s.style.color = '#ddd';
+                        s.classList.remove('bi-star-fill');
+                        s.classList.add('bi-star');
+                    }
+                });
+                
+                // Update hidden input
+                if (ratingInput) {
+                    ratingInput.value = currentRating;
+                }
+                
+                // Update description
+                if (ratingDescription) {
+                    ratingDescription.textContent = ratingTexts[currentRating];
+                    ratingDescription.style.color = '#ffc107';
+                }
+                
+                // Update form validation
+                updateSubmitButton();
+            });
+        });
+        
+        function updateSubmitButton() {
+            if (!submitButton || !commentTextarea) return;
+            
+            const hasRating = currentRating > 0;
+            const hasComment = commentTextarea.value.trim().length > 0;
+            
+            if (hasRating && hasComment) {
+                submitButton.disabled = false;
+                submitButton.className = 'btn btn-primary';
+                submitButton.innerHTML = '<i class="bi bi-send me-2"></i>Submit Review';
+            } else {
+                submitButton.disabled = true;
+                submitButton.className = 'btn btn-secondary';
+                if (!hasRating && !hasComment) {
+                    submitButton.innerHTML = '<i class="bi bi-exclamation-triangle me-2"></i>Select Rating & Write Comment';
+                } else if (!hasRating) {
+                    submitButton.innerHTML = '<i class="bi bi-star me-2"></i>Select Rating';
+                } else {
+                    submitButton.innerHTML = '<i class="bi bi-pencil me-2"></i>Write Comment';
+                }
+            }
+        }
+        
+        // Listen for comment changes
+        if (commentTextarea) {
+            commentTextarea.addEventListener('input', updateSubmitButton);
+            commentTextarea.addEventListener('keyup', updateSubmitButton);
+        }
+        
+        // Initial state
+        updateSubmitButton();
+        
+    }, 100);
+}
+
+// Load more reviews functionality
+function loadMoreReviews() {
+    const button = event.target;
+    button.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Loading...';
+    button.disabled = true;
+    
+    // Simulate loading
+    setTimeout(() => {
+        button.innerHTML = '<i class="bi bi-check me-2"></i>All reviews loaded';
+        button.classList.remove('btn-outline-primary');
+        button.classList.add('btn-success');
+    }, 1000);
+}
+
+// Booking form functionality
+function calculateModalPrice() {
+    const startDateInput = document.getElementById('rental_start_date');
+    const endDateInput = document.getElementById('rental_end_date');
+    const priceCalculator = document.getElementById('modalPriceCalculator');
+    
+    if (!startDateInput || !endDateInput || !startDateInput.value || !endDateInput.value) {
+        if (priceCalculator) priceCalculator.style.display = 'none';
+        return;
+    }
+    
+    const startDate = new Date(startDateInput.value);
+    const endDate = new Date(endDateInput.value);
+    
+    if (endDate <= startDate) {
+        if (priceCalculator) priceCalculator.style.display = 'none';
+        return;
+    }
+    
+    const timeDiff = endDate - startDate;
+    const days = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+    const pricePerDay = {{ listing.price_per_day }};
+    const deliveryFee = {{ listing.delivery_fee|default:0 }};
+    const securityDeposit = {{ listing.security_deposit|default:0 }};
+    const serviceFeeRate = 0.05;
+    
+    const subtotal = days * pricePerDay;
+    const serviceFee = subtotal * serviceFeeRate;
+    const total = subtotal + serviceFee + deliveryFee + securityDeposit;
+    const deposit = total * 0.1; // 10% deposit
+    
+    // Update display
+    const elements = {
+        'modalTotalDays': days,
+        'modalTotalPrice': `₾${total.toFixed(2)}`,
+        'modalDeposit': `₾${deposit.toFixed(2)}`,
+        'modalSubtotal': `₾${subtotal.toFixed(2)}`
+    };
+    
+    Object.entries(elements).forEach(([id, value]) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value;
+    });
+    
+    if (priceCalculator) priceCalculator.style.display = 'block';
+}
+
+// Initialize everything when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize star rating
+    initializeStarRating();
+    
+    // Listen for carousel slide events
+    const carousel = document.getElementById('listingCarousel');
+    if (carousel) {
+        carousel.addEventListener('slide.bs.carousel', function(e) {
+            const newIndex = e.to;
+            goToSlide(newIndex);
+        });
+    }
+    
+    // Initialize image modal from main images
+    document.querySelectorAll('.listing-main-image').forEach(img => {
+        img.addEventListener('click', function() {
+            showImageInModal(this.dataset.imageUrl);
+        });
+    });
+    
+    // Booking form validation and submission
+    const startDateInput = document.getElementById('rental_start_date');
+    const endDateInput = document.getElementById('rental_end_date');
+    const phoneInput = document.getElementById('phone_number');
+    const reasonInput = document.getElementById('rental_reason');
+    const submitBtn = document.getElementById('submitRentalRequest');
+    const rentalForm = document.getElementById('rentalRequestForm');
+    
+    if (startDateInput && endDateInput) {
+        function updateEndDateMin() {
+            if (startDateInput.value) {
+                const startDate = new Date(startDateInput.value);
+                startDate.setDate(startDate.getDate() + 1);
+                endDateInput.min = startDate.toISOString().split('T')[0];
+            }
+        }
+        
+        function validateBookingForm() {
+            const pickupAddressInput = document.getElementById('pickup_address');
+            const isValid = startDateInput.value && 
+                           endDateInput.value && 
+                           phoneInput && phoneInput.value.trim() && 
+                           reasonInput && reasonInput.value.trim() &&
+                           pickupAddressInput && pickupAddressInput.value.trim();
+            
+            if (submitBtn) submitBtn.disabled = !isValid;
+            
+            if (isValid) {
+                calculateModalPrice();
+            }
+        }
+        
+        // Event listeners for booking form
+        startDateInput.addEventListener('change', function() {
+            updateEndDateMin();
+            validateBookingForm();
+        });
+        
+        endDateInput.addEventListener('change', validateBookingForm);
+        if (phoneInput) phoneInput.addEventListener('input', validateBookingForm);
+        if (reasonInput) reasonInput.addEventListener('input', validateBookingForm);
+        
+        // Add event listener for pickup address field
+        const pickupAddressInput = document.getElementById('pickup_address');
+        if (pickupAddressInput) pickupAddressInput.addEventListener('input', validateBookingForm);
+        
+        // Initial validation call to set correct button state
+        validateBookingForm();
+        
+        // Handle form submission
+        if (submitBtn && rentalForm) {
+            submitBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                if (submitBtn.disabled) {
+                    return;
+                }
+                
+                // Disable button to prevent double submission
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Sending Request...';
+                
+                // Create form data
+                const formData = new FormData();
+                formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
+                formData.append('start_date', startDateInput.value);
+                formData.append('end_date', endDateInput.value);
+                formData.append('phone_number', phoneInput.value);
+                formData.append('rental_reason', reasonInput.value);
+                
+                const specialInstructions = document.getElementById('modal_special_instructions');
+                if (specialInstructions && specialInstructions.value.trim()) {
+                    formData.append('special_instructions', specialInstructions.value);
+                }
+                
+                // Submit the form
+                fetch(`{% url 'bookings:create' listing.slug %}`, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        // Success - redirect to booking detail or show success message
+                        window.location.href = response.url || `{% url 'listings:detail' listing.slug %}`;
+                    } else {
+                        throw new Error('Network response was not ok');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Re-enable button and show error
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="bi bi-send me-2"></i>Send Rental Request';
+                    
+                    // Show error message
+                    const alertDiv = document.createElement('div');
+                    alertDiv.className = 'alert alert-danger alert-dismissible fade show mt-3';
+                    alertDiv.innerHTML = `
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        There was an error sending your rental request. Please try again.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    `;
+                    rentalForm.appendChild(alertDiv);
+                });
+            });
+        }
+    }
+    
+    // Keyboard navigation for image modal
+    document.addEventListener('keydown', function(e) {
+        const imageModal = document.getElementById('imageModal');
+        if (imageModal && imageModal.classList.contains('show')) {
+            if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                goToSlide(currentSlide - 1);
+            } else if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) {
+                goToSlide(currentSlide + 1);
+            }
+        }
+    });
+});
+</script>
+
+{% endblock %}

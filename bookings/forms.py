@@ -8,12 +8,14 @@ class BookingForm(forms.ModelForm):
     class Meta:
         model = Booking
         fields = [
-            'start_date', 'end_date', 'special_instructions',
-            'pickup_address', 'delivery_address'
+            'start_date', 'end_date', 'phone_number', 'rental_reason',
+            'special_instructions', 'pickup_address', 'delivery_address'
         ]
         widgets = {
             'start_date': forms.DateInput(attrs={'type': 'date'}),
             'end_date': forms.DateInput(attrs={'type': 'date'}),
+            'phone_number': forms.TextInput(attrs={'type': 'tel'}),
+            'rental_reason': forms.Textarea(attrs={'rows': 3}),
             'special_instructions': forms.Textarea(attrs={'rows': 3}),
             'pickup_address': forms.Textarea(attrs={'rows': 2}),
             'delivery_address': forms.Textarea(attrs={'rows': 2}),

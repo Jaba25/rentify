@@ -1,0 +1,12 @@
+# This file ensures the categories directory exists
+# Upload your category images here:
+# - tools-equipment.jpg (400x400px)
+# - electronics.jpg (400x400px)  
+# - vehicles-transport.jpg (400x400px)
+# - events-parties.jpg (400x400px)
+# - outdoor-adventure.jpg (400x400px)
+# - home-living.jpg (400x400px)
+# - business-office.jpg (400x400px)
+# - browse-all.jpg (400x400px)
+#
+# See CATEGORY_IMAGES_GUIDE.md for full instructions 

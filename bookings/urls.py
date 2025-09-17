@@ -14,8 +14,10 @@ urlpatterns = [
     path('<int:pk>/cancel/', views.cancel_booking, name='cancel'),
     
     # Messaging
-    path('<int:booking_pk>/message/', views.AddBookingMessageView.as_view(), name='add_message'),
+    path('<int:booking_pk>/message/', views.add_booking_message, name='add_message'),
+    path('<int:booking_pk>/messages/', views.get_booking_messages, name='get_messages'),
     
     # AJAX endpoints
     path('api/check-availability/', views.check_availability, name='check_availability'),
+    path('api/availability/<int:listing_id>/', views.listing_availability, name='listing_availability'),
 ] 

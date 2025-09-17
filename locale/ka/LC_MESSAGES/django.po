@@ -1,13 +1,13 @@
-# Georgian (ka) translations for Rentify Georgia
-# Copyright (C) 2024 Rentify Georgia
+# Georgian (ka) translations for Kiro
+# Copyright (C) 2024 Kiro
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-11 19:30+0400\n"
-"PO-Revision-Date: 2024-07-11 16:00+0000\n"
+"POT-Creation-Date: 2025-07-12 15:00+0400\n"
+"PO-Revision-Date: 2024-07-12 15:00+0000\n"
 "Last-Translator: System\n"
 "Language-Team: Georgian\n"
 "Language: ka\n"
@@ -16,9 +16,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: templates/base.html:8 templates/core/home.html:6
-msgid "Rentify Georgia - Need it once? Rent it instead."
-msgstr "რენტიფაი საქართველო - ერთხელ გჭირდება? იქირავე!"
+# Base template translations
+#: templates/base.html:8
+msgid "Kiro - Need it once? Rent it instead."
+msgstr "კირო - ერთხელ გჭირდება? იქირავე!"
 
 #: templates/base.html:34
 msgid "Browse"
@@ -28,7 +29,7 @@ msgstr "ძებნა"
 msgid "How it Works"
 msgstr "როგორ მუშაობს"
 
-#: templates/base.html:40 templates/core/trust_safety.html:13
+#: templates/base.html:40
 msgid "Trust & Safety"
 msgstr "ნდობა და უსაფრთხოება"
 
@@ -44,8 +45,7 @@ msgstr "ჩემი განცხადებები"
 msgid "My Bookings"
 msgstr "ჩემი დაჯავშნები"
 
-#: templates/base.html:107 templates/core/home.html:311
-#: templates/core/how_it_works.html:22 templates/listings/browse.html:210
+#: templates/base.html:107
 msgid "List an Item"
 msgstr "ნივთის დაყენება"
 
@@ -61,208 +61,958 @@ msgstr "შესვლა"
 msgid "Sign Up"
 msgstr "რეგისტრაცია"
 
-# Home page translations
+# Homepage translations
+#: templates/core/home.html:4
+msgid "Kiro - Rent Everything You Need"
+msgstr "კირო - იქირავეთ ყველაფერი რაც გჭირდებათ"
+
 #: templates/core/home.html:14
-msgid "Need it once? Rent it instead."
-msgstr "ერთხელ გჭირდება? იქირავე!"
+msgid "Georgia's #1 Rental Platform"
+msgstr "საქართველოს #1 ქირაობის პლატფორმა"
 
-#: templates/core/home.html:16
-msgid "Discover thousands of items available for rent in Georgia. From tools to electronics, find what you need without buying."
-msgstr "აღმოაჩინეთ ათასობით ნივთი, რომელიც ქირაობისთვისაა ხელმისაწვდომი საქართველოში. ხელსაწყოებიდან ელექტრონიკამდე, იპოვეთ რაც გჭირდებათ ყიდვის გარეშე."
+#: templates/core/home.html:17
+msgid "Rent Everything You Need"
+msgstr "იქირავეთ ყველაფერი რაც გჭირდებათ"
 
-#: templates/core/home.html:24
-msgid "All Categories"
-msgstr "ყველა კატეგორია"
+#: templates/core/home.html:18
+msgid "Anytime, Anywhere"
+msgstr "ნებისმიერ დროს, ნებისმიერ ადგილას"
+
+#: templates/core/home.html:21
+msgid "From power tools to cameras, find and rent items from trusted locals."
+msgstr "ელექტრო ხელსაწყოებიდან კამერებამდე, იპოვეთ და იქირავეთ ნივთები სანდო ადგილობრივებისგან."
+
+#: templates/core/home.html:22
+msgid "Save money, space, and help the environment."
+msgstr "დაზოგეთ ფული, ადგილი და დაეხმარეთ გარემოს."
 
 #: templates/core/home.html:31
-msgid "City or Location"
-msgstr "ქალაქი ან ლოკაცია"
+msgid "What do you need to rent?"
+msgstr "რისი ქირაობა გჭირდებათ?"
 
-# Common interface strings
-#: templates/core/home.html:35 templates/listings/browse.html:285
-msgid "Search"
-msgstr "ძებნა"
+#: templates/core/home.html:35
+msgid "All Cities"
+msgstr "ყველა ქალაქი"
 
-#: templates/core/home.html:44
-msgid "List Your Item"
-msgstr "დაამატეთ თქვენი ნივთი"
-
-#: templates/core/home.html:47 templates/core/how_it_works.html:19
-msgid "Start Renting"
-msgstr "დაიწყეთ ქირაობა"
-
-#: templates/core/home.html:61
-msgid "Items Available"
-msgstr "ხელმისაწვდომი ნივთები"
-
-#: templates/core/home.html:65
-msgid "Happy Users"
-msgstr "კმაყოფილი მომხმარებლები"
-
-#: templates/core/home.html:69
-msgid "Cities Covered"
-msgstr "მოცული ქალაქები"
-
-#: templates/core/home.html:73
-msgid "Average Rating"
-msgstr "საშუალო რეიტინგი"
-
-#: templates/core/home.html:83
-msgid "Browse Popular Categories"
-msgstr "იხილეთ პოპულარული კატეგორიები"
-
-#: templates/core/home.html:84
-msgid "Find exactly what you're looking for"
-msgstr "იპოვეთ ზუსტად ის, რისი ძებნაც გაქვთ"
-
-#: templates/core/home.html:104
-msgid "Electronics"
-msgstr "ელექტრონიკა"
-
-#: templates/core/home.html:112
-msgid "Tools"
-msgstr "ხელსაწყოები"
-
-#: templates/core/home.html:120
-msgid "Vehicles"
-msgstr "ავტომობილები"
-
-#: templates/core/home.html:128
-msgid "Sports"
-msgstr "სპორტი"
-
-#: templates/core/home.html:140
-msgid "How Rentify Works"
-msgstr "როგორ მუშაობს რენტიფაი"
-
-#: templates/core/home.html:141
-msgid "Three simple steps to start renting"
-msgstr "ქირაობის დასაწყებად სამი მარტივი ნაბიჯი"
-
-#: templates/core/home.html:147
-msgid "Search & Browse"
-msgstr "ძებნა და ნახვა"
-
-#: templates/core/home.html:148
-msgid "Find the perfect item for your needs. Filter by location, price, and category."
-msgstr "იპოვეთ სრულყოფილი ნივთი თქვენი საჭიროებისთვის. გაფილტვეთ ლოკაციის, ფასისა და კატეგორიის მიხედვით."
-
-#: templates/core/home.html:152
-msgid "Book & Pay"
-msgstr "დაჯავშნა და გადახდა"
-
-#: templates/core/home.html:153
-msgid "Select your dates, send a booking request, and pay securely through our platform."
-msgstr "აირჩიეთ თარიღები, გაგზავნეთ დაჯავშნის მოთხოვნა და გადაიხადეთ უსაფრთხოდ ჩვენი პლატფორმით."
-
-#: templates/core/home.html:157
-msgid "Pickup & Enjoy"
-msgstr "აიღეთ და ისარგებლეთ"
-
-#: templates/core/home.html:158
-msgid "Coordinate pickup or delivery with the owner and enjoy your rental!"
-msgstr "შეთანხმდით მფლობელთან ამოღებაზე ან მიტანაზე და ისარგებლეთ ქირაობით!"
-
-#: templates/core/home.html:163
-msgid "Learn More"
-msgstr "იხილეთ მეტი"
-
-#: templates/core/home.html:173
-msgid "Featured Listings"
-msgstr "რჩეული განცხადებები"
-
-#: templates/core/home.html:174
-msgid "Popular items available for rent"
-msgstr "პოპულარული ნივთები ქირაობისთვის"
-
-#: templates/core/home.html:194
-msgid "Verified"
-msgstr "დადასტურებული"
-
-#: templates/core/home.html:206 templates/listings/browse.html:369
-msgid "day"
-msgstr "დღე"
-
-#: templates/core/home.html:213 templates/listings/browse.html:393
-msgid "View Details"
-msgstr "დეტალების ნახვა"
-
-#: templates/core/home.html:223
-msgid "View All Listings"
-msgstr "ყველა განცხადების ნახვა"
-
-#: templates/core/home.html:233
-msgid "What Our Users Say"
-msgstr "რას ამბობენ ჩვენი მომხმარებლები"
-
-#: templates/core/home.html:234
-msgid "Real experiences from the Rentify community"
-msgstr "რეალური გამოცდილება რენტიფაის საზოგადოებიდან"
-
-#: templates/core/home.html:247
-msgid "Amazing platform! I rented a camera for my wedding and saved hundreds. The owner was super helpful and the process was seamless."
-msgstr "შესანიშნავი პლატფორმა! კამერა ვიქირავე ქორწინების ზეიმისთვის და ასობით ლარი დავზოგე. მფლობელი ძალიან გამოადგა და პროცესი მარტივი იყო."
-
-#: templates/core/home.html:252
+#: templates/core/home.html:37
 msgid "Tbilisi"
 msgstr "თბილისი"
 
-#: templates/core/home.html:267
-msgid "I list my tools on Rentify and make great extra income. The platform is user-friendly and the support team is excellent."
-msgstr "ხელსაწყოებს რენტიფაიზე ვამატებ და კარგ დამატებით შემოსავალს ვიღებ. პლატფორმა მარტივია და მხარდაჭერის გუნდი შესანიშნავია."
-
-#: templates/core/home.html:272
+#: templates/core/home.html:38
 msgid "Batumi"
 msgstr "ბათუმი"
 
-#: templates/core/home.html:287
-msgid "Perfect for someone like me who moves a lot. I can rent furniture and appliances instead of buying. Highly recommend!"
-msgstr "სრულყოფილია ჩემნაირი ადამიანისთვის, რომელიც ხშირად მოძრაობს. ავეჯისა და ტექნიკის ყიდვის ნაცვლად ქირაობა შემიძლია. ძალიან გირჩევთ!"
-
-#: templates/core/home.html:292
+#: templates/core/home.html:39
 msgid "Kutaisi"
 msgstr "ქუთაისი"
 
-#: templates/core/home.html:304
-msgid "Ready to Start Renting?"
-msgstr "მზად ხართ ქირაობის დასაწყებად?"
+#: templates/core/home.html:40
+msgid "Rustavi"
+msgstr "რუსთავი"
 
-#: templates/core/home.html:305
-msgid "Join thousands of users who are already saving money and space with Rentify."
-msgstr "შეუერთდით ათასობით მომხმარებელს, რომლებიც უკვე ზოგავენ ფულს და ადგილს რენტიფაით."
+#: templates/core/home.html:43
+msgid "Search"
+msgstr "ძებნა"
 
-#: templates/core/home.html:308
-msgid "Sign Up Now"
-msgstr "დარეგისტრირდით ახლავე"
+#: templates/core/home.html:55
+msgid "Items Available"
+msgstr "ხელმისაწვდომი ნივთები"
 
-# How it Works page translations
-#: templates/core/how_it_works.html:5
-msgid "How it Works - Rentify Georgia"
-msgstr "როგორ მუშაობს - Rentify Georgia"
+#: templates/core/home.html:60
+msgid "Happy Users"
+msgstr "კმაყოფილი მომხმარებლები"
 
-#: templates/core/how_it_works.html:13
-msgid "How Rentify Georgia Works"
-msgstr "როგორ მუშაობს Rentify Georgia"
+#: templates/core/home.html:65
+msgid "Cities"
+msgstr "ქალაქები"
 
-#: templates/core/how_it_works.html:15
-msgid "Discover how our platform makes renting and sharing items safe, simple, and rewarding for everyone in Georgia."
-msgstr "აღმოაჩინეთ, როგორ ხდის ჩვენი პლატფორმა ნივთების გაქირავებას და გაზიარებას უსაფრთხო, მარტივ და სასარგებლო საქართველოში ყველასთვის."
+#: templates/core/home.html:76
+msgid "Power Tools"
+msgstr "ელექტრო ხელსაწყოები"
 
-#: templates/core/how_it_works.html:39 templates/core/trust_safety.html:258
-msgid "For Renters"
-msgstr "მქირავებლებისთვის"
+#: templates/core/home.html:77
+msgid "day"
+msgstr "დღე"
 
+#: templates/core/home.html:91
+msgid "Camera"
+msgstr "კამერა"
+
+#: templates/core/home.html:106
+msgid "Bicycle"
+msgstr "ველოსიპედი"
+
+#: templates/core/home.html:141
+msgid "Browse Popular Categories"
+msgstr "იხილეთ პოპულარული კატეგორიები"
+
+#: templates/core/home.html:143
+msgid "Find exactly what you're looking for"
+msgstr "იპოვეთ ზუსტად ის, რისი ძებნაც გაქვთ"
+
+#: templates/core/home.html:150
+msgid "Tools & Equipment"
+msgstr "ხელსაწყოები და აღჭურვილობა"
+
+#: templates/core/home.html:156
+msgid "Power Tools, Hand Tools, Ladders, Garden Tools, Construction Equipment"
+msgstr "ელექტრო ხელსაწყოები, ხელის ხელსაწყოები, კიბეები, ბაღის ხელსაწყოები, სამშენებლო აღჭურვილობა"
+
+#: templates/core/home.html:158
+msgid "items"
+msgstr "ნივთები"
+
+#: templates/core/home.html:174
+msgid "Electronics"
+msgstr "ელექტრონიკა"
+
+#: templates/core/home.html:175
+msgid "Cameras, Audio Equipment, Projectors, Laptops, Game Consoles, VR Headsets"
+msgstr "კამერები, აუდიო აღჭურვილობა, პროექტორები, ლეპტოპები, სათამაშო კონსოლები, VR ყურსასმენები"
+
+#: templates/core/home.html:193
+msgid "Vehicles & Transportation"
+msgstr "ტრანსპორტი"
+
+#: templates/core/home.html:194
+msgid "Bicycles, E-scooters, Motorcycles, Cars, Trailers, E-bikes"
+msgstr "ველოსიპედები, ელექტრო სკუტერები, მოტოციკლები, ავტომობილები, მისაბმელები, ელექტრო ველოები"
+
+#: templates/core/home.html:212
+msgid "Events & Parties"
+msgstr "ღონისძიებები და წვეულებები"
+
+#: templates/core/home.html:213
+msgid "Tents, Tables & Chairs, Lighting, Sound Systems, Costumes, Bouncy Castles"
+msgstr "კარვები, მაგიდები და სკამები, განათება, ხმის სისტემები, კოსტიუმები, მხტუნავი სასახლეები"
+
+#: templates/core/home.html:231
+msgid "Outdoor & Adventure"
+msgstr "გარე და თავგადასავალი"
+
+#: templates/core/home.html:232
+msgid "Camping Gear, Hiking Equipment, Fishing Gear, Kayaks, Coolers"
+msgstr "კემპინგის აღჭურვილობა, ქრწალის აღჭურვილობა, თევზაობის აღჭურვილობა, კაიაკები, გამაცივებლები"
+
+#: templates/core/home.html:250
+msgid "Home & Living"
+msgstr "სახლი და ცხოვრება"
+
+#: templates/core/home.html:251
+msgid "Furniture, Kitchen Appliances, Cleaning Equipment, Baby Items"
+msgstr "ავეჯი, სამზარეულოს ტექნიკა, საწმენდი აღჭურვილობა, ბავშვების ნივთები"
+
+#: templates/core/home.html:269
+msgid "Business & Office"
+msgstr "ბიზნესი და ოფისი"
+
+#: templates/core/home.html:270
+msgid "Printers, Conference Equipment, Trade Show Stands, POS Systems"
+msgstr "პრინტერები, კონფერენციის აღჭურვილობა, საგამოფენო სტენდები, POS სისტემები"
+
+#: templates/core/home.html:288
+msgid "Browse All Categories"
+msgstr "ყველა კატეგორიის ნახვა"
+
+#: templates/core/home.html:289
+msgid "Discover everything available for rent in Georgia"
+msgstr "აღმოაჩინეთ ყველაფერი რაც ქირაობისთვისაა ხელმისაწვდომი საქართველოში"
+
+#: templates/core/home.html:307
+msgid "How Kiro Works"
+msgstr "როგორ მუშაობს კირო"
+
+#: templates/core/home.html:309
+msgid "Renting made simple in 3 easy steps"
+msgstr "ქირაობა 3 მარტივ ნაბიჯად"
+
+#: templates/core/home.html:319
+msgid "Search & Discover"
+msgstr "ძებნა და აღმოჩენა"
+
+#: templates/core/home.html:320
+msgid "Browse thousands of items available for rent in your city. Use filters to find exactly what you need."
+msgstr "იხილეთ ათასობით ნივთი, რომელიც ქირაობისთვისაა ხელმისაწვდომი თქვენს ქალაქში. გამოიყენეთ ფილტრები, რომ იპოვოთ ზუსტად ის, რაც გჭირდებათ."
+
+#: templates/core/home.html:330
+msgid "Book & Pay Securely"
+msgstr "დაჯავშნეთ და გადაიხადეთ უსაფრთხოდ"
+
+#: templates/core/home.html:331
+msgid "Select your rental dates, send a booking request, and pay securely through our protected platform."
+msgstr "აირჩიეთ ქირაობის თარიღები, გაგზავნეთ დაჯავშნის მოთხოვნა და გადაიხადეთ უსაფრთხოდ ჩვენი დაცული პლატფორმით."
+
+#: templates/core/home.html:341
+msgid "Pick Up & Enjoy"
+msgstr "აიღეთ და ისარგებლეთ"
+
+#: templates/core/home.html:342
+msgid "Meet the owner, pick up your item, and enjoy! Return it clean and on time for a great review."
+msgstr "შეხვდით მფლობელს, აიღეთ ნივთი და ისარგებლეთ! დააბრუნეთ სუფთა და დროულად კარგი მიმოხილვისთვის."
+
+#: templates/core/home.html:349
+msgid "Learn More"
+msgstr "იხილეთ მეტი"
+
+#: templates/core/home.html:360
+msgid "Featured Rentals"
+msgstr "რჩეული ნაქირავები"
+
+#: templates/core/home.html:361
+msgid "Popular items available for rent right now"
+msgstr "პოპულარული ნივთები, რომლებიც ხელმისაწვდომია ქირაობისთვის ახლავე"
+
+#: templates/core/home.html:377
+msgid "Featured"
+msgstr "რჩეული"
+
+#: templates/core/home.html:380
+msgid "Verified"
+msgstr "დადასტურებული"
+
+#: templates/core/home.html:411
+msgid "View Details"
+msgstr "დეტალების ნახვა"
+
+#: templates/core/home.html:422
+msgid "View All Listings"
+msgstr "ყველა განცხადების ნახვა"
+
+#: templates/core/home.html:434
+msgid "Rent with Confidence"
+msgstr "იქირავეთ ნდობით"
+
+#: templates/core/home.html:436
+msgid "Your safety and security are our top priorities"
+msgstr "თქვენი უსაფრთხოება და დაცულობა არის ჩვენი ძირითადი პრიორიტეტები"
+
+#: templates/core/home.html:445
+msgid "Verified Users"
+msgstr "დადასტურებული მომხმარებლები"
+
+#: templates/core/home.html:446
+msgid "All users are verified with ID and phone number for your safety."
+msgstr "ყველა მომხმარებელი დადასტურებულია ID-ითა და ტელეფონის ნომრით თქვენი უსაფრთხოებისთვის."
+
+#: templates/core/home.html:455
+msgid "Secure Payments"
+msgstr "უსაფრთხო გადახდები"
+
+#: templates/core/home.html:456
+msgid "All payments are processed securely through encrypted channels."
+msgstr "ყველა გადახდა უსაფრთხოდ მუშავდება დაშიფრული არხების მეშვეობით."
+
+#: templates/core/home.html:465
+msgid "Damage Protection"
+msgstr "ზიანისგან დაცვა"
+
+#: templates/core/home.html:466
+msgid "Items are covered against damage with our protection program."
+msgstr "ნივთები დაცულია ზიანისგან ჩვენი დაცვის პროგრამით."
+
+#: templates/core/home.html:475
+msgid "24/7 Support"
+msgstr "24/7 მხარდაჭერა"
+
+#: templates/core/home.html:476
+msgid "Our customer support team is here to help you anytime."
+msgstr "ჩვენი მომხმარებელთა მხარდაჭერის გუნდი აქ არის, რომ დაგეხმაროთ ნებისმიერ დროს."
+
+#: templates/core/home.html:487
+msgid "What Our Users Say"
+msgstr "რას ამბობენ ჩვენი მომხმარებლები"
+
+#: templates/core/home.html:488
+msgid "Real experiences from the Kiro community"
+msgstr "რეალური გამოცდილება კიროს საზოგადოებიდან"
+
+#: templates/core/home.html:501
+msgid "Amazing platform! I rented a professional camera for my wedding and saved hundreds of lari. The owner was super helpful."
+msgstr "შესანიშნავი პლატფორმა! პროფესიონალური კამერა ვიქირავე ჩემი ქორწინების ზეიმისთვის და ასობით ლარი დავზოგე. მფლობელი ძალიან გამეხმარა."
+
+#: templates/core/home.html:523
+msgid "I list my tools on Kiro and make great extra income. The platform is user-friendly and the support team is excellent."
+msgstr "ჩემს ხელსაწყოებს კიროზე ვათავსებ და კარგ დამატებით შემოსავალს ვიღებ. პლატფორმა მარტივია და მხარდაჭერის გუნდი შესანიშნავია."
+
+#: templates/core/home.html:545
+msgid "Perfect for someone like me who moves frequently. I can rent furniture and appliances instead of buying. Highly recommend!"
+msgstr "იდეალურია ჩემნაირი ადამიანისთვის, რომელიც ხშირად გადადის. ავეჯისა და ტექნიკის ყიდვის ნაცვლად შემიძლია ქირაობა. ძალიან გირჩევთ!"
+
+#: templates/core/home.html:565
+msgid "Turn Your Unused Items into Income"
+msgstr "თქვენი გამოუყენებელი ნივთები შეაქციეთ შემოსავლად"
+
+#: templates/core/home.html:566
+msgid "Join thousands of Georgians who are earning money by renting out items they don't use every day."
+msgstr "შეუერთდით ათასობით ქართველს, რომლებიც ფულს იღებენ ისეთი ნივთების ქირაობით, რომლებსაც ყოველდღიურად არ იყენებენ."
+
+#: templates/core/home.html:571
+msgid "Average monthly earnings"
+msgstr "საშუალო ყოველთვიური შემოსავალი"
+
+#: templates/core/home.html:574
+msgid "min"
+msgstr "წუთი"
+
+#: templates/core/home.html:575
+msgid "To list your first item"
+msgstr "პირველი ნივთის განსათავსებლად"
+
+#: templates/core/home.html:579
+msgid "Listing fees"
+msgstr "განცხადების საფასური"
+
+#: templates/core/home.html:585
+msgid "List Your First Item"
+msgstr "განათავსეთ პირველი ნივთი"
+
+#: templates/core/home.html:588
+msgid "Start Renting"
+msgstr "დაიწყეთ ქირაობა"
+
+# Browse page translations
+#: templates/listings/browse.html:7
+msgid "Browse Listings - Kiro"
+msgstr "განცხადებების ნახვა - კირო"
+
+#: templates/listings/browse.html:445
+msgid "Browse Listings"
+msgstr "განცხადებების ნახვა"
+
+#: templates/listings/browse.html:446
+msgid "Find the perfect rental for your needs"
+msgstr "იპოვეთ იდეალური ქირაობა თქვენი საჭიროებისთვის"
+
+#: templates/listings/browse.html:464
+msgid "Choose Category"
+msgstr "აირჩიეთ კატეგორია"
+
+#: templates/listings/browse.html:467
+msgid "Clear"
+msgstr "გასუფთავება"
+
+#: templates/listings/browse.html:485
+msgid "All"
+msgstr "ყველა"
+
+#: templates/listings/browse.html:510
+msgid "Search listings..."
+msgstr "განცხადებების ძებნა..."
+
+#: templates/listings/browse.html:585
+msgid "Min price (₾)"
+msgstr "მინ. ფასი (₾)"
+
+#: templates/listings/browse.html:595
+msgid "Max price (₾)"
+msgstr "მაქს. ფასი (₾)"
+
+#: templates/listings/browse.html:602
+msgid "Newest First"
+msgstr "ახალი პირველი"
+
+#: templates/listings/browse.html:603
+msgid "Price: Low to High"
+msgstr "ფასი: დაბლიდან მაღლამდე"
+
+#: templates/listings/browse.html:604
+msgid "Price: High to Low"
+msgstr "ფასი: მაღლიდან დაბლამდე"
+
+#: templates/listings/browse.html:605
+msgid "Most Popular"
+msgstr "ყველაზე პოპულარული"
+
+#: templates/listings/browse.html:615
+msgid "Filters:"
+msgstr "ფილტრები:"
+
+#: templates/listings/browse.html:624
+msgid "Search:"
+msgstr "ძებნა:"
+
+#: templates/listings/browse.html:627
+msgid "Location:"
+msgstr "მდებარეობა:"
+
+#: templates/listings/browse.html:636
+msgid "Showing"
+msgstr "ნაჩვენებია"
+
+#: templates/listings/browse.html:636
+msgid "of"
+msgstr "-დან"
+
+#: templates/listings/browse.html:636
+msgid "results"
+msgstr "შედეგი"
+
+#: templates/listings/browse.html:639
+msgid "result"
+msgstr "შედეგი"
+
+#: templates/listings/browse.html:702
+msgid "No reviews yet"
+msgstr "მიმოხილვები ჯერ არ არის"
+
+#: templates/listings/browse.html:722
+msgid "Previous"
+msgstr "წინა"
+
+#: templates/listings/browse.html:744
+msgid "Next"
+msgstr "შემდეგი"
+
+#: templates/listings/browse.html:755
+msgid "No listings found"
+msgstr "განცხადებები ვერ მოიძებნა"
+
+#: templates/listings/browse.html:756
+msgid "Try adjusting your search criteria or"
+msgstr "სცადეთ ძებნის კრიტერიუმების შეცვლა ან"
+
+#: templates/listings/browse.html:757
+msgid "browse all listings"
+msgstr "ყველა განცხადების ნახვა"
+
+#: templates/listings/browse.html:761
+msgid "List the First Item"
+msgstr "პირველი ნივთის განთავსება"
+
+# Listing detail page translations
+#: templates/listings/detail.html:83
+msgid "No images available"
+msgstr "სურათები მიუწვდომელია"
+
+#: templates/listings/detail.html:102
+msgid "No reviews yet"
+msgstr "მიმოხილვები ჯერ არ არის"
+
+#: templates/listings/detail.html:110
+msgid "Item Specifications"
+msgstr "ნივთის სპეციფიკაციები"
+
+#: templates/listings/detail.html:114
+msgid "Specifications"
+msgstr "სპეციფიკაციები"
+
+#: templates/listings/detail.html:120
+msgid "Category"
+msgstr "კატეგორია"
+
+#: templates/listings/detail.html:121
+msgid "Condition"
+msgstr "მდგომარეობა"
+
+#: templates/listings/detail.html:122
+msgid "Brand"
+msgstr "ბრენდი"
+
+#: templates/listings/detail.html:123
+msgid "Model"
+msgstr "მოდელი"
+
+#: templates/listings/detail.html:124
+msgid "Year"
+msgstr "წელი"
+
+#: templates/listings/detail.html:125
+msgid "Color"
+msgstr "ფერი"
+
+#: templates/listings/detail.html:126
+msgid "Size"
+msgstr "ზომა"
+
+#: templates/listings/detail.html:127
+msgid "Weight"
+msgstr "წონა"
+
+#: templates/listings/detail.html:128
+msgid "Dimensions"
+msgstr "ზომები"
+
+#: templates/listings/detail.html:129
+msgid "Power"
+msgstr "სიმძლავრე"
+
+#: templates/listings/detail.html:130
+msgid "Fuel Type"
+msgstr "საწვავის ტიპი"
+
+#: templates/listings/detail.html:131
+msgid "Delivery"
+msgstr "მიწოდება"
+
+#: templates/listings/detail.html:131
+msgid "Min Rental"
+msgstr "მინ. ქირაობა"
+
+#: templates/listings/detail.html:140
+msgid "Location & Availability"
+msgstr "მდებარეობა და ხელმისაწვდომობა"
+
+#: templates/listings/detail.html:145
+msgid "Available in"
+msgstr "ხელმისაწვდომია"
+
+#: templates/listings/detail.html:146
+msgid "Pickup Location"
+msgstr "აღების ადგილი"
+
+#: templates/listings/detail.html:147
+msgid "Available from"
+msgstr "ხელმისაწვდომია"
+
+#: templates/listings/detail.html:148
+msgid "to"
+msgstr "-მდე"
+
+#: templates/listings/detail.html:156
+msgid "Reviews"
+msgstr "მიმოხილვები"
+
+#: templates/listings/detail.html:218
+msgid "Load More Reviews"
+msgstr "მეტი მიმოხილვის ჩატვირთვა"
+
+#: templates/listings/detail.html:225
+msgid "Write a Review"
+msgstr "მიმოხილვის დაწერა"
+
+#: templates/listings/detail.html:230
+msgid "Rating"
+msgstr "შეფასება"
+
+#: templates/listings/detail.html:240
+msgid "Your Review"
+msgstr "თქვენი მიმოხილვა"
+
+#: templates/listings/detail.html:242
+msgid "Share your experience with this item..."
+msgstr "გაუზიარეთ თქვენი გამოცდილება ამ ნივთზე..."
+
+#: templates/listings/detail.html:245
+msgid "Submit Review"
+msgstr "მიმოხილვის გაგზავნა"
+
+#: templates/listings/detail.html:252
+msgid "No reviews yet. Be the first to review!"
+msgstr "მიმოხილვები ჯერ არ არის. იყავით პირველი!"
+
+#: templates/listings/detail.html:260
+msgid "Book Now"
+msgstr "ახლავე დაჯავშნეთ"
+
+#: templates/listings/detail.html:265
+msgid "Price per day"
+msgstr "ფასი დღეში"
+
+#: templates/listings/detail.html:270
+msgid "Select Dates"
+msgstr "აირჩიეთ თარიღები"
+
+#: templates/listings/detail.html:275
+msgid "Start Date"
+msgstr "დაწყების თარიღი"
+
+#: templates/listings/detail.html:280
+msgid "End Date"
+msgstr "დასრულების თარიღი"
+
+#: templates/listings/detail.html:285
+msgid "Duration"
+msgstr "ხანგრძლივობა"
+
+#: templates/listings/detail.html:290
+msgid "Total Cost"
+msgstr "სრული ღირებულება"
+
+#: templates/listings/detail.html:295
+msgid "Rental Cost"
+msgstr "ქირაობის ღირებულება"
+
+#: templates/listings/detail.html:300
+msgid "Service Fee"
+msgstr "სერვისის საფასური"
+
+#: templates/listings/detail.html:305
+msgid "Total"
+msgstr "სულ"
+
+#: templates/listings/detail.html:310
+msgid "Contact Owner"
+msgstr "მფლობელთან კონტაქტი"
+
+#: templates/listings/detail.html:315
+msgid "Send Message"
+msgstr "შეტყობინების გაგზავნა"
+
+#: templates/listings/detail.html:320
+msgid "Owner"
+msgstr "მფლობელი"
+
+#: templates/listings/detail.html:325
+msgid "Member since"
+msgstr "წევრია"
+
+#: templates/listings/detail.html:330
+msgid "Response time"
+msgstr "პასუხის დრო"
+
+#: templates/listings/detail.html:335
+msgid "within"
+msgstr "განმავლობაში"
+
+#: templates/listings/detail.html:340
+msgid "View Profile"
+msgstr "პროფილის ნახვა"
+
+#: templates/listings/detail.html:345
+msgid "Report Listing"
+msgstr "განცხადების მოხსენება"
+
+#: templates/listings/detail.html:350
+msgid "Share"
+msgstr "გაზიარება"
+
+#: templates/listings/detail.html:355
+msgid "Similar Items"
+msgstr "მსგავსი ნივთები"
+
+# Booking page translations
+#: templates/bookings/detail.html:5
+msgid "Booking"
+msgstr "დაჯავშნა"
+
+#: templates/bookings/detail.html:20
+msgid "Start Date"
+msgstr "დაწყების თარიღი"
+
+#: templates/bookings/detail.html:21
+msgid "End Date"
+msgstr "დასრულების თარიღი"
+
+#: templates/bookings/detail.html:22
+msgid "Duration"
+msgstr "ხანგრძლივობა"
+
+#: templates/bookings/detail.html:25
+msgid "Total Amount"
+msgstr "სრული თანხა"
+
+#: templates/bookings/detail.html:26
+msgid "Payment Status"
+msgstr "გადახდის სტატუსი"
+
+#: templates/bookings/detail.html:27
+msgid "Created"
+msgstr "შექმნილია"
+
+#: templates/bookings/detail.html:35
+msgid "Messages"
+msgstr "შეტყობინებები"
+
+#: templates/bookings/detail.html:50
+msgid "Type your message..."
+msgstr "დაწერეთ თქვენი შეტყობინება..."
+
+#: templates/bookings/detail.html:55
+msgid "Send"
+msgstr "გაგზავნა"
+
+#: templates/bookings/detail.html:65
+msgid "Booking Actions"
+msgstr "დაჯავშნის მოქმედებები"
+
+#: templates/bookings/detail.html:70
+msgid "Approve Booking"
+msgstr "დაჯავშნის დამტკიცება"
+
+#: templates/bookings/detail.html:75
+msgid "Decline Booking"
+msgstr "დაჯავშნის უარყოფა"
+
+#: templates/bookings/detail.html:80
+msgid "Mark as Picked Up"
+msgstr "აღებულად მონიშვნა"
+
+#: templates/bookings/detail.html:85
+msgid "Mark as Returned"
+msgstr "დაბრუნებულად მონიშვნა"
+
+#: templates/bookings/detail.html:90
+msgid "Cancel Booking"
+msgstr "დაჯავშნის გაუქმება"
+
+# Contact owner page translations
+#: templates/core/contact_owner.html:5
+msgid "Contact Owner"
+msgstr "მფლობელთან კონტაქტი"
+
+#: templates/core/contact_owner.html:15
+msgid "Send Message to"
+msgstr "შეტყობინების გაგზავნა"
+
+#: templates/core/contact_owner.html:20
+msgid "Subject"
+msgstr "თემა"
+
+#: templates/core/contact_owner.html:25
+msgid "Message"
+msgstr "შეტყობინება"
+
+#: templates/core/contact_owner.html:30
+msgid "Your message..."
+msgstr "თქვენი შეტყობინება..."
+
+#: templates/core/contact_owner.html:35
+msgid "Send Message"
+msgstr "შეტყობინების გაგზავნა"
+
+# Verification page translations
+#: templates/users/verification.html:5
+msgid "Account Verification"
+msgstr "ანგარიშის ვერიფიკაცია"
+
+#: templates/users/verification.html:15
+msgid "Verify Your Account"
+msgstr "დაადასტურეთ თქვენი ანგარიში"
+
+#: templates/users/verification.html:20
+msgid "To ensure safety and trust, please verify your account"
+msgstr "უსაფრთხოებისა და ნდობის უზრუნველსაყოფად, გთხოვთ დაადასტუროთ თქვენი ანგარიში"
+
+#: templates/users/verification.html:25
+msgid "Phone Number"
+msgstr "ტელეფონის ნომერი"
+
+#: templates/users/verification.html:30
+msgid "Enter your phone number"
+msgstr "შეიყვანეთ თქვენი ტელეფონის ნომერი"
+
+#: templates/users/verification.html:35
+msgid "Send Verification Code"
+msgstr "ვერიფიკაციის კოდის გაგზავნა"
+
+#: templates/users/verification.html:40
+msgid "Verification Code"
+msgstr "ვერიფიკაციის კოდი"
+
+#: templates/users/verification.html:45
+msgid "Enter the code sent to your phone"
+msgstr "შეიყვანეთ კოდი, რომელიც გაიგზავნა თქვენს ტელეფონზე"
+
+#: templates/users/verification.html:50
+msgid "Verify"
+msgstr "ვერიფიკაცია"
+
+#: templates/users/verification.html:55
+msgid "Upload ID Document"
+msgstr "პირადობის დოკუმენტის ატვირთვა"
+
+#: templates/users/verification.html:60
+msgid "Upload a clear photo of your ID"
+msgstr "ატვირთეთ თქვენი პირადობის მოწმობის ნათელი ფოტო"
+
+#: templates/users/verification.html:65
+msgid "Choose File"
+msgstr "ფაილის არჩევა"
+
+#: templates/users/verification.html:70
+msgid "Upload"
+msgstr "ატვირთვა"
+
+# Common UI elements
+msgid "Available"
+msgstr "ხელმისაწვდომი"
+
+msgid "Not Available"
+msgstr "მიუწვდომელი"
+
+msgid "Description"
+msgstr "აღწერა"
+
+msgid "hours"
+msgstr "საათები"
+
+msgid "minutes"
+msgstr "წუთები"
+
+msgid "Pick up"
+msgstr "აღება"
+
+msgid "Return"
+msgstr "დაბრუნება"
+
+msgid "Damage Protection"
+msgstr "ზიანისგან დაცვა"
+
+msgid "Insurance"
+msgstr "დაზღვევა"
+
+msgid "Cancel"
+msgstr "გაუქმება"
+
+msgid "Confirm"
+msgstr "დადასტურება"
+
+msgid "Book"
+msgstr "დაჯავშნა"
+
+msgid "Reserve"
+msgstr "რეზერვაცია"
+
+msgid "Security Deposit"
+msgstr "საგარანტიო თანხა"
+
+msgid "Booking Fee"
+msgstr "დაჯავშნის საფასური"
+
+msgid "Report"
+msgstr "მოხსენება"
+
+msgid "Edit"
+msgstr "რედაქტირება"
+
+msgid "Delete"
+msgstr "წაშლა"
+
+msgid "Save"
+msgstr "შენახვა"
+
+msgid "Back"
+msgstr "უკან"
+
+msgid "Close"
+msgstr "დახურვა"
+
+msgid "Yes"
+msgstr "კი"
+
+msgid "No"
+msgstr "არა"
+
+msgid "Loading..."
+msgstr "იტვირთება..."
+
+msgid "Error"
+msgstr "შეცდომა"
+
+msgid "Success"
+msgstr "წარმატება"
+
+msgid "Warning"
+msgstr "გაფრთხილება"
+
+msgid "Info"
+msgstr "ინფორმაცია"
+
+# How It Works page additional translations
+#: templates/core/how_it_works.html:225
+msgid "Safety & Trust"
+msgstr "უსაფრთხოება და ნდობა"
+
+#: templates/core/how_it_works.html:227
+msgid "Your security is our priority. We've built multiple layers of protection to ensure safe transactions."
+msgstr "თქვენი უსაფრთხოება ჩვენი პრიორიტეტია. ჩვენ შევქმენით დაცვის მრავალი ფენა უსაფრთხო ტრანზაქციების უზრუნველსაყოფად."
+
+#: templates/core/how_it_works.html:234
+msgid "Identity Verification"
+msgstr "პირადობის ვერიფიკაცია"
+
+#: templates/core/how_it_works.html:235
+msgid "All users verify their identity with government-issued ID"
+msgstr "ყველა მომხმარებელი ადასტურებს თავის პირადობას სახელმწიფო პირადობის მოწმობით"
+
+#: templates/core/how_it_works.html:242
+msgid "All payments processed through encrypted, secure systems"
+msgstr "ყველა გადახდა მუშავდება დაშიფრული, უსაფრთხო სისტემების მეშვეობით"
+
+#: templates/core/how_it_works.html:250
+msgid "Security deposits and insurance protect against damage"
+msgstr "საგარანტიო თანხები და დაზღვევა იცავს ზიანისგან"
+
+#: templates/core/how_it_works.html:258
+msgid "Our team is available around the clock to help resolve issues"
+msgstr "ჩვენი გუნდი ხელმისაწვდომია მთელი დღე-ღამის განმავლობაში პრობლემების გადასაჭრელად"
+
+#: templates/core/how_it_works.html:264
+msgid "Learn More About Safety"
+msgstr "უსაფრთხოების შესახებ მეტის გაგება"
+
+#: templates/core/how_it_works.html:278
+msgid "Ready to Get Started?"
+msgstr "მზად ხართ დასაწყებად?"
+
+#: templates/core/how_it_works.html:280
+msgid "Join thousands of Georgians who are already earning money from their unused items or finding exactly what they need to rent."
+msgstr "შეუერთდით ათასობით ქართველს, რომლებიც უკვე იღებენ ფულს თავიანთი გამოუყენებელი ნივთებიდან ან პოულობენ ზუსტად იმას, რისი ქირაობაც სჭირდებათ."
+
+#: templates/core/how_it_works.html:285
+msgid "Create Account"
+msgstr "ანგარიშის შექმნა"
+
+#: templates/core/how_it_works.html:290
+msgid "Browse Items"
+msgstr "ნივთების ნახვა"
+
+#: templates/core/how_it_works.html:296
+msgid "Free to join"
+msgstr "უფასო რეგისტრაცია"
+
+#: templates/core/how_it_works.html:298
+msgid "No subscription fees"
+msgstr "გამოწერის საფასური არ არის"
+
+#: templates/core/how_it_works.html:300
+msgid "Start earning today"
+msgstr "დღესვე დაიწყეთ შემოსავლის მიღება"
+
+#: templates/core/how_it_works.html:310
+msgid "Frequently Asked Questions"
+msgstr "ხშირად დასმული კითხვები"
+
+#: templates/core/how_it_works.html:315
+msgid "How do I know if a renter is trustworthy?"
+msgstr "როგორ ვიცოდე, რომ მქირავებელი სანდოა?"
+
+#: templates/core/how_it_works.html:319
+msgid "All renters must verify their identity with government-issued ID. You can also check their profile, reviews from other owners, and booking history before accepting a request."
+msgstr "ყველა მქირავებელმა უნდა დაადასტუროს თავისი პირადობა სახელმწიფო პირადობის მოწმობით. ასევე შეგიძლიათ შეამოწმოთ მათი პროფილი, სხვა მფლობელების მიმოხილვები და დაჯავშნის ისტორია მოთხოვნის მიღებამდე."
+
+#: templates/core/how_it_works.html:325
+msgid "What happens if an item gets damaged?"
+msgstr "რა ხდება, თუ ნივთი დაზიანდება?"
+
+#: templates/core/how_it_works.html:329
+msgid "Security deposits cover minor damages. For major issues, our damage protection policy and support team will help resolve disputes fairly and quickly."
+msgstr "საგარანტიო თანხები ფარავს მცირე ზიანს. მნიშვნელოვანი პრობლემების შემთხვევაში, ჩვენი ზიანისგან დაცვის პოლიტიკა და მხარდაჭერის გუნდი დაგეხმარებათ დავების სამართლიანად და სწრაფად გადაწყვეტაში."
+
+#: templates/core/how_it_works.html:335
+msgid "How much can I earn renting out my items?"
+msgstr "რამდენს შემიძლია ვიშოვო ჩემი ნივთების ქირაობით?"
+
+#: templates/core/how_it_works.html:339
+msgid "Popular items like cameras, tools, and outdoor gear can earn ₾20-100+ per day. Our pricing tool helps you set competitive rates."
+msgstr "პოპულარული ნივთები, როგორიცაა კამერები, ხელსაწყოები და გარე აღჭურვილობა, შეიძლება დღეში ₾20-100+ მოიტანოს. ჩვენი ფასების ინსტრუმენტი გეხმარებათ კონკურენტული ტარიფების დაყენებაში."
+
+#: templates/core/how_it_works.html:345
+msgid "How quickly do I get paid?"
+msgstr "რამდენად სწრაფად მივიღებ ანაზღაურებას?"
+
+#: templates/core/how_it_works.html:349
+msgid "Payments are processed automatically 24 hours after the item is returned and confirmed to be in good condition. Funds typically reach your account within 1-3 business days."
+msgstr "გადახდები მუშავდება ავტომატურად 24 საათის შემდეგ, რაც ნივთი დაბრუნდება და დადასტურდება კარგ მდგომარეობაში. თანხები ჩვეულებრივ 1-3 სამუშაო დღეში მიაღწევს თქვენს ანგარიშს."
+
+#: templates/core/how_it_works.html:355
+msgid "More Questions? Visit Help Center"
+msgstr "მეტი კითხვები? ეწვიეთ დახმარების ცენტრს"
+
+# Additional How It Works page translations that were missing
 #: templates/core/how_it_works.html:40
 msgid "Find exactly what you need, when you need it"
 msgstr "იპოვეთ ზუსტად ის, რაც გჭირდებათ, როცა გჭირდებათ"
-
-#: templates/core/how_it_works.html:52
-msgid "1. Search & Browse"
-msgstr "1. ძებნა და მიმოხილვა"
-
-#: templates/core/how_it_works.html:54
-msgid "Use our advanced search to find items by category, location, or keywords. Filter by price, availability, and ratings."
-msgstr "გამოიყენეთ ჩვენი გაფართოებული ძებნა ნივთების საპოვნელად კატეგორიის, მდებარეობის ან საკვანძო სიტყვების მიხედვით. გაფილტრეთ ფასის, ხელმისაწვდომობისა და შეფასებების მიხედვით."
 
 #: templates/core/how_it_works.html:57
 msgid "Advanced filters"
@@ -270,23 +1020,15 @@ msgstr "გაფართოებული ფილტრები"
 
 #: templates/core/how_it_works.html:58
 msgid "Location-based search"
-msgstr "ლოკაციაზე დაფუძნებული ძებნა"
+msgstr "მდებარეობაზე დაფუძნებული ძებნა"
 
 #: templates/core/how_it_works.html:59
 msgid "Photo galleries"
 msgstr "ფოტო გალერეები"
 
-#: templates/core/how_it_works.html:72
-msgid "2. Book Your Item"
-msgstr "2. დაჯავშნეთ ნივთი"
-
-#: templates/core/how_it_works.html:74
-msgid "Select your dates, add special instructions, and submit your booking request. The owner will review and approve."
-msgstr "აირჩიეთ თარიღები, დაამატეთ სპეციალური ინსტრუქციები და გააგზავნეთ ჯავშნის მოთხოვნა. მფლობელი განიხილავს და დაამტკიცებს."
-
 #: templates/core/how_it_works.html:77
 msgid "Instant booking"
-msgstr "მყისიერი ჯავშნა"
+msgstr "მყისიერი დაჯავშნა"
 
 #: templates/core/how_it_works.html:78
 msgid "Flexible dates"
@@ -296,61 +1038,25 @@ msgstr "მოქნილი თარიღები"
 msgid "Special requests"
 msgstr "სპეციალური მოთხოვნები"
 
-#: templates/core/how_it_works.html:92
-msgid "3. Secure Payment"
-msgstr "3. უსაფრთხო გადახდა"
-
-#: templates/core/how_it_works.html:94
-msgid "Pay securely through our platform. Your payment is protected and only released after successful pickup."
-msgstr "გადაიხადეთ უსაფრთხოდ ჩვენი პლატფორმის მეშვეობით. თქვენი გადახდა დაცულია და გაიცემა მხოლოდ წარმატებული გამოტანის შემდეგ."
-
 #: templates/core/how_it_works.html:97
-msgid "Secure payments"
-msgstr "უსაფრთხო გადახდები"
-
-#: templates/core/how_it_works.html:98
 msgid "Protection guarantee"
 msgstr "დაცვის გარანტია"
 
 #: templates/core/how_it_works.html:99
 msgid "Easy refunds"
-msgstr "მარტივი უკან დაბრუნება"
-
-#: templates/core/how_it_works.html:112
-msgid "4. Pickup & Enjoy"
-msgstr "4. გამოიტანეთ და ისიამოვნეთ"
-
-#: templates/core/how_it_works.html:114
-msgid "Coordinate pickup with the owner, enjoy your rental, and return it in good condition. Leave a review!"
-msgstr "შეათანხმეთ გამოტანა მფლობელთან, ისიამოვნეთ ქირაობით და დააბრუნეთ კარგ მდგომარეობაში. დატოვეთ მიმოხილვა!"
+msgstr "მარტივი ანაზღაურება"
 
 #: templates/core/how_it_works.html:117
 msgid "Flexible pickup"
-msgstr "მოქნილი გამოტანა"
+msgstr "მოქნილი აღება"
 
 #: templates/core/how_it_works.html:118
 msgid "Delivery options"
-msgstr "მიტანის ვარიანტები"
+msgstr "მიწოდების ვარიანტები"
 
 #: templates/core/how_it_works.html:119
 msgid "Rate & review"
-msgstr "შეაფასეთ და მიმოიხილეთ"
-
-#: templates/core/how_it_works.html:132
-msgid "For Item Owners"
-msgstr "ნივთების მფლობელებისთვის"
-
-#: templates/core/how_it_works.html:133
-msgid "Turn your unused items into income streams"
-msgstr "გადააქციეთ თქვენი გამოუყენებელი ნივთები შემოსავლის წყაროებად"
-
-#: templates/core/how_it_works.html:145
-msgid "1. List Your Item"
-msgstr "1. განათავსეთ თქვენი ნივთი"
-
-#: templates/core/how_it_works.html:147
-msgid "Take great photos, write a detailed description, set your price, and publish your listing in minutes."
-msgstr "გადაიღეთ შესანიშნავი ფოტოები, დაწერეთ დეტალური აღწერა, დააყენეთ ფასი და გამოაქვეყნეთ განცხადება წუთებში."
+msgstr "შეფასება და მიმოხილვა"
 
 #: templates/core/how_it_works.html:150
 msgid "Professional tools"
@@ -358,23 +1064,15 @@ msgstr "პროფესიონალური ხელსაწყოე�
 
 #: templates/core/how_it_works.html:151
 msgid "Pricing guidance"
-msgstr "ფასწარმოქმნის მეგზური"
+msgstr "ფასების მითითებები"
 
 #: templates/core/how_it_works.html:152
 msgid "Easy editing"
 msgstr "მარტივი რედაქტირება"
 
-#: templates/core/how_it_works.html:165
-msgid "2. Get Bookings"
-msgstr "2. მიიღეთ ჯავშნები"
-
-#: templates/core/how_it_works.html:167
-msgid "Receive booking requests from verified renters. Review requests and approve the ones that work for you."
-msgstr "მიიღეთ ჯავშნის მოთხოვნები დამოწმებული მქირავებლებისგან. განიხილეთ მოთხოვნები და დაამტკიცეთ ის, რაც თქვენთვის შესაფერისია."
-
 #: templates/core/how_it_works.html:170
 msgid "Verified renters"
-msgstr "დამოწმებული მქირავებლები"
+msgstr "ვერიფიცირებული მქირავებლები"
 
 #: templates/core/how_it_works.html:171
 msgid "Request management"
@@ -384,34 +1082,13 @@ msgstr "მოთხოვნების მართვა"
 msgid "Communication tools"
 msgstr "კომუნიკაციის ხელსაწყოები"
 
-#: templates/core/how_it_works.html:185
-msgid "3. Meet & Handover"
-msgstr "3. შეხვედრა და გადაცემა"
-
-#: templates/core/how_it_works.html:187
-msgid "Coordinate with the renter for pickup. Check ID, explain usage, and confirm the condition before handover."
-msgstr "შეათანხმეთ მქირავებელთან გამოსატანად. შეამოწმეთ ID, ახსენით გამოყენება და დაადასტურეთ მდგომარეობა გადაცემამდე."
-
 #: templates/core/how_it_works.html:190
 msgid "ID verification"
-msgstr "ID-ის ვერიფიკაცია"
-
-#: templates/core/how_it_works.html:191
-msgid "Damage protection"
-msgstr "ზიანისგან დაცვა"
+msgstr "პირადობის ვერიფიკაცია"
 
 #: templates/core/how_it_works.html:192
 msgid "Pickup tracking"
-msgstr "გამოტანის თვალყურის დევნება"
-
-# Additional How it Works page translations
-#: templates/core/how_it_works.html:205
-msgid "4. Get Paid"
-msgstr "4. მიიღეთ ანაზღაურება"
-
-#: templates/core/how_it_works.html:207
-msgid "Receive payment automatically when the item is returned. Build your reputation with reviews and ratings."
-msgstr "მიიღეთ ანაზღაურება ავტომატურად, როცა ნივთი დაბრუნდება. შექმენით თქვენი რეპუტაცია მიმოხილვებითა და შეფასებებით."
+msgstr "აღების თვალყურის დევნება"
 
 #: templates/core/how_it_works.html:210
 msgid "Automatic payment"
@@ -419,776 +1096,1442 @@ msgstr "ავტომატური გადახდა"
 
 #: templates/core/how_it_works.html:211
 msgid "Fast payouts"
-msgstr "სწრაფი გამოშვება"
+msgstr "სწრაფი გადახდები"
 
 #: templates/core/how_it_works.html:212
 msgid "Earnings tracking"
-msgstr "შემოსავლის თვალყურის დევნება"
+msgstr "შემოსავლების თვალყურის დევნება"
 
-#: templates/core/how_it_works.html:225
-msgid "Safety & Trust"
-msgstr "უსაფრთხოება და ნდობა"
+# Missing translations from templates
+msgid "View All"
+msgstr "ყველას ნახვა"
 
-#: templates/core/how_it_works.html:227
-msgid "Your security is our priority. We've built multiple layers of protection to ensure safe transactions."
-msgstr "თქვენი უსაფრთხოება ჩვენი პრიორიტეტია. ჩვენ ავაშენეთ დაცვის მრავალი შრე უსაფრთხო გარიგებების უზრუნველსაყოფად."
+msgid "Load More Reviews"
+msgstr "მეტი მიმოხილვის ჩატვირთვა"
 
-#: templates/core/how_it_works.html:235
-msgid "Identity Verification"
-msgstr "ვინაობის ვერიფიკაცია"
+msgid "Contact"
+msgstr "კონტაქტი"
 
-#: templates/core/how_it_works.html:236
-msgid "All users verify their identity with government-issued ID"
-msgstr "ყველა მომხმარებელი ადასტურებს თავის ვინაობას სახელმწიფო ID-ით"
+msgid "Message Owner"
+msgstr "მფლობელისთვის შეტყობინება"
 
-#: templates/core/how_it_works.html:244 templates/core/trust_safety.html:69
-#, fuzzy
-#| msgid "Secure payments"
-msgid "Secure Payments"
-msgstr "უსაფრთხო გადახდები"
+msgid "Login to Book"
+msgstr "დაჯავშნისთვის შესვლა"
 
-#: templates/core/how_it_works.html:245
-msgid "All payments processed through encrypted, secure systems"
-msgstr "ყველა გადახდა მუშავდება დაშიფრული, უსაფრთხო სისტემების მეშვეობით"
+msgid "Login to Review"
+msgstr "მიმოხილვისთვის შესვლა"
 
-#: templates/core/how_it_works.html:253 templates/core/trust_safety.html:212
-msgid "Damage Protection"
-msgstr "ზიანისგან დაცვა"
+msgid "Rules & Policies"
+msgstr "წესები და პოლიტიკა"
 
-#: templates/core/how_it_works.html:254
-msgid "Security deposits and insurance protect against damage"
-msgstr "სადეპოზიტო ანაბრები და დაზღვევა იცავს ზიანისგან"
+msgid "Usage Rules"
+msgstr "გამოყენების წესები"
 
-#: templates/core/how_it_works.html:262 templates/core/trust_safety.html:84
-msgid "24/7 Support"
-msgstr "24/7 მხარდაჭერა"
+msgid "Rental Rules"
+msgstr "ქირაობის წესები"
 
-#: templates/core/how_it_works.html:263
-msgid "Our team is available around the clock to help resolve issues"
-msgstr "ჩვენი გუნდი ხელმისაწვდომია საათობით საკითხების გადასაჭრელად"
+msgid "Phone Number"
+msgstr "ტელეფონის ნომერი"
 
-#: templates/core/how_it_works.html:271
-msgid "Learn More About Safety"
-msgstr "გაიგეთ მეტი უსაფრთხოების შესახებ"
+msgid "Enter your phone number"
+msgstr "შეიყვანეთ თქვენი ტელეფონის ნომერი"
 
-#: templates/core/how_it_works.html:288
-msgid "Ready to Get Started?"
-msgstr "მზად ხართ დასაწყებად?"
+msgid "We'll use this to contact you about your rental request."
+msgstr "ამას გამოვიყენებთ თქვენს ქირაობის მოთხოვნასთან დაკავშირებით დასაკავშირებლად."
 
-#: templates/core/how_it_works.html:290
-msgid "Join thousands of Georgians who are already earning money from their unused items or finding exactly what they need to rent."
-msgstr "შეუერთდით ათასობით ქართველს, რომლებიც უკვე იღებენ ფულს თავიანთი გამოუყენებელი ნივთებიდან ან პოულობენ ზუსტად იმას, რაც სჭირდებათ ქირაობისთვის."
+msgid "Why do you need this item?"
+msgstr "რატომ გჭირდებათ ეს ნივთი?"
 
-#: templates/core/how_it_works.html:296 templates/users/register.html:162
-msgid "Create Account"
-msgstr "ანგარიშის შექმნა"
+msgid "Tell us about your project or event..."
+msgstr "მოგვიყევით თქვენი პროექტის ან ღონისძიების შესახებ..."
 
-#: templates/core/how_it_works.html:301
-msgid "Browse Items"
-msgstr "მიმოიხილეთ ნივთები"
+msgid "This helps the owner understand your needs and approve your request."
+msgstr "ეს ეხმარება მფლობელს გაიგოს თქვენი საჭიროებები და დაამტკიცოს თქვენი მოთხოვნა."
 
-#: templates/core/how_it_works.html:308
-msgid "Free to join"
-msgstr "უფასო გაწევრიანება"
+msgid "Rental Terms"
+msgstr "ქირაობის პირობები"
 
-#: templates/core/how_it_works.html:310
-msgid "No subscription fees"
-msgstr "გამოწერის გადასახადი არ არის"
+msgid "Usage Rules (Optional)"
+msgstr "გამოყენების წესები (არასავალდებულო)"
 
-#: templates/core/how_it_works.html:312
-msgid "Start earning today"
-msgstr "დაიწყეთ შემოსავლის მიღება დღესვე"
+msgid "Damage Policy (Optional)"
+msgstr "ზიანის პოლიტიკა (არასავალდებულო)"
 
-#: templates/core/how_it_works.html:324
-msgid "Frequently Asked Questions"
-msgstr "ხშირად დასმული კითხვები"
+msgid "e.g., No outdoor use in rain, Must be returned clean, etc."
+msgstr "მაგ., წვიმაში გარე გამოყენება აკრძალულია, სუფთა უნდა დაბრუნდეს და ა.შ."
 
-#: templates/core/how_it_works.html:330
-msgid "How do I know if a renter is trustworthy?"
-msgstr "როგორ ვიცოდე მქირავებელი სანდოა თუ არა?"
+msgid "Describe your damage policy and what renters are responsible for..."
+msgstr "აღწერეთ თქვენი ზიანის პოლიტიკა და რაზე არიან პასუხისმგებელი მქირავებლები..."
 
-#: templates/core/how_it_works.html:335
-msgid "All renters must verify their identity with government-issued ID. You can also check their profile, reviews from other owners, and booking history before accepting a request."
-msgstr "ყველა მქირავებელმა უნდა დაადასტუროს თავისი ვინაობა სახელმწიფო ID-ით. თქვენ ასევე შეგიძლიათ შეამოწმოთ მათი პროფილი, სხვა მფლობელების მიმოხილვები და ჯავშნის ისტორია მოთხოვნის მიღებამდე."
+msgid "Any specific rules or requirements for using this item"
+msgstr "ამ ნივთის გამოყენების ნებისმიერი სპეციფიკური წესები ან მოთხოვნები"
 
-#: templates/core/how_it_works.html:343
-msgid "What happens if an item gets damaged?"
-msgstr "რა ხდება, თუ ნივთი დაზიანდება?"
+msgid "What happens if the item gets damaged"
+msgstr "რა ხდება, თუ ნივთი დაზიანდება"
 
-#: templates/core/how_it_works.html:348
-msgid "Security deposits cover minor damages. For major issues, our damage protection policy and support team will help resolve disputes fairly and quickly."
-msgstr "სადეპოზიტო ანაბრები ფარავს მცირე ზიანებს. მნიშვნელოვანი საკითხებისთვის, ჩვენი ზიანის დაცვის პოლიტიკა და მხარდაჭერის გუნდი დაგეხმარებათ დავების სამართლიანად და სწრაფად მოგვარებაში."
+msgid "I confirm that I own this item and agree to the"
+msgstr "ვადასტურებ, რომ ეს ნივთი ჩემია და ვეთანხმები"
 
-#: templates/core/how_it_works.html:356
-msgid "How much can I earn renting out my items?"
-msgstr "რამდენის შემოსავლა შემიძლია მივიღო ჩემი ნივთების გაქირავებით?"
-
-#: templates/core/how_it_works.html:361
-msgid "Popular items like cameras, tools, and outdoor gear can earn ₾20-100+ per day. Our pricing tool helps you set competitive rates."
-msgstr "პოპულარული ნივთები, როგორიცაა კამერები, ხელსაწყოები და გარე აღჭურვილობა, შეუძლია დღეში ₾20-100+ შემოიტანოს. ჩვენი ფასწარმოქმნის ხელსაწყო გეხმარებათ კონკურენტული ფასების დაყენებაში."
-
-#: templates/core/how_it_works.html:369
-msgid "How quickly do I get paid?"
-msgstr "რამდენად სწრაფად მივიღებ ანაზღაურებას?"
-
-#: templates/core/how_it_works.html:374
-msgid "Payments are processed automatically 24 hours after the item is returned and confirmed to be in good condition. Funds typically reach your account within 1-3 business days."
-msgstr "გადახდები მუშავდება ავტომატურად 24 საათში ნივთის დაბრუნებისა და კარგ მდგომარეობაში ყოფნის დადასტურების შემდეგ. სახსრები ჩვეულებრივ მიაღწევს თქვენს ანგარიშს 1-3 სამუშაო დღეში."
-
-#: templates/core/how_it_works.html:382
-msgid "More Questions? Visit Help Center"
-msgstr "მეტი შეკითხვა? ეწვიეთ დახმარების ცენტრს"
-
-# Trust & Safety page translations
-#: templates/core/trust_safety.html:5
-msgid "Trust & Safety - Rentify Georgia"
-msgstr "ნდობა და უსაფრთხოება - Rentify Georgia"
-
-#: templates/core/trust_safety.html:15
-msgid "Your security and peace of mind are our top priorities. Learn about the comprehensive safety measures we've implemented to protect our community."
-msgstr "თქვენი უსაფრთხოება და სიმშვიდე ჩვენი მთავარი პრიორიტეტებია. გაიგეთ ყოვლისმომცველი უსაფრთხოების ღონისძიებების შესახებ, რომლებიც ჩვენ დავნერგეთ ჩვენი საზოგადოების დასაცავად."
-
-#: templates/core/trust_safety.html:19
-msgid "Get Verified"
-msgstr "გაიარეთ ვერიფიკაცია"
-
-#: templates/core/trust_safety.html:22 templates/core/trust_safety.html:393
-msgid "Get Help"
-msgstr "მიიღეთ დახმარება"
-
-#: templates/core/trust_safety.html:39
-msgid "Built on Trust"
-msgstr "ნდობაზე აგებული"
-
-#: templates/core/trust_safety.html:41
-msgid "We've implemented multiple layers of security and verification to create the safest rental marketplace in Georgia. Every user, transaction, and interaction is protected."
-msgstr "ჩვენ დავნერგეთ უსაფრთხოებისა და ვერიფიკაციის მრავალი შრე, რომ შევქმნათ ყველაზე უსაფრთხო ქირაობის ბაზარი საქართველოში. ყველა მომხმარებელი, გარიგება და ურთიერთქმედება დაცულია."
-
-#: templates/core/trust_safety.html:54
-msgid "Verified Users"
-msgstr "დამოწმებული მომხმარებლები"
-
-#: templates/core/trust_safety.html:56
-msgid "All users must verify their identity with government-issued ID and complete profile verification before participating."
-msgstr "ყველა მომხმარებელმა უნდა დაადასტუროს თავისი ვინაობა სახელმწიფო ID-ით და დაასრულოს პროფილის ვერიფიკაცია მონაწილეობის აღებამდე."
-
-#: templates/core/trust_safety.html:71
-msgid "All transactions are processed through encrypted, PCI-compliant payment systems with full fraud protection."
-msgstr "ყველა გარიგება მუშავდება დაშიფრული, PCI-თან შესაბამისი საგადახდო სისტემების მეშვეობით სრული თაღლითობისგან დაცვით."
-
-#: templates/core/trust_safety.html:86
-msgid "Our dedicated support team is available around the clock to help resolve any issues or concerns."
-msgstr "ჩვენი ერთგული მხარდაჭერის გუნდი ხელმისაწვდომია საათობით ნებისმიერი საკითხის ან შეშფოთების გადასაჭრელად."
-
-#: templates/core/trust_safety.html:99
-msgid "User Verification"
-msgstr "მომხმარებლის ვერიფიკაცია"
-
-#: templates/core/trust_safety.html:101
-msgid "We verify every user's identity to ensure a trustworthy community of renters and owners."
-msgstr "ჩვენ ვამოწმებთ ყველა მომხმარებლის ვინაობას, რათა უზრუნველვყოთ მქირავებლებისა და მფლობელების სანდო საზოგადოება."
-
-#: templates/core/trust_safety.html:105
-msgid "Required Verification:"
-msgstr "საჭირო ვერიფიკაცია:"
-
-#: templates/core/trust_safety.html:109
-msgid "Government-issued ID:"
-msgstr "სახელმწიფო ID:"
-
-#: templates/core/trust_safety.html:109
-msgid "Passport, National ID, or Driver's License"
-msgstr "პასპორტი, ეროვნული პირადობის მოწმობა ან მართვის მოწმობა"
-
-#: templates/core/trust_safety.html:113
-msgid "Phone Number:"
-msgstr "ტელეფონის ნომერი:"
-
-#: templates/core/trust_safety.html:113
-msgid "SMS verification for account security"
-msgstr "SMS ვერიფიკაცია ანგარიშის უსაფრთხოებისთვის"
-
-#: templates/core/trust_safety.html:117
-msgid "Email Address:"
-msgstr "ელ. ფოსტის მისამართი:"
-
-#: templates/core/trust_safety.html:117
-msgid "Verified email for secure communications"
-msgstr "დამოწმებული ელ. ფოსტა უსაფრთხო კომუნიკაციისთვის"
-
-#: templates/core/trust_safety.html:121
-msgid "Profile Information:"
-msgstr "პროფილის ინფორმაცია:"
-
-#: templates/core/trust_safety.html:121
-msgid "Complete profile with real name and photo"
-msgstr "სრული პროფილი რეალური სახელითა და ფოტოთი"
-
-#: templates/core/trust_safety.html:128
-msgid "Verified users display a blue checkmark badge and have access to premium features."
-msgstr "დამოწმებული მომხმარებლები აჩვენებენ ლურჯი ღილის ნიშანს და აქვთ წვდომა პრემიუმ ფუნქციებზე."
-
-#: templates/core/trust_safety.html:132
-msgid "Get Verified Now"
-msgstr "გაიარეთ ვერიფიკაცია ახლავე"
-
-# Additional Trust & Safety page translations
-#: templates/core/trust_safety.html:153
-msgid "Payment Security"
-msgstr "გადახდის უსაფრთხოება"
-
-#: templates/core/trust_safety.html:155
-msgid "Your financial information is protected by bank-level security measures and industry-standard encryption."
-msgstr "თქვენი ფინანსური ინფორმაცია დაცულია ბანკის დონის უსაფრთხოების ღონისძიებებითა და ინდუსტრიის სტანდარტული დაშიფვრით."
-
-#: templates/core/trust_safety.html:163
-msgid "PCI Compliance"
-msgstr "PCI შესაბამისობა"
-
-#: templates/core/trust_safety.html:164
-msgid "Full compliance with Payment Card Industry standards"
-msgstr "სრული შესაბამისობა საგადახდო კარტების ინდუსტრიის სტანდარტებთან"
-
-#: templates/core/trust_safety.html:172
-msgid "SSL Encryption"
-msgstr "SSL დაშიფვრა"
-
-#: templates/core/trust_safety.html:173
-msgid "256-bit SSL encryption for all data transmission"
-msgstr "256-ბიტიანი SSL დაშიფვრა ყველა მონაცემის გადაცემისთვის"
-
-#: templates/core/trust_safety.html:181
-msgid "Fraud Protection"
-msgstr "თაღლითობისგან დაცვა"
-
-#: templates/core/trust_safety.html:182
-msgid "Advanced fraud detection and prevention systems"
-msgstr "გაფართოებული თაღლითობის აღმოჩენისა და პრევენციის სისტემები"
-
-#: templates/core/trust_safety.html:190
-msgid "Secure Escrow"
-msgstr "უსაფრთხო ესკროუ"
-
-#: templates/core/trust_safety.html:191
-msgid "Payments held securely until rental completion"
-msgstr "გადახდები უსაფრთხოდ ნახულია ქირაობის დასრულებამდე"
-
-#: templates/core/trust_safety.html:200
-msgid "We never store your full credit card information on our servers."
-msgstr "ჩვენ არასოდეს ვინახავთ თქვენი საკრედიტო ბარათის სრულ ინფორმაციას ჩვენს სერვერებზე."
-
-#: templates/core/trust_safety.html:214
-msgid "We protect both renters and owners with comprehensive damage coverage and clear policies."
-msgstr "ჩვენ ვიცავთ როგორც მქირავებლებს, ასევე მფლობელებს ყოვლისმომცველი ზიანის დაფარვითა და ნათელი პოლიტიკით."
-
-#: templates/core/trust_safety.html:225
-#, fuzzy
-#| msgid "For Item Owners"
-msgid "For Owners"
-msgstr "ნივთების მფლობელებისთვის"
-
-#: templates/core/trust_safety.html:230
-msgid "Security deposits for all rentals"
-msgstr "სადეპოზიტო ანაბრები ყველა ქირაობისთვის"
-
-#: templates/core/trust_safety.html:234
-msgid "Damage protection up to item value"
-msgstr "ზიანისგან დაცვა ნივთის ღირებულებამდე"
-
-#: templates/core/trust_safety.html:238
-msgid "Photo documentation requirements"
-msgstr "ფოტო დოკუმენტაციის მოთხოვნები"
-
-#: templates/core/trust_safety.html:242
-msgid "Fast claims processing"
-msgstr "პრეტენზიების სწრაფი დამუშავება"
-
-#: templates/core/trust_safety.html:246
-msgid "24/7 dispute resolution support"
-msgstr "24/7 დავების მოგვარების მხარდაჭერა"
-
-#: templates/core/trust_safety.html:263
-msgid "Protection against false damage claims"
-msgstr "ყალბი ზიანის პრეტენზიებისგან დაცვა"
-
-#: templates/core/trust_safety.html:267
-msgid "Clear damage assessment process"
-msgstr "ზიანის შეფასების ნათელი პროცესი"
-
-#: templates/core/trust_safety.html:271
-msgid "Only pay for actual damages"
-msgstr "გადაიხადეთ მხოლოდ რეალური ზიანისთვის"
-
-#: templates/core/trust_safety.html:275
-msgid "Independent damage evaluation"
-msgstr "ზიანის დამოუკიდებელი შეფასება"
-
-#: templates/core/trust_safety.html:279
-msgid "Appeal process for disputes"
-msgstr "დავების გასაჩივრების პროცესი"
-
-#: templates/core/trust_safety.html:293
-msgid "Community Guidelines"
-msgstr "საზოგადოების გაიდლაინები"
-
-#: templates/core/trust_safety.html:299
-msgid "Respectful Communication"
-msgstr "პატივისცემით კომუნიკაცია"
-
-#: templates/core/trust_safety.html:304
-msgid "Treat all community members with respect and courtesy. Harassment, discrimination, or abusive language will not be tolerated."
-msgstr "მოეპყარით ყველა საზოგადოების წევრს პატივისცემითა და თავაზიანობით. შევიწროვება, დისკრიმინაცია ან შეურაცხმყოფელი ენა არ მოითმენა."
-
-#: templates/core/trust_safety.html:306
-msgid "Use respectful language in all communications"
-msgstr "გამოიყენეთ პატივისცემით ენა ყველა კომუნიკაციაში"
-
-#: templates/core/trust_safety.html:307
-msgid "Respond to messages promptly and professionally"
-msgstr "უპასუხეთ შეტყობინებებს სწრაფად და პროფესიონალურად"
-
-#: templates/core/trust_safety.html:308
-msgid "Be honest and transparent in all dealings"
-msgstr "იყავით პატიოსანი და გამჭვირვალე ყველა დილინგში"
-
-#: templates/core/trust_safety.html:317
-msgid "Accurate Listings"
-msgstr "ზუსტი განცხადებები"
-
-#: templates/core/trust_safety.html:322
-msgid "Provide accurate, honest descriptions and recent photos of your items. Misrepresentation is grounds for account suspension."
-msgstr "მიაწოდეთ ზუსტი, პატიოსანი აღწერებები და თქვენი ნივთების ბოლოდროინდელი ფოტოები. არასწორი წარმოდგენა არის ანგარიშის შეჩერების საფუძველი."
-
-#: templates/core/trust_safety.html:324
-msgid "Use recent, high-quality photos"
-msgstr "გამოიყენეთ ბოლოდროინდელი, მაღალი ხარისხის ფოტოები"
-
-#: templates/core/trust_safety.html:325
-msgid "Describe condition honestly and thoroughly"
-msgstr "აღწერეთ მდგომარეობა პატიოსნად და დაწვრილებით"
-
-#: templates/core/trust_safety.html:326
-msgid "Update listings when item condition changes"
-msgstr "განაახლეთ განცხადებები, როცა ნივთის მდგომარეობა იცვლება"
-
-#: templates/core/trust_safety.html:327
-msgid "Include all relevant details and specifications"
-msgstr "ჩართეთ ყველა შესაბამისი დეტალი და სპეციფიკაცია"
-
-#: templates/core/trust_safety.html:336
-msgid "Reliable Booking"
-msgstr "საიმედო ჯავშნა"
-
-#: templates/core/trust_safety.html:341
-msgid "Honor your commitments and be punctual for all pickups and returns. Cancellations should be made as early as possible."
-msgstr "პატივი ეცით თქვენს ვალდებულებებს და იყავით პუნქტუალური ყველა გამოტანისა და დაბრუნებისთვის. გაუქმება უნდა მოხდეს რაც შეიძლება ადრე."
-
-#: templates/core/trust_safety.html:343
-msgid "Arrive on time for scheduled meetups"
-msgstr "მიაღწიეთ დროზე დაგეგმილ შეხვედრებს"
-
-#: templates/core/trust_safety.html:344
-msgid "Provide advance notice for any changes"
-msgstr "მიაწოდეთ წინასწარი შეტყობინება ნებისმიერი ცვლილებისთვის"
-
-#: templates/core/trust_safety.html:345
-msgid "Cancel bookings at least 24 hours in advance when possible"
-msgstr "გააუქმეთ ჯავშნები მინიმუმ 24 საათით ადრე, როცა შესაძლებელია"
-
-#: templates/core/trust_safety.html:346
-msgid "Communicate any delays immediately"
-msgstr "დაუყოვნებლივ გააცნოთ ნებისმიერი დაგვიანება"
-
-#: templates/core/trust_safety.html:355
-msgid "Safe Transactions"
-msgstr "უსაფრთხო გარიგებები"
-
-#: templates/core/trust_safety.html:360
-msgid "Always transact through the platform and meet in safe, public locations. Never share personal financial information."
-msgstr "ყოველთვის გაითვალისწინეთ გარიგება პლატფორმის მეშვეობით და შეხვდით უსაფრთხო, საჯარო ადგილებში. არასოდეს გააზიაროთ პირადი ფინანსური ინფორმაცია."
-
-#: templates/core/trust_safety.html:362
-msgid "Use only the platform's payment system"
-msgstr "გამოიყენეთ მხოლოდ პლატფორმის საგადახდო სისტემა"
-
-#: templates/core/trust_safety.html:363
-msgid "Meet in public, well-lit locations"
-msgstr "შეხვდით საჯარო, კარგად განათებულ ადგილებში"
-
-#: templates/core/trust_safety.html:364
-msgid "Verify identity before handover"
-msgstr "დაადასტურეთ ვინაობა გადაცემამდე"
-
-#: templates/core/trust_safety.html:365
-msgid "Report suspicious behavior immediately"
-msgstr "დაუყოვნებლივ მოახსენეთ საეჭვო ქცევაზე"
-
-#: templates/core/trust_safety.html:380
-msgid "Report Safety Concerns"
-msgstr "მოახსენეთ უსაფრთხოების შეშფოთებებზე"
-
-#: templates/core/trust_safety.html:382
-msgid "If you encounter any safety issues, suspicious behavior, or policy violations, please report them immediately."
-msgstr "თუ შეგექმნებათ რაიმე უსაფრთხოების საკითხები, საეჭვო ქცევა ან პოლიტიკის დარღვევები, გთხოვთ, დაუყოვნებლივ მოახსენოთ მათზე."
-
-#: templates/core/trust_safety.html:388
-msgid "Report Issue"
-msgstr "მოახსენეთ საკითხზე"
-
-#: templates/core/trust_safety.html:400
-msgid "Emergency Hotline: +995 32 XXX XXXX"
-msgstr "საგანგებო ხაზი: +995 32 XXX XXXX"
-
-#: templates/core/trust_safety.html:402
-msgid "safety@rentifygeorgia.com"
-msgstr "safety@rentifygeorgia.com"
-
-#: templates/core/trust_safety.html:414
-msgid "Insurance & Legal Protection"
-msgstr "დაზღვევა და იურიდიული დაცვა"
-
-#: templates/core/trust_safety.html:421
-msgid "Legal Compliance"
-msgstr "იურიდიული შესაბამისობა"
-
-#: templates/core/trust_safety.html:426
-msgid "Licensed and regulated in Georgia"
-msgstr "ლიცენზირებული და რეგულირებული საქართველოში"
-
-#: templates/core/trust_safety.html:430
-msgid "GDPR compliant data protection"
-msgstr "GDPR-ის შესაბამისი მონაცემთა დაცვა"
-
-#: templates/core/trust_safety.html:434
-msgid "Regular security audits"
-msgstr "რეგულარული უსაფრთხოების აუდიტები"
-
-#: templates/core/trust_safety.html:438
-msgid "Transparent terms and policies"
-msgstr "გამჭვირვალე პირობები და პოლიტიკა"
-
-#: templates/core/trust_safety.html:444
-msgid "Insurance Coverage"
-msgstr "სადაზღვევო დაფარვა"
-
-#: templates/core/trust_safety.html:449
-msgid "Liability insurance for all transactions"
-msgstr "პასუხისმგებლობის დაზღვევა ყველა გარიგებისთვის"
-
-#: templates/core/trust_safety.html:453
-msgid "Property damage coverage"
-msgstr "ქონების ზიანის დაფარვა"
-
-#: templates/core/trust_safety.html:457
-msgid "Third-party insurance verification"
-msgstr "მესამე მხარის დაზღვევის ვერიფიკაცია"
-
-#: templates/core/trust_safety.html:461
-msgid "Professional mediation services"
-msgstr "პროფესიონალური შუამავლობის სერვისები"
-
-# Browse page translations
-#: templates/listings/browse.html:6
-msgid "Browse Listings - Rentify Georgia"
-msgstr "განცხადებების ძებნა - რენტიფაი საქართველო"
-
-#: templates/listings/browse.html:205
-msgid "Browse Listings"
-msgstr "განცხადებების ძებნა"
-
-#: templates/listings/browse.html:206
-msgid "Find the perfect rental for your needs"
-msgstr "იპოვეთ თქვენი საჭიროებისთვის სრულყოფილი ქირაობა"
-
-#: templates/listings/browse.html:224
-msgid "Choose Category"
-msgstr "აირჩიე კატეგორია"
-
-#: templates/listings/browse.html:227
-msgid "Clear"
-msgstr "გასუფთავება"
-
-#: templates/listings/browse.html:245
-msgid "All"
-msgstr "ყველა"
-
-#: templates/listings/browse.html:269
-msgid "Search listings..."
-msgstr "განცხადებების ძებნა..."
-
-#: templates/listings/browse.html:278
-msgid "City..."
-msgstr "ქალაქი..."
-
-#: templates/listings/browse.html:291
-msgid "Min price (₾)"
-msgstr "მინ. ფასი (₾)"
-
-#: templates/listings/browse.html:295
-msgid "Max price (₾)"
-msgstr "მაქს. ფასი (₾)"
-
-#: templates/listings/browse.html:302
-msgid "Newest First"
-msgstr "ყველაზე ახალი"
-
-#: templates/listings/browse.html:303
-msgid "Price: Low to High"
-msgstr "ფასი: დაბლიდან მაღლამდე"
-
-#: templates/listings/browse.html:304
-msgid "Price: High to Low"
-msgstr "ფასი: მაღლიდან დაბლამდე"
-
-#: templates/listings/browse.html:305
-msgid "Most Popular"
-msgstr "ყველაზე პოპულარული"
-
-#: templates/listings/browse.html:315
-msgid "Filters:"
-msgstr "ფილტრები:"
-
-#: templates/listings/browse.html:324
-msgid "Search:"
-msgstr "ძებნა:"
-
-#: templates/listings/browse.html:327
-msgid "Location:"
-msgstr "ლოკაცია:"
-
-#: templates/listings/browse.html:336 templates/listings/browse.html:339
-msgid "Showing"
-msgstr "ნაჩვენებია"
-
-#: templates/listings/browse.html:336
-msgid "of"
-msgstr "-დან"
-
-#: templates/listings/browse.html:336 templates/listings/browse.html:339
-msgid "results"
-msgstr "შედეგი"
-
-#: templates/listings/browse.html:339
-msgid "result"
-msgstr "შედეგი"
-
-#: templates/listings/browse.html:364
-msgid "Featured"
-msgstr "რჩეული"
-
-#: templates/listings/browse.html:389
-msgid "No reviews yet"
-msgstr "მიმოხილვები ჯერ არ არის"
-
-#: templates/listings/browse.html:409
-msgid "Previous"
-msgstr "წინა"
-
-#: templates/listings/browse.html:431
-msgid "Next"
-msgstr "შემდეგი"
-
-#: templates/listings/browse.html:442
-msgid "No listings found"
-msgstr "განცხადებები ვერ მოიძებნა"
-
-#: templates/listings/browse.html:443
-msgid "Try adjusting your search criteria or"
-msgstr "სცადეთ ძებნის კრიტერიუმების შეცვლა ან"
-
-#: templates/listings/browse.html:444
-msgid "browse all listings"
-msgstr "ყველა განცხადების ნახვა"
-
-#: templates/listings/browse.html:448
-msgid "List the First Item"
-msgstr "პირველი ნივთის დაყენება"
-
-# Authentication pages
-#: templates/users/login.html:5
-msgid "Login - Rentify Georgia"
-msgstr "შესვლა - რენტიფაი საქართველო"
-
-#: templates/users/login.html:14
-msgid "Welcome Back"
-msgstr "კეთილი იყოს თქვენი დაბრუნება"
-
-#: templates/users/login.html:15
-msgid "Sign in to your account"
-msgstr "შედით თქვენს ანგარიშში"
-
-#: templates/users/login.html:20 templates/users/register.html:20
-msgid "Please correct the following errors:"
-msgstr "გთხოვთ, გამოასწოროთ შემდეგი შეცდომები:"
-
-#: templates/users/login.html:36 templates/users/register.html:73
-msgid "Username"
-msgstr "მომხმარებლის სახელი"
-
-#: templates/users/login.html:43
-msgid "Enter your username"
-msgstr "შეიყვანეთ მომხმარებლის სახელი"
-
-#: templates/users/login.html:54 templates/users/register.html:109
-msgid "Password"
-msgstr "პაროლი"
-
-#: templates/users/login.html:60
-msgid "Enter your password"
-msgstr "შეიყვანეთ თქვენი პაროლი"
-
-#: templates/users/login.html:72
-msgid "Remember me"
-msgstr "დამიმახსოვრე"
-
-#: templates/users/login.html:78
-msgid "Sign In"
-msgstr "შესვლა"
-
-#: templates/users/login.html:90
-msgid "Don't have an account?"
-msgstr "არ გაქვთ ანგარიში?"
-
-#: templates/users/login.html:93
-msgid "Sign up here"
-msgstr "დარეგისტრირდით აქ"
-
-#: templates/users/login.html:106
-msgid "Secure & Safe"
-msgstr "უსაფრთხო და დაცული"
-
-#: templates/users/login.html:112
-msgid "Trusted Community"
-msgstr "სანდო საზოგადოება"
-
-#: templates/users/login.html:118
-msgid "Quick Rental"
-msgstr "სწრაფი ქირაობა"
-
-#: templates/users/register.html:5
-msgid "Sign Up - Rentify Georgia"
-msgstr "რეგისტრაცია - რენტიფაი საქართველო"
-
-#: templates/users/register.html:14
-msgid "Join Rentify Georgia"
-msgstr "შეუერთდით რენტიფაი საქართველოს"
-
-#: templates/users/register.html:15
-msgid "Create your account to start renting"
-msgstr "შექმენით ანგარიში ქირაობის დასაწყებად"
-
-#: templates/users/register.html:37
-msgid "First Name"
-msgstr "სახელი"
-
-#: templates/users/register.html:44
-msgid "First name"
-msgstr "სახელი"
-
-#: templates/users/register.html:54
-msgid "Last Name"
-msgstr "გვარი"
-
-#: templates/users/register.html:61
-msgid "Last name"
-msgstr "გვარი"
-
-#: templates/users/register.html:80
-msgid "Choose a username"
-msgstr "აირჩიეთ მომხმარებლის სახელი"
-
-#: templates/users/register.html:91
-msgid "Email"
-msgstr "ელ. ფოსტა"
-
-#: templates/users/register.html:98
-msgid "your@email.com"
-msgstr "თქვენი@ფოსტა.com"
-
-#: templates/users/register.html:115
-msgid "Create a strong password"
-msgstr "შექმენით ძლიერი პაროლი"
-
-#: templates/users/register.html:124
-msgid "Password should be at least 8 characters and not too common."
-msgstr "პაროლი უნდა იყოს მინიმუმ 8 სიმბოლო და არ უნდა იყოს ძალიან გავრცელებული."
-
-#: templates/users/register.html:131
-msgid "Confirm Password"
-msgstr "დაადასტურეთ პაროლი"
-
-#: templates/users/register.html:137
-msgid "Confirm your password"
-msgstr "დაადასტურეთ თქვენი პაროლი"
-
-#: templates/users/register.html:149
-msgid "I agree to the"
-msgstr "ვეთანხმები"
-
-#: templates/users/register.html:151
 msgid "Terms of Service"
 msgstr "მომსახურების პირობებს"
 
-#: templates/users/register.html:153
-msgid "and"
-msgstr "და"
+msgid "View all bookings"
+msgstr "ყველა დაჯავშნის ნახვა"
 
-#: templates/users/register.html:155
-msgid "Privacy Policy"
-msgstr "კონფიდენციალურობის პოლიტიკას"
+msgid "Start exploring amazing items available for rent!"
+msgstr "დაიწყეთ საოცარი ნივთების აღმოჩენა, რომლებიც ქირაობისთვისაა ხელმისაწვდომი!"
 
-#: templates/users/register.html:174
-msgid "Already have an account?"
-msgstr "უკვე გაქვთ ანგარიში?"
+msgid "No bookings found with status"
+msgstr "დაჯავშნები ვერ მოიძებნა სტატუსით"
 
-#: templates/users/register.html:177
-msgid "Sign in here"
-msgstr "შედით აქ"
+msgid "Cancellation policies may apply. Please review the terms before proceeding."
+msgstr "გაუქმების პოლიტიკა შეიძლება გამოიყენოს. გთხოვთ, გადახედოთ პირობებს გაგრძელებამდე."
 
-#: templates/users/register.html:190
-msgid "Earn Money"
-msgstr "იშოვეთ ფული"
+msgid "Share your experience with this rental to help other users."
+msgstr "გაუზიარეთ თქვენი გამოცდილება ამ ქირაობაზე სხვა მომხმარებლების დასახმარებლად."
 
-#: templates/users/register.html:196
-msgid "Reduce Waste"
-msgstr "შეამცირეთ ნარჩენები"
+msgid "Contact Info"
+msgstr "საკონტაქტო ინფორმაცია"
 
-#: templates/users/register.html:202
-msgid "Help Community"
-msgstr "დაეხმარეთ საზოგადოებას"
+msgid "Reason for Rental"
+msgstr "ქირაობის მიზეზი"
 
-#~ msgid "Category"
-#~ msgstr "კატეგორია"
+msgid "Terms and Submit"
+msgstr "პირობები და გაგზავნა"
 
-#~ msgid "Categories"
-#~ msgstr "კატეგორიები"
+# Additional missing translations from templates
+msgid "View All"
+msgstr "ყველას ნახვა"
 
-#~ msgid "Location"
-#~ msgstr "ლოკაცია"
+msgid "No images available"
+msgstr "სურათები მიუწვდომელია"
 
-#~ msgid "Price"
-#~ msgstr "ფასი"
+msgid "Load More Reviews"
+msgstr "მეტი მიმოხილვის ჩატვირთვა"
 
-#~ msgid "Description"
-#~ msgstr "აღწერა"
+msgid "Login to Review"
+msgstr "მიმოხილვისთვის შესვლა"
 
-#~ msgid "Available"
-#~ msgstr "ხელმისაწვდომი"
+msgid "Login to Book"
+msgstr "დაჯავშნისთვის შესვლა"
 
-#~ msgid "Rent"
-#~ msgstr "ქირაობა"
+msgid "Message Owner"
+msgstr "მფლობელისთვის შეტყობინება"
 
-#~ msgid "per day"
-#~ msgstr "დღეში"
+msgid "Rules & Policies"
+msgstr "წესები და პოლიტიკა"
 
-#~ msgid "Book Now"
-#~ msgstr "ახლავე დაჯავშნა"
+msgid "Usage Rules:"
+msgstr "გამოყენების წესები:"
 
-#~ msgid "Contact Owner"
-#~ msgstr "მფლობელთან დაკავშირება"
+msgid "Damage Policy:"
+msgstr "ზიანის პოლიტიკა:"
 
-#~ msgid "Search: {{ current_filters.search }}"
-#~ msgstr "ძებნა: {{ current_filters.search }}"
+msgid "Contact Info"
+msgstr "საკონტაქტო ინფორმაცია"
 
-#~ msgid "Search..."
-#~ msgstr "ძებნა..."
+msgid "Reason for Rental"
+msgstr "ქირაობის მიზეზი"
+
+msgid "Share your experience with this rental to help other users."
+msgstr "გაუზიარეთ თქვენი გამოცდილება ამ ქირაობაზე სხვა მომხმარებლების დასახმარებლად."
+
+msgid "We'll use this to contact you about your rental request."
+msgstr "ამას გამოვიყენებთ თქვენს ქირაობის მოთხოვნასთან დაკავშირებით დასაკავშირებლად."
+
+msgid "This helps the owner understand your needs and approve your request."
+msgstr "ეს ეხმარება მფლობელს გაიგოს თქვენი საჭიროებები და დაამტკიცოს თქვენი მოთხოვნა."
+
+msgid "Any specific rules or requirements for using this item"
+msgstr "ამ ნივთის გამოყენების ნებისმიერი სპეციფიკური წესები ან მოთხოვნები"
+
+msgid "What happens if the item gets damaged"
+msgstr "რა ხდება, თუ ნივთი დაზიანდება"
+
+msgid "e.g., No outdoor use in rain, Must be returned clean, etc."
+msgstr "მაგ., წვიმაში გარე გამოყენება აკრძალულია, სუფთა უნდა დაბრუნდეს და ა.შ."
+
+msgid "Describe your damage policy and what renters are responsible for..."
+msgstr "აღწერეთ თქვენი ზიანის პოლიტიკა და რაზე არიან პასუხისმგებელი მქირავებლები..."
+
+msgid "I confirm that I own this item and agree to the"
+msgstr "ვადასტურებ, რომ ეს ნივთი ჩემია და ვეთანხმები"
+
+msgid "Don't have an account?"
+msgstr "არ გაქვთ ანგარიში?"
+
+msgid "Sign up here"
+msgstr "დარეგისტრირდით აქ"
+
+msgid "Login - Kiro"
+msgstr "შესვლა - კირო"
+
+msgid "View all bookings"
+msgstr "ყველა დაჯავშნის ნახვა"
+
+msgid "Start exploring amazing items available for rent!"
+msgstr "დაიწყეთ საოცარი ნივთების აღმოჩენა, რომლებიც ქირაობისთვისაა ხელმისაწვდომი!"
+
+msgid "No bookings found with status"
+msgstr "დაჯავშნები ვერ მოიძებნა სტატუსით"
+
+msgid "Cancellation policies may apply. Please review the terms before proceeding."
+msgstr "გაუქმების პოლიტიკა შეიძლება გამოიყენოს. გთხოვთ, გადახედოთ პირობებს გაგრძელებამდე."
+
+msgid "Phone Number:"
+msgstr "ტელეფონის ნომერი:"
+
+msgid "SMS verification for account security"
+msgstr "SMS ვერიფიკაცია ანგარიშის უსაფრთხოებისთვის"
+
+# Additional missing translations from create template
+msgid "List Your Item for Rent"
+msgstr "განათავსეთ თქვენი ნივთი ქირაობისთვის"
+
+msgid "Share your items with the community and earn money!"
+msgstr "გაუზიარეთ თქვენი ნივთები საზოგადოებას და იშოვეთ ფული!"
+
+msgid "Basic Information"
+msgstr "ძირითადი ინფორმაცია"
+
+msgid "Title *"
+msgstr "სათაური *"
+
+msgid "Category *"
+msgstr "კატეგორია *"
+
+msgid "Select a category"
+msgstr "აირჩიეთ კატეგორია"
+
+msgid "Condition *"
+msgstr "მდგომარეობა *"
+
+msgid "Select condition"
+msgstr "აირჩიეთ მდგომარეობა"
+
+msgid "Description *"
+msgstr "აღწერა *"
+
+msgid "Pricing"
+msgstr "ფასწარმოება"
+
+msgid "Daily Rate (₾) *"
+msgstr "დღიური ტარიფი (₾) *"
+
+msgid "Weekly Rate (₾)"
+msgstr "კვირეული ტარიფი (₾)"
+
+msgid "Security Deposit (₾)"
+msgstr "საგარანტიო თანხა (₾)"
+
+msgid "Location & Delivery"
+msgstr "მდებარეობა და მიწოდება"
+
+msgid "City *"
+msgstr "ქალაქი *"
+
+msgid "Delivery Options"
+msgstr "მიწოდების ვარიანტები"
+
+msgid "Delivery Fee (₾)"
+msgstr "მიწოდების საფასური (₾)"
+
+msgid "Minimum Rental Days"
+msgstr "მინიმალური ქირაობის დღეები"
+
+msgid "Maximum Rental Days"
+msgstr "მაქსიმალური ქირაობის დღეები"
+
+msgid "Photos"
+msgstr "ფოტოები"
+
+msgid "Upload Photos"
+msgstr "ფოტოების ატვირთვა"
+
+msgid "Upload multiple photos to showcase your item. First photo will be the main image."
+msgstr "ატვირთეთ რამდენიმე ფოტო თქვენი ნივთის საჩვენებლად. პირველი ფოტო იქნება მთავარი სურათი."
+
+msgid "Cancel"
+msgstr "გაუქმება"
+
+msgid "List My Item"
+msgstr "ჩემი ნივთის განთავსება"
+
+msgid "Please correct the following errors:"
+msgstr "გთხოვთ, გაასწოროთ შემდეგი შეცდომები:"
+
+msgid "Optional: Offer a discount for weekly rentals"
+msgstr "არასავალდებულო: შესთავაზეთ ფასდაკლება კვირეული ქირაობისთვის"
+
+msgid "Leave as 0 for free delivery/pickup"
+msgstr "დატოვეთ 0 უფასო მიწოდება/აღებისთვის"
+
+msgid "Minimum days required for rental"
+msgstr "ქირაობისთვის საჭირო მინიმალური დღეები"
+
+msgid "Maximum days allowed for rental"
+msgstr "ქირაობისთვის დაშვებული მაქსიმალური დღეები"
+
+# Terms of Service page translations
+#: templates/core/terms.html:5
+msgid "Terms of Service"
+msgstr "მომსახურების პირობები"
+
+#: templates/core/terms.html:10
+msgid "Last updated"
+msgstr "ბოლო განახლება"
+
+#: templates/core/terms.html:17
+msgid "1. Introduction"
+msgstr "1. შესავალი"
+
+#: templates/core/terms.html:19
+msgid "Welcome to Kiro. These Terms of Service govern your use of our rental marketplace platform. By using our service, you agree to these terms."
+msgstr "მოგესალმებით კიროში. ეს მომსახურების პირობები არეგულირებს ჩვენი ქირაობის ბაზრის პლატფორმის გამოყენებას. ჩვენი სერვისის გამოყენებით, თქვენ ეთანხმებით ამ პირობებს."
+
+#: templates/core/terms.html:24
+msgid "2. User Accounts"
+msgstr "2. მომხმარებლის ანგარიშები"
+
+#: templates/core/terms.html:26
+msgid "You must be at least 18 years old to use our service"
+msgstr "ჩვენი სერვისის გამოსაყენებლად უნდა იყოთ მინიმუმ 18 წლის"
+
+#: templates/core/terms.html:27
+msgid "You are responsible for maintaining the security of your account"
+msgstr "თქვენ ხართ პასუხისმგებელი თქვენი ანგარიშის უსაფრთხოების შენარჩუნებაზე"
+
+#: templates/core/terms.html:28
+msgid "You must provide accurate and complete information"
+msgstr "უნდა მიაწოდოთ ზუსტი და სრული ინფორმაცია"
+
+#: templates/core/terms.html:29
+msgid "One person may not maintain multiple accounts"
+msgstr "ერთ პირს არ შეუძლია რამდენიმე ანგარიშის შენარჩუნება"
+
+#: templates/core/terms.html:34
+msgid "3. Listing Items"
+msgstr "3. ნივთების განთავსება"
+
+#: templates/core/terms.html:35
+msgid "When listing items for rent:"
+msgstr "ნივთების ქირაობისთვის განთავსებისას:"
+
+#: templates/core/terms.html:37
+msgid "You must own the item or have permission to rent it"
+msgstr "უნდა ფლობდეთ ნივთს ან გქონდეთ მისი ქირაობის ნებართვა"
+
+#: templates/core/terms.html:38
+msgid "Provide accurate descriptions and photos"
+msgstr "მიაწოდეთ ზუსტი აღწერები და ფოტოები"
+
+#: templates/core/terms.html:39
+msgid "Set fair and reasonable prices"
+msgstr "დააყენეთ სამართლიანი და გონივრული ფასები"
+
+#: templates/core/terms.html:40
+msgid "Ensure items are in safe, working condition"
+msgstr "დარწმუნდით, რომ ნივთები უსაფრთხო და მუშა მდგომარეობაშია"
+
+#: templates/core/terms.html:41
+msgid "Prohibited items include illegal, dangerous, or stolen goods"
+msgstr "აკრძალული ნივთები მოიცავს უკანონო, საშიშ ან მოპარულ საქონელს"
+
+#: templates/core/terms.html:46
+msgid "4. Renting Items"
+msgstr "4. ნივთების ქირაობა"
+
+#: templates/core/terms.html:47
+msgid "When renting items:"
+msgstr "ნივთების ქირაობისას:"
+
+#: templates/core/terms.html:49
+msgid "Use items only as intended and described"
+msgstr "გამოიყენეთ ნივთები მხოლოდ განკუთვნილი და აღწერილი მიზნით"
+
+#: templates/core/terms.html:50
+msgid "Return items in the same condition"
+msgstr "დააბრუნეთ ნივთები იმავე მდგომარეობაში"
+
+#: templates/core/terms.html:51
+msgid "Pay all fees on time"
+msgstr "გადაიხადეთ ყველა საფასური დროულად"
+
+#: templates/core/terms.html:52
+msgid "Report any damage immediately"
+msgstr "მიაწოდეთ ინფორმაცია ნებისმიერი ზიანის შესახებ დაუყოვნებლივ"
+
+#: templates/core/terms.html:53
+msgid "Follow all safety guidelines provided by the owner"
+msgstr "დაიცავით მფლობელის მიერ მოწოდებული ყველა უსაფრთხოების წესი"
+
+#: templates/core/terms.html:58
+msgid "5. Payments and Fees"
+msgstr "5. გადახდები და საფასურები"
+
+#: templates/core/terms.html:60
+msgid "All payments are processed securely through our platform"
+msgstr "ყველა გადახდა უსაფრთხოდ მუშავდება ჩვენი პლატფორმის მეშვეობით"
+
+#: templates/core/terms.html:61
+msgid "Service fees apply to all transactions"
+msgstr "სერვისის საფასური ვრცელდება ყველა ტრანზაქციაზე"
+
+#: templates/core/terms.html:62
+msgid "Security deposits may be required"
+msgstr "შეიძლება საჭირო იყოს საგარანტიო თანხები"
+
+#: templates/core/terms.html:63
+msgid "Refunds are subject to our refund policy"
+msgstr "ანაზღაურება ექვემდებარება ჩვენს ანაზღაურების პოლიტიკას"
+
+#: templates/core/terms.html:68
+msgid "6. Liability and Insurance"
+msgstr "6. პასუხისმგებლობა და დაზღვევა"
+
+#: templates/core/terms.html:70
+msgid "Users are responsible for their own actions"
+msgstr "მომხმარებლები პასუხისმგებელნი არიან საკუთარ ქმედებებზე"
+
+#: templates/core/terms.html:71
+msgid "Kiro provides damage protection for qualifying rentals"
+msgstr "კირო უზრუნველყოფს ზიანისგან დაცვას კვალიფიციური ქირაობისთვის"
+
+#: templates/core/terms.html:72
+msgid "Users should maintain appropriate insurance coverage"
+msgstr "მომხმარებლებმა უნდა შეინარჩუნონ შესაბამისი სადაზღვევო დაფარვა"
+
+#: templates/core/terms.html:73
+msgid "Report all incidents immediately"
+msgstr "მიაწოდეთ ინფორმაცია ყველა ინციდენტის შესახებ დაუყოვნებლივ"
+
+#: templates/core/terms.html:78
+msgid "7. Prohibited Activities"
+msgstr "7. აკრძალული აქტივობები"
+
+#: templates/core/terms.html:79
+msgid "The following activities are strictly prohibited:"
+msgstr "შემდეგი აქტივობები მკაცრად აკრძალულია:"
+
+#: templates/core/terms.html:81
+msgid "Fraudulent or deceptive practices"
+msgstr "თაღლითური ან მატყუარა პრაქტიკა"
+
+#: templates/core/terms.html:82
+msgid "Harassment or inappropriate behavior"
+msgstr "შევიწროება ან არაშესაფერისი ქცევა"
+
+#: templates/core/terms.html:83
+msgid "Circumventing our platform for payments"
+msgstr "ჩვენი პლატფორმის გვერდის ავლა გადახდებისთვის"
+
+#: templates/core/terms.html:84
+msgid "Listing illegal or dangerous items"
+msgstr "უკანონო ან საშიში ნივთების განთავსება"
+
+#: templates/core/terms.html:85
+msgid "Creating fake accounts or reviews"
+msgstr "ყალბი ანგარიშების ან მიმოხილვების შექმნა"
+
+#: templates/core/terms.html:90
+msgid "8. Privacy"
+msgstr "8. კონფიდენციალურობა"
+
+#: templates/core/terms.html:92
+msgid "Your privacy is important to us. Please review our Privacy Policy to understand how we collect, use, and protect your information."
+msgstr "თქვენი კონფიდენციალურობა ჩვენთვის მნიშვნელოვანია. გთხოვთ, გადახედოთ ჩვენს კონფიდენციალურობის პოლიტიკას, რომ გაიგოთ როგორ ვაგროვებთ, ვიყენებთ და ვიცავთ თქვენს ინფორმაციას."
+
+#: templates/core/terms.html:97
+msgid "9. Account Termination"
+msgstr "9. ანგარიშის შეწყვეტა"
+
+#: templates/core/terms.html:99
+msgid "You may close your account at any time"
+msgstr "შეგიძლიათ დახუროთ თქვენი ანგარიში ნებისმიერ დროს"
+
+#: templates/core/terms.html:100
+msgid "We may suspend or terminate accounts for violations"
+msgstr "ჩვენ შეგვიძლია შევაჩეროთ ან შევწყვიტოთ ანგარიშები დარღვევებისთვის"
+
+#: templates/core/terms.html:101
+msgid "Outstanding obligations survive account termination"
+msgstr "დარჩენილი ვალდებულებები რჩება ანგარიშის შეწყვეტის შემდეგაც"
+
+#: templates/core/terms.html:106
+msgid "10. Changes to Terms"
+msgstr "10. პირობების ცვლილებები"
+
+#: templates/core/terms.html:108
+msgid "We may update these terms from time to time. Users will be notified of significant changes. Continued use of the service constitutes acceptance of updated terms."
+msgstr "ჩვენ შეგვიძლია განვაახლოთ ეს პირობები დროდადრო. მომხმარებლები ეცნობებათ მნიშვნელოვან ცვლილებებს. სერვისის გამოყენების გაგრძელება ნიშნავს განახლებული პირობების მიღებას."
+
+#: templates/core/terms.html:113
+msgid "11. Contact Us"
+msgstr "11. დაგვიკავშირდით"
+
+#: templates/core/terms.html:115
+msgid "If you have questions about these Terms of Service, please contact us:"
+msgstr "თუ გაქვთ კითხვები ამ მომსახურების პირობების შესახებ, გთხოვთ დაგვიკავშირდით:"
+
+#: templates/core/terms.html:118
+msgid "Email"
+msgstr "ელ-ფოსტა"
+
+#: templates/core/terms.html:119
+msgid "Phone"
+msgstr "ტელეფონი"
+
+#: templates/core/terms.html:120
+msgid "Address"
+msgstr "მისამართი"
+
+#: templates/core/terms.html:126
+msgid "Agreement"
+msgstr "შეთანხმება"
+
+#: templates/core/terms.html:130
+msgid "By using Kiro, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service."
+msgstr "კიროს გამოყენებით, თქვენ აღიარებთ, რომ წაიკითხეთ, გაიგეთ და ეთანხმებით ამ მომსახურების პირობების შესრულებას."
+
+# Category translations
+msgid "Wedding Dresses"
+msgstr "საპატარძლო კაბები"
+
+msgid "Banquet Dresses & Costumes"
+msgstr "საბანკეტო კაბები და კოსტიუმები"
+
+msgid "Events & Party Equipment"
+msgstr "ღონისძიებები და წვეულებები"
+
+# Contact page translations
+msgid "Contact Us - Kiro"
+msgstr "დაგვიკავშირდით - კირო"
+
+msgid "Get in Touch"
+msgstr "დაგვიკავშირდით"
+
+msgid "We're here to help! Send us a message and we'll respond within 24 hours."
+msgstr "ჩვენ აქ ვართ დასახმარებლად! გამოგვიგზავნეთ შეტყობინება და 24 საათში გიპასუხებთ."
+
+msgid "Send us a Message"
+msgstr "გამოგვიგზავნეთ შეტყობინება"
+
+msgid "Your Name"
+msgstr "თქვენი სახელი"
+
+msgid "Email Address"
+msgstr "ელ-ფოსტის მისამართი"
+
+msgid "Subject"
+msgstr "თემა"
+
+msgid "Send Message"
+msgstr "შეტყობინების გაგზავნა"
+
+msgid "Contact Information"
+msgstr "საკონტაქტო ინფორმაცია"
+
+msgid "123 Rustaveli Avenue"
+msgstr "რუსთაველის გამზირი 123"
+
+msgid "Tbilisi, Georgia"
+msgstr "თბილისი, საქართველო"
+
+msgid "Business Hours"
+msgstr "სამუშაო საათები"
+
+msgid "Monday - Friday: 9:00 AM - 6:00 PM"
+msgstr "ორშაბათი - პარასკევი: 9:00 - 18:00"
+
+msgid "Saturday: 10:00 AM - 4:00 PM"
+msgstr "შაბათი: 10:00 - 16:00"
+
+msgid "Sunday: Closed"
+msgstr "კვირა: დახურულია"
+
+msgid "Follow Us"
+msgstr "გამოგვყევით"
+
+msgid "Frequently Asked Questions"
+msgstr "ხშირად დასმული კითხვები"
+
+msgid "Quick answers to common questions"
+msgstr "სწრაფი პასუხები ხშირ კითხვებზე"
+
+msgid "How do I list my item?"
+msgstr "როგორ განვათავსო ჩემი ნივთი?"
+
+msgid "Simply click 'List an Item' in the top menu, fill out the form with your item details, upload photos, and set your price. Your listing will be live immediately!"
+msgstr "უბრალოდ დააჭირეთ 'ნივთის განთავსება' ზედა მენიუში, შეავსეთ ფორმა თქვენი ნივთის დეტალებით, ატვირთეთ ფოტოები და დააყენეთ ფასი. თქვენი განცხადება მაშინვე გაქვეყნდება!"
+
+msgid "Is it safe to rent items?"
+msgstr "უსაფრთხოა ნივთების ქირაობა?"
+
+msgid "Yes! We verify all users and provide damage protection for qualifying rentals. We also have a review system to help you make informed decisions."
+msgstr "დიახ! ჩვენ ვამოწმებთ ყველა მომხმარებელს და ვაწვდით ზიანისგან დაცვას კვალიფიციური ქირაობისთვის. ასევე გვაქვს მიმოხილვის სისტემა, რომ დაგეხმაროთ ინფორმირებული გადაწყვეტილების მიღებაში."
+
+msgid "How do payments work?"
+msgstr "როგორ მუშაობს გადახდები?"
+
+msgid "All payments are processed securely through our platform. Renters pay upfront, and owners receive payment after successful completion of the rental."
+msgstr "ყველა გადახდა უსაფრთხოდ მუშავდება ჩვენი პლატფორმის მეშვეობით. მქირავებლები წინასწარ იხდიან, ხოლო მფლობელები იღებენ გადახდას ქირაობის წარმატებული დასრულების შემდეგ."
+
+msgid "What if an item gets damaged?"
+msgstr "რა მოხდება, თუ ნივთი დაზიანდება?"
+
+msgid "We provide damage protection for qualifying rentals. Report any damage immediately, and we'll help resolve the situation fairly for both parties."
+msgstr "ჩვენ ვაწვდით ზიანისგან დაცვას კვალიფიციური ქირაობისთვის. მიაწოდეთ ინფორმაცია ნებისმიერი ზიანის შესახებ დაუყოვნებლივ და ჩვენ დაგეხმარებით სიტუაციის სამართლიანად მოგვარებაში ორივე მხარისთვის."
+
+msgid "General Inquiry"
+msgstr "ზოგადი მოთხოვნა"
+
+msgid "Technical Support"
+msgstr "ტექნიკური მხარდაჭერა"
+
+msgid "Billing Question"
+msgstr "ბილინგის კითხვა"
+
+msgid "Partnership Inquiry"
+msgstr "პარტნიორობის მოთხოვნა"
+
+msgid "Feedback"
+msgstr "უკუკავშირი"
+
+msgid "Other"
+msgstr "სხვა"
+
+# Help page translations
+msgid "Help Center - Kiro"
+msgstr "დახმარების ცენტრი - კირო"
+
+msgid "How can we help you?"
+msgstr "როგორ შეგვიძლია დაგეხმაროთ?"
+
+msgid "Find answers to common questions or get in touch with our support team"
+msgstr "იპოვეთ პასუხები ხშირ კითხვებზე ან დაუკავშირდით ჩვენს მხარდაჭერის გუნდს"
+
+msgid "Search for help..."
+msgstr "დახმარების ძებნა..."
+
+msgid "Getting Started"
+msgstr "დაწყება"
+
+msgid "Learn how to create an account and start renting"
+msgstr "ისწავლეთ როგორ შექმნათ ანგარიში და დაიწყოთ ქირაობა"
+
+msgid "Learn More"
+msgstr "მეტის გაგება"
+
+msgid "Listing Items"
+msgstr "ნივთების განთავსება"
+
+msgid "How to list your items and manage your listings"
+msgstr "როგორ განათავსოთ თქვენი ნივთები და მართოთ განცხადებები"
+
+msgid "Booking & Renting"
+msgstr "დაჯავშნა და ქირაობა"
+
+msgid "Everything about booking and renting items"
+msgstr "ყველაფერი ნივთების დაჯავშნისა და ქირაობის შესახებ"
+
+msgid "Payments & Billing"
+msgstr "გადახდები და ბილინგი"
+
+msgid "Payment methods, billing, and refunds"
+msgstr "გადახდის მეთოდები, ბილინგი და ანაზღაურება"
+
+msgid "Quick answers to the most common questions"
+msgstr "სწრაფი პასუხები ყველაზე ხშირ კითხვებზე"
+
+msgid "How do I create an account?"
+msgstr "როგორ შევქმნა ანგარიში?"
+
+msgid "Click 'Sign Up' in the top menu, fill in your details, and verify your email address. You can also sign up using your Google or Facebook account for faster registration."
+msgstr "დააჭირეთ 'რეგისტრაცია' ზედა მენიუში, შეავსეთ თქვენი მონაცემები და დაადასტურეთ ელ-ფოსტის მისამართი. ასევე შეგიძლიათ დარეგისტრირდეთ Google ან Facebook ანგარიშით სწრაფი რეგისტრაციისთვის."
+
+msgid "Is Kiro free to use?"
+msgstr "უფასოა თუ არა კიროს გამოყენება?"
+
+msgid "Yes! Creating an account and browsing items is completely free. We only charge a small service fee when you successfully complete a rental transaction."
+msgstr "დიახ! ანგარიშის შექმნა და ნივთების დათვალიერება სრულიად უფასოა. ჩვენ მხოლოდ მცირე სერვისის საფასურს ვიღებთ, როდესაც წარმატებით დაასრულებთ ქირაობის ტრანზაქციას."
+
+msgid "What areas do you serve?"
+msgstr "რომელ რეგიონებში მუშაობთ?"
+
+msgid "We currently serve major cities across Georgia including Tbilisi, Batumi, Kutaisi, and other locations. Check the location filter when browsing to see items available in your area."
+msgstr "ამჟამად ჩვენ ვმუშაობთ საქართველოს მთავარ ქალაქებში, მათ შორის თბილისი, ბათუმი, ქუთაისი და სხვა ლოკაციები. შეამოწმეთ ლოკაციის ფილტრი დათვალიერებისას, რომ ნახოთ თქვენს რეგიონში ხელმისაწვდომი ნივთები."
+
+msgid "What can I rent out on Kiro?"
+msgstr "რას შემიძლია გავაქირავო კიროზე?"
+
+msgid "You can rent out almost anything! From electronics and tools to party equipment and vehicles. Items must be legal, safe, and in good working condition. Check our prohibited items list for restrictions."
+msgstr "თითქმის ყველაფრის გაქირავება შეგიძლიათ! ელექტრონიკიდან და ხელსაწყოებიდან დაწყებული წვეულების აღჭურვილობითა და ტრანსპორტით დამთავრებული. ნივთები უნდა იყოს კანონიერი, უსაფრთხო და კარგ მუშა მდგომარეობაში. შეამოწმეთ ჩვენი აკრძალული ნივთების სია შეზღუდვებისთვის."
+
+msgid "How do I set the right price for my item?"
+msgstr "როგორ დავაყენო სწორი ფასი ჩემი ნივთისთვის?"
+
+msgid "Research similar items on our platform and consider factors like item value, demand, and rental duration. Start with competitive pricing and adjust based on booking frequency."
+msgstr "გამოიკვლიეთ მსგავსი ნივთები ჩვენს პლატფორმაზე და გაითვალისწინეთ ისეთი ფაქტორები, როგორიცაა ნივთის ღირებულება, მოთხოვნა და ქირაობის ხანგრძლივობა. დაიწყეთ კონკურენტული ფასებით და შეცვალეთ დაჯავშნის სიხშირის მიხედვით."
+
+msgid "Do I need insurance for my items?"
+msgstr "სჭირდება თუ არა დაზღვევა ჩემი ნივთებისთვის?"
+
+msgid "We provide basic damage protection for qualifying rentals. However, we recommend checking with your insurance provider about coverage for rental activities."
+msgstr "ჩვენ ვაწვდით ძირითად ზიანისგან დაცვას კვალიფიციური ქირაობისთვის. თუმცა, ჩვენ გირჩევთ შეამოწმოთ თქვენს სადაზღვევო კომპანიასთან ქირაობის აქტივობების დაფარვის შესახებ."
+
+msgid "How do I book an item?"
+msgstr "როგორ დავჯავშნო ნივთი?"
+
+msgid "Find the item you want, click 'Request to Rent', fill in your rental dates and details, then submit your request. The owner will review and respond to your booking request."
+msgstr "იპოვეთ სასურველი ნივთი, დააჭირეთ 'ქირაობის მოთხოვნა', შეავსეთ ქირაობის თარიღები და დეტალები, შემდეგ გაგზავნეთ თქვენი მოთხოვნა. მფლობელი განიხილავს და უპასუხებს თქვენს დაჯავშნის მოთხოვნას."
+
+msgid "What happens after I submit a booking request?"
+msgstr "რა ხდება დაჯავშნის მოთხოვნის გაგზავნის შემდეგ?"
+
+msgid "The item owner will receive your request and can either approve or decline it. You'll get a notification with their decision. If approved, you can proceed with payment."
+msgstr "ნივთის მფლობელი მიიღებს თქვენს მოთხოვნას და შეძლებს მის დამტკიცებას ან უარყოფას. მიიღებთ შეტყობინებას მათი გადაწყვეტილების შესახებ. დამტკიცების შემთხვევაში, შეგიძლიათ გააგრძელოთ გადახდით."
+
+msgid "Can I cancel a booking?"
+msgstr "შემიძლია თუ არა დაჯავშნის გაუქმება?"
+
+msgid "Yes, you can cancel bookings according to our cancellation policy. Cancellation terms may vary depending on how far in advance you cancel."
+msgstr "დიახ, შეგიძლიათ გააუქმოთ დაჯავშნები ჩვენი გაუქმების პოლიტიკის მიხედვით. გაუქმების პირობები შეიძლება განსხვავდებოდეს იმისდა მიხედვით, თუ რამდენად წინასწარ აუქმებთ."
+
+msgid "What payment methods do you accept?"
+msgstr "რომელ გადახდის მეთოდებს იღებთ?"
+
+msgid "We accept major credit cards, debit cards, and bank transfers. All payments are processed securely through our platform."
+msgstr "ჩვენ ვიღებთ მთავარ საკრედიტო ბარათებს, სადებეტო ბარათებს და საბანკო გადარიცხვებს. ყველა გადახდა უსაფრთხოდ მუშავდება ჩვენი პლატფორმის მეშვეობით."
+
+msgid "When do I get paid as an owner?"
+msgstr "როდის მივიღებ გადახდას, როგორც მფლობელი?"
+
+msgid "Payment is released to owners after the successful completion of the rental period and confirmation that the item was returned in good condition."
+msgstr "გადახდა გაიცემა მფლობელებისთვის ქირაობის პერიოდის წარმატებული დასრულების შემდეგ და დადასტურების შემდეგ, რომ ნივთი კარგ მდგომარეობაში დაბრუნდა."
+
+msgid "What are the service fees?"
+msgstr "რა არის სერვისის საფასურები?"
+
+msgid "We charge a small service fee on completed transactions to cover platform costs, payment processing, and customer support. Fees are clearly displayed before you confirm any booking."
+msgstr "ჩვენ ვიღებთ მცირე სერვისის საფასურს დასრულებულ ტრანზაქციებზე პლატფორმის ხარჯების, გადახდის დამუშავებისა და მომხმარებელთა მხარდაჭერის დასაფარად. საფასურები ნათლად არის ნაჩვენები ნებისმიერი დაჯავშნის დადასტურებამდე."
+
+msgid "Additional Questions"
+msgstr "დამატებითი კითხვები"
+
+msgid "Still need help?"
+msgstr "კვლავ გჭირდებათ დახმარება?"
+
+msgid "Can't find what you're looking for? Our support team is here to help!"
+msgstr "ვერ პოულობთ რასაც ეძებთ? ჩვენი მხარდაჭერის გუნდი აქ არის დასახმარებლად!"
+
+msgid "Contact Support"
+msgstr "მხარდაჭერასთან დაკავშირება"
+
+msgid "Email Us"
+msgstr "გამოგვიგზავნეთ ელ-ფოსტა"
+
+# How it Works and Trust & Safety essential translations
+msgid "How it Works - Kiro"
+msgstr "როგორ მუშაობს - კირო"
+
+msgid "How Kiro Works"
+msgstr "როგორ მუშაობს კირო"
+
+msgid "Start Renting"
+msgstr "ქირაობის დაწყება"
+
+msgid "For Renters"
+msgstr "მქირავებლებისთვის"
+
+msgid "For Item Owners"
+msgstr "ნივთების მფლობელებისთვის"
+
+msgid "1. Search & Browse"
+msgstr "1. ძებნა და დათვალიერება"
+
+msgid "2. Book Your Item"
+msgstr "2. დაჯავშნეთ თქვენი ნივთი"
+
+msgid "3. Secure Payment"
+msgstr "3. უსაფრთხო გადახდა"
+
+msgid "4. Pickup & Enjoy"
+msgstr "4. აღება და სარგებლობა"
+
+msgid "1. List Your Item"
+msgstr "1. განათავსეთ თქვენი ნივთი"
+
+msgid "2. Get Bookings"
+msgstr "2. მიიღეთ დაჯავშნები"
+
+msgid "3. Meet & Handover"
+msgstr "3. შეხვედრა და გადაცემა"
+
+msgid "4. Get Paid"
+msgstr "4. მიიღეთ გადახდა"
+
+msgid "Trust & Safety - Kiro"
+msgstr "ნდობა და უსაფრთხოება - კირო"
+
+msgid "Trust & Safety"
+msgstr "ნდობა და უსაფრთხოება"
+
+msgid "Get Verified"
+msgstr "გადამოწმება"
+
+msgid "Get Help"
+msgstr "დახმარების მიღება"
+
+msgid "Verified Users"
+msgstr "გადამოწმებული მომხმარებლები"
+
+msgid "User Verification"
+msgstr "მომხმარებლის ვერიფიკაცია"
+
+msgid "Payment Security"
+msgstr "გადახდის უსაფრთხოება"
+
+msgid "Damage Protection"
+msgstr "ზიანისგან დაცვა"
+
+msgid "Community Guidelines"
+msgstr "საზოგადოების წესები"
+
+msgid "Report Safety Concerns"
+msgstr "უსაფრთხოების შეშფოთების მოხსენება"
+
+msgid "Report Issue"
+msgstr "საკითხის მოხსენება"
+
+msgid "Ready to Get Started?"
+msgstr "მზად ხართ დასაწყებად?"
+
+msgid "Create Account"
+msgstr "ანგარიშის შექმნა"
+
+msgid "Browse Items"
+msgstr "ნივთების დათვალიერება"
+
+msgid "Secure payments"
+msgstr "უსაფრთხო გადახდები"
+
+msgid "Damage protection"
+msgstr "დაზიანების დაცვა"
+
+msgid "All users must verify their identity with government-issued ID and complete profile verification before participating."
+msgstr "ყველა მომხმარებელი უნდა დაადასტუროს თავისი პირადობა სახელმწიფო მოწმობით და დაასრულოს პროფილის გადამოწმება მონაწილეობამდე."
+
+msgid "All transactions are processed through encrypted, PCI-compliant payment systems with full fraud protection."
+msgstr "ყველა ტრანზაქცია მუშავდება დაშიფრული, PCI-თან თავსებადი გადახდის სისტემების მეშვეობით სრული თაღლითობისგან დაცვით."
+
+msgid "Our dedicated support team is available around the clock to help resolve any issues or concerns."
+msgstr "ჩვენი ერთგული მხარდაჭერის გუნდი ხელმისაწვდომია მთელი დღე-ღამის განმავლობაში ნებისმიერი პრობლემის ან შეშფოთების გადასაჭრელად."
+
+msgid "Required Verification:"
+msgstr "საჭირო გადამოწმება:"
+
+msgid "Government-issued ID:"
+msgstr "სახელმწიფო მოწმობა:"
+
+msgid "Passport, National ID, or Driver's License"
+msgstr "პასპორტი, პირადობის მოწმობა ან მართვის მოწმობა"
+
+msgid "Email Address:"
+msgstr "ელ-ფოსტის მისამართი:"
+
+msgid "Verified email for secure communications"
+msgstr "გადამოწმებული ელ-ფოსტა უსაფრთხო კომუნიკაციისთვის"
+
+msgid "Profile Information:"
+msgstr "პროფილის ინფორმაცია:"
+
+msgid "Complete profile with real name and photo"
+msgstr "სრული პროფილი ნამდვილი სახელით და ფოტოთი"
+
+msgid "Verified users display a blue checkmark badge and have access to premium features."
+msgstr "გადამოწმებული მომხმარებლები აჩვენებენ ლურჯ ნიშნულს და მათ აქვთ წვდომა პრემიუმ ფუნქციებზე."
+
+msgid "PCI Compliance"
+msgstr "PCI შესაბამისობა"
+
+msgid "Full compliance with Payment Card Industry standards"
+msgstr "სრული შესაბამისობა გადახდის ბარათების ინდუსტრიის სტანდარტებთან"
+
+msgid "SSL Encryption"
+msgstr "SSL დაშიფვრა"
+
+msgid "256-bit SSL encryption for all data transmission"
+msgstr "256-ბიტიანი SSL დაშიფვრა ყველა მონაცემის გადაცემისთვის"
+
+msgid "Fraud Protection"
+msgstr "თაღლითობისგან დაცვა"
+
+msgid "Advanced fraud detection and prevention systems"
+msgstr "თაღლითობის გამოვლენისა და პრევენციის გაფართოებული სისტემები"
+
+msgid "Secure Escrow"
+msgstr "უსაფრთხო ესკროუ"
+
+msgid "Payments held securely until rental completion"
+msgstr "გადახდები უსაფრთხოდ ინახება იჯარის დასრულებამდე"
+
+msgid "We never store your full credit card information on our servers."
+msgstr "ჩვენ არასოდეს ვინახავთ თქვენი საკრედიტო ბარათის სრულ ინფორმაციას ჩვენს სერვერებზე."
+
+msgid "For Owners"
+msgstr "მფლობელებისთვის"
+
+msgid "Security deposits for all rentals"
+msgstr "საგარანტიო თანხები ყველა იჯარისთვის"
+
+msgid "Damage protection up to item value"
+msgstr "დაზიანების დაცვა ნივთის ღირებულებამდე"
+
+msgid "Photo documentation requirements"
+msgstr "ფოტო დოკუმენტაციის მოთხოვნები"
+
+msgid "Fast claims processing"
+msgstr "სწრაფი პრეტენზიების დამუშავება"
+
+msgid "24/7 dispute resolution support"
+msgstr "24/7 დავების გადაჭრის მხარდაჭერა"
+
+msgid "Protection against false damage claims"
+msgstr "ცრუ დაზიანების პრეტენზიებისგან დაცვა"
+
+msgid "Clear damage assessment process"
+msgstr "დაზიანების შეფასების მკაფიო პროცესი"
+
+msgid "Only pay for actual damages"
+msgstr "გადაიხადეთ მხოლოდ რეალური დაზიანებისთვის"
+
+msgid "Independent damage evaluation"
+msgstr "დამოუკიდებელი დაზიანების შეფასება"
+
+msgid "Appeal process for disputes"
+msgstr "დავების გასაჩივრების პროცესი"
+
+msgid "Respectful Communication"
+msgstr "პატივისცემით კომუნიკაცია"
+
+msgid "Treat all community members with respect and courtesy. Harassment, discrimination, or abusive language will not be tolerated."
+msgstr "მოეპყარით ყველა საზოგადოების წევრს პატივისცემითა და თავაზიანობით. შევიწროება, დისკრიმინაცია ან შეურაცხმყოფელი ენა არ იქნება ტოლერირებული."
+
+msgid "Use respectful language in all communications"
+msgstr "გამოიყენეთ პატივისცემით ენა ყველა კომუნიკაციაში"
+
+msgid "Respond to messages promptly and professionally"
+msgstr "უპასუხეთ შეტყობინებებს სწრაფად და პროფესიონალურად"
+
+msgid "Be honest and transparent in all dealings"
+msgstr "იყავით პატიოსანი და გამჭვირვალე ყველა ურთიერთობაში"
+
+msgid "Accurate Listings"
+msgstr "ზუსტი განცხადებები"
+
+msgid "Provide accurate, honest descriptions and recent photos of your items. Misrepresentation is grounds for account suspension."
+msgstr "მიაწოდეთ ზუსტი, პატიოსანი აღწერები და თქვენი ნივთების ბოლოდრო��ნდელი ფოტოები. არასწორი წარმოდგენა არის ანგარიშის შეჩერების საფუძველი."
+
+msgid "Use recent, high-quality photos"
+msgstr "გამოიყენეთ ბოლოდროინდელი, მაღალი ხარისხის ფოტოები"
+
+msgid "Describe condition honestly and thoroughly"
+msgstr "აღწერეთ მდგომარეობა პატიოსნად და სრულყოფილად"
+
+msgid "Update listings when item condition changes"
+msgstr "განაახლეთ განცხადებები, როდესაც ნივთის მდგომარეობა იცვლება"
+
+msgid "Include all relevant details and specifications"
+msgstr "ჩართეთ ყველა შესაბამისი დეტალი და სპეციფიკაცია"
+
+msgid "Reliable Booking"
+msgstr "საიმედო დაჯავშნა"
+
+msgid "Honor your commitments and be punctual for all pickups and returns. Cancellations should be made as early as possible."
+msgstr "პატივი ეცით თქვენს ვალდებულებებს და იყავით პუნქტუალური ყველა აღებისა და დაბრუნებისთვის. გაუქმებები უნდა გაკეთდეს რაც შეიძლება ადრე."
+
+msgid "Arrive on time for scheduled meetups"
+msgstr "მოაღწიეთ დროზე დაგეგმილ შეხვედრებზე"
+
+msgid "Provide advance notice for any changes"
+msgstr "მიაწოდეთ წინასწარი შეტყობინება ნებისმიერი ცვლილებისთვის"
+
+msgid "Cancel bookings at least 24 hours in advance when possible"
+msgstr "გააუქმეთ დაჯავშნები მინიმუმ 24 საათით ადრე, როდესაც ეს შესაძლებელია"
+
+msgid "Communicate any delays immediately"
+msgstr "დაუყოვნებლივ შეატყობინეთ ნებისმიერი დაგვიანება"
+
+msgid "Safe Transactions"
+msgstr "უსაფრთხო ტრანზაქციები"
+
+msgid "Always transact through the platform and meet in safe, public locations. Never share personal financial information."
+msgstr "ყოველთვის განახორციელეთ ტრანზაქციები პლატფორმის მეშვეობით და შეხვდით უსაფრთხო, საჯარო ადგილებში. არასოდეს გაუზიაროთ პირადი ფინანსური ინფორმაცია."
+
+msgid "Use only the platform's payment system"
+msgstr "გამოიყენეთ მხოლოდ პლატფორმის გადახდის სისტემა"
+
+msgid "Meet in public, well-lit locations"
+msgstr "შეხვდით საჯარო, კარგად განათებულ ადგილებში"
+
+msgid "Verify identity before handover"
+msgstr "გადაამოწმეთ პირადობა გადაცემამდე"
+
+msgid "Report suspicious behavior immediately"
+msgstr "დაუყოვნებლივ მოახსენეთ ეჭვმიტანილი ქცევის შესახებ"
+
+msgid "Emergency Hotline: +995 32 XXX XXXX"
+msgstr "საგანგებო ხაზი: +995 32 XXX XXXX"
+
+msgid "safety@kirogeorgia.com"
+msgstr "safety@kirogeorgia.com"
+
+msgid "Legal Compliance"
+msgstr "იურიდიული შესაბამისობა"
+
+msgid "Licensed and regulated in Georgia"
+msgstr "ლიცენზირებული და რეგულირებული საქართველოში"
+
+msgid "GDPR compliant data protection"
+msgstr "GDPR-ის შესაბამისი მონაცემთა დაცვა"
+
+msgid "Regular security audits"
+msgstr "რეგულარული უსაფრთხოების აუდიტები"
+
+msgid "Transparent terms and policies"
+msgstr "გამჭვირვალე პირობები და პოლიტიკა"
+
+msgid "Insurance Coverage"
+msgstr "დაზღვევის დაფარვა"
+
+msgid "Liability insurance for all transactions"
+msgstr "პასუხისმგებლობის დაზღვევა ყველა ტრანზაქციისთვის"
+
+msgid "Property damage coverage"
+msgstr "ქონების დაზიანების დაფარვა"
+
+msgid "Third-party insurance verification"
+msgstr "მესამე მხარის დაზღვევის გადამოწმება"
+
+msgid "Professional mediation services"
+msgstr "პროფესიონალური შუამავლობის სერვისები"
+
+msgid "Pending Approval"
+msgstr "დამტკიცების მოლოდინში"
+
+msgid "Confirmed"
+msgstr "დადასტურებული"
+
+msgid "Active Rental"
+msgstr "აქტიური იჯარა"
+
+msgid "Completed"
+msgstr "დასრულებული"
+
+msgid "Cancelled"
+msgstr "გაუქმებული"
+
+msgid "Disputed"
+msgstr "სადავო"
+
+msgid "Payment Pending"
+msgstr "გადახდის მოლოდინში"
+
+msgid "Paid"
+msgstr "გადახდილი"
+
+msgid "Refunded"
+msgstr "ანაზღაურებული"
+
+msgid "Partially Refunded"
+msgstr "ნაწილობრივ ანაზღაურებული"
+
+msgid "Book this item"
+msgstr "ამ ნივთის დაჯავშნა"
+
+msgid "Select dates"
+msgstr "აირჩიეთ თარიღები"
+
+msgid "Start date"
+msgstr "დაწყების თარიღი"
+
+msgid "End date"
+msgstr "დასრულების თარიღი"
+
+msgid "Rental period"
+msgstr "იჯარის პერიოდი"
+
+msgid "Total days"
+msgstr "სულ დღეები"
+
+msgid "Daily rate"
+msgstr "დღიური ტარიფი"
+
+msgid "Subtotal"
+msgstr "ქვეჯამი"
+
+msgid "Service fee"
+msgstr "სერვისის საფასური"
+
+msgid "Security deposit"
+msgstr "საგარანტიო თანხა"
+
+msgid "Delivery fee"
+msgstr "მიტანის საფასური"
+
+msgid "Total amount"
+msgstr "სრული თანხა"
+
+msgid "Special instructions"
+msgstr "სპეციალური ინსტრუქციები"
+
+msgid "Pickup address"
+msgstr "აღების მისამართი"
+
+msgid "Delivery address"
+msgstr "მიტანის მისამართი"
+
+msgid "Phone number"
+msgstr "ტელეფონის ნომერი"
+
+msgid "Rental reason"
+msgstr "იჯარის მიზეზი"
+
+msgid "Request booking"
+msgstr "დაჯავშნის მოთხოვნა"
+
+msgid "Confirm booking"
+msgstr "დაჯავშნის დადასტურება"
+
+msgid "Cancel booking"
+msgstr "დაჯავშნის გაუქმება"
+
+msgid "Complete rental"
+msgstr "იჯარის დასრულება"
+
+msgid "Leave review"
+msgstr "მიმოხილვის დატოვება"
+
+msgid "Contact owner"
+msgstr "მფლობელთან კონტაქტი"
+
+msgid "View booking"
+msgstr "დაჯავშნის ნახვა"
+
+msgid "Edit booking"
+msgstr "დაჯავშნის რედაქტირება"
+
+msgid "Not available"
+msgstr "მიუწვდომელი"
+
+msgid "Currently rented"
+msgstr "ამჟამად იჯარით გაცემული"
+
+msgid "Booked"
+msgstr "დაჯავშნილი"
+
+msgid "Available until"
+msgstr "ხელმისაწვდომი"
+
+msgid "Next available"
+msgstr "შემდეგი ხელმისაწვდომი"
+
+msgid "Check availability"
+msgstr "ხელმისაწვდომობის შემოწმება"
+
+msgid "Selected dates are not available"
+msgstr "არჩეული თარიღები მიუწვდომელია"
+
+msgid "This item is currently rented"
+msgstr "ეს ნივთი ამჟამად იჯარით გაცემულია"
+
+msgid "Booking request sent"
+msgstr "დაჯავშნის მოთხოვნა გაგზავნილია"
+
+msgid "Booking confirmed"
+msgstr "დაჯავშნა დადასტურდა"
+
+msgid "Booking cancelled"
+msgstr "დაჯავშნა გაუქმდა"
+
+msgid "Payment completed"
+msgstr "გადახდა დასრულდა"
+
+msgid "Rental started"
+msgstr "იჯარა დაიწყო"
+
+msgid "Rental completed"
+msgstr "იჯარა დასრულდა"
+
+msgid "Thank you for your booking"
+msgstr "გმადლობთ დაჯავშნისთვის"
+
+msgid "Your booking has been approved"
+msgstr "თქვენი დაჯავშნა დამტკიცდა"
+
+msgid "Your booking has been declined"
+msgstr "თქვენი დაჯავშნა უარყოფილია"
+
+msgid "End date must be after start date"
+msgstr "დასრულების თარიღი უნდა იყოს დაწყების თარიღის შემდეგ"
+
+msgid "Start date cannot be in the past"
+msgstr "დაწყების თარიღი არ შეიძლება იყოს წარსულში"
+
+msgid "Minimum rental period is"
+msgstr "მინიმალური იჯარის პერიოდია"
+
+msgid "Maximum rental period is"
+msgstr "მაქსიმალური იჯარის პერიოდია"
+
+msgid "days"
+msgstr "დღე"
+
+msgid "Booking Details"
+msgstr "დაჯავშნის დეტალები"
+
+msgid "Booking ID"
+msgstr "დაჯავშნის ID"
+
+msgid "Booking Status"
+msgstr "დაჯავშნის სტატუსი"
+
+msgid "Booking Date"
+msgstr "დაჯავშნის თარიღი"
+
+msgid "Rental Dates"
+msgstr "იჯარის თარიღები"
+
+msgid "Item Details"
+msgstr "ნივთის დეტალები"
+
+msgid "Owner Information"
+msgstr "მფლობელის ინფორმაცია"
+
+msgid "Renter Information"
+msgstr "მქირავნის ინფორმაცია"
+
+msgid "Pricing Breakdown"
+msgstr "ფასების დაშლა"
+
+msgid "Booking History"
+msgstr "დაჯავშნის ისტორია"
+
+msgid "Send message"
+msgstr "შეტყობინების გაგზავნა"
+
+msgid "Type your message"
+msgstr "ჩაწერეთ თქვენი შეტყობინება"
+
+msgid "Select start date"
+msgstr "აირჩიეთ დაწყების თარიღი"
+
+msgid "Select end date"
+msgstr "აირჩიეთ დასრულების თარიღი"
+
+msgid "Unavailable dates"
+msgstr "მიუწვდომელი თარიღები"
+
+msgid "Today"
+msgstr "დღეს"
+
+msgid "Clear dates"
+msgstr "თარიღების გასუფთავება"
+
+msgid "Apply dates"
+msgstr "თარიღების გამოყენება"
+
+msgid "per day"
+msgstr "დღეში"
+
+msgid "per week"
+msgstr "კვირაში"
+
+msgid "Includes"
+msgstr "მოიცავს"
+
+msgid "Excludes"
+msgstr "არ მოიცავს"
+
+msgid "Price breakdown"
+msgstr "ფასის დაშლა"
+
+msgid "Base price"
+msgstr "ძირითადი ფასი"
+
+msgid "Additional fees"
+msgstr "დამატებითი საფასურები"
+
+msgid "Total cost"
+msgstr "სრული ღირებულება"
+
+msgid "You pay"
+msgstr "თქვენ იხდით"
+
+msgid "Owner receives"
+msgstr "მფლობელი იღებს"
+
+msgid "Confirm your booking"
+msgstr "დაადასტურეთ თქვენი დაჯავშნა"
+
+msgid "Review booking details"
+msgstr "გადახედეთ დაჯავშნის დეტალებს"
+
+msgid "Terms and conditions"
+msgstr "წესები და პირობები"
+
+msgid "I agree to the terms"
+msgstr "ვეთანხმები წესებს"
+
+msgid "Proceed to payment"
+msgstr "გადახდაზე გადასვლა"
+
+msgid "Booking summary"
+msgstr "დაჯავშნის შეჯამება"
+
+msgid "Final step"
+msgstr "ბოლო ნაბიჯი"
+
+msgid "Booking failed"
+msgstr "დაჯავშნა ვერ მოხერხდა"
+
+msgid "Payment failed"
+msgstr "გადახდა ვერ მოხერხდა"
+
+msgid "Invalid dates selected"
+msgstr "არჩეულია არასწორი თარიღები"
+
+msgid "Item not available"
+msgstr "ნივთი მიუწვდომელია"
+
+msgid "Booking not found"
+msgstr "დაჯავშნა ვერ მოიძებნა"
+
+msgid "Access denied"
+msgstr "წვდომა აკრძალულია"
+
+msgid "Something went wrong"
+msgstr "რაღაც არასწორად მოხდა"
+
+msgid "Please try again"
+msgstr "გთხოვთ სცადოთ ხელახლა"
+
+msgid "Booking successful"
+msgstr "დაჯავშნა წარმატებული"
+
+msgid "Payment successful"
+msgstr "გადახდა წარმატებული"
+
+msgid "Booking updated"
+msgstr "დაჯავშნა განახლდა"
+
+msgid "Message sent"
+msgstr "შეტყობინება გაიგზავნა"
+
+msgid "Review submitted"
+msgstr "მიმოხილვა წარდგენილია"
+
+msgid "Upcoming Bookings"
+msgstr "მომავალი დაჯავშნები"
+
+msgid "Past Bookings"
+msgstr "წარსული დაჯავშნები"
+
+msgid "Active Rentals"
+msgstr "აქტიური იჯარები"
+
+msgid "No bookings found"
+msgstr "დაჯავშნები ვერ მოიძებნა"
+
+msgid "Filter bookings"
+msgstr "დაჯავშნების ფილტრაცია"
+
+msgid "All statuses"
+msgstr "ყველა სტატუსი"
+
+msgid "Sort by"
+msgstr "დალაგება"
+
+msgid "Date created"
+msgstr "შექმნის თარიღი"
+
+msgid "Start date"
+msgstr "დაწყების თარიღი"
+
+msgid "Total amount"
+msgstr "სრული თანხა"
+
+msgid "Owned by"
+msgstr "მფლობელი"
+
+msgid "Invalid listing. Please try again."
+msgstr "არასწორი განცხადება. გთხოვთ სცადოთ ხელახლა."
+
+msgid "Listing not found. Please try again."
+msgstr "განცხადება ვერ მოიძებნა. გთხოვთ სცადოთ ხელახლა."
+
+msgid "Listing not found"
+msgstr "განცხადება ვერ მოიძებნა"
+
+msgid "No messages yet"
+msgstr "შეტყობინებები ჯერ არ არის"
+
+msgid "View Listing"
+msgstr "განცხადების ნახვა"
+
+msgid "deposit"
+msgstr "დეპოზიტი"
+
+msgid "included"
+msgstr "მოიცავს"
+
+msgid "Request to Rent"
+msgstr "იჯარის მოთხოვნა"
+
+msgid "Edit Listing"
+msgstr "განცხადების რედაქტირება"
+
+msgid "View Bookings"
+msgstr "დაჯავშნების ნახვა"
+
+msgid "Be the first to review this item!"
+msgstr "იყავით პირველი, ვინც შეაფასებს ამ ნივთს!"
+
+msgid "Your Rating"
+msgstr "თქვენი შეფასება"
+
+msgid "Click stars to rate"
+msgstr "დააწკაპუნეთ ვარსკვლავებზე შესაფასებლად"
+
+msgid "Share your experience"
+msgstr "გაუზიარეთ თქვენი გამოცდილება"
+
+msgid "Complete Rating & Comment"
+msgstr "შეავსეთ შეფასება და კომენტარი"
+
+msgid "Delivery Available"
+msgstr "მიტანა ხელმისაწვდომია"
+
+msgid "Free delivery!"
+msgstr "უფასო მიტანა!"
+
+msgid "Owner since"
+msgstr "მფლობელი"
+
+msgid "Condition:"
+msgstr "მდგომარეობა:"
+
+msgid "Brand:"
+msgstr "ბრენდი:"
+
+msgid "Model:"
+msgstr "მოდელი:"
+
+msgid "Year:"
+msgstr "წელი:"
+
+msgid "Delivery:"
+msgstr "მიტანა:"
+
+msgid "Min Rental:"
+msgstr "მინიმალური იჯარა:"

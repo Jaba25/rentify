@@ -3,7 +3,7 @@
 {% load i18n %}
 {% load category_trans %}
 
-{% block title %}{% trans "Browse Listings - Rentify Georgia" %}{% endblock %}
+{% block title %}{% trans "Browse Listings - Kiro" %}{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -125,6 +125,116 @@
     padding: 2px 8px;
     border-radius: 12px;
 }
+
+/* Enhanced Search Autocomplete Styles */
+.search-suggestions-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e9ecef;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 1000;
+    max-height: 400px;
+    overflow-y: auto;
+    display: none;
+}
+
+.search-suggestion-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f3f4;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.search-suggestion-item:hover,
+.search-suggestion-item.active {
+    background-color: #f8f9fa;
+}
+
+.search-suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.suggestion-placeholder {
+    width: 50px;
+    height: 50px;
+    border-radius: 6px;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+    flex-shrink: 0;
+}
+
+.suggestion-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.suggestion-title {
+    font-weight: 500;
+    color: #212529;
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.suggestion-details {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.suggestion-price {
+    font-weight: 600;
+    color: #28a745;
+}
+
+.suggestion-category {
+    color: #007bff;
+    font-size: 11px;
+    background: #e3f2fd;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+.suggestion-location {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.category-suggestion {
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.category-suggestion .fas {
+    color: #007bff;
+}
 </style>
 {% endblock %}
 
@@ -141,9 +251,8 @@ function toggleParentCategory(parentSlug, element) {
 }
 
 function selectCategory(categorySlug) {
-    // Set the category filter and submit the form
-    document.getElementById('categoryInput').value = categorySlug;
-    document.getElementById('filterForm').submit();
+    // Redirect to the category page instead of filtering
+    window.location.href = `{% url 'listings:category' 'PLACEHOLDER' %}`.replace('PLACEHOLDER', categorySlug);
 }
 
 function selectCategoryFromDropdown(categorySlug) {
@@ -192,6 +301,135 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
         });
+    }
+
+    // Enhanced Search Autocomplete for Browse Page
+    const browseSearchInput = document.getElementById('browseSearchInput');
+    const browseSuggestionsContainer = document.getElementById('browseSearchSuggestions');
+    let browseFocus = -1;
+    let browseSearchTimeout;
+
+    if (browseSearchInput && browseSuggestionsContainer) {
+        browseSearchInput.addEventListener('input', function() {
+            const query = this.value.trim();
+            
+            clearTimeout(browseSearchTimeout);
+            
+            if (query.length < 2) {
+                hideBrowseSuggestions();
+                return;
+            }
+
+            browseSearchTimeout = setTimeout(() => {
+                fetchBrowseSuggestions(query);
+            }, 300);
+        });
+
+        browseSearchInput.addEventListener('keydown', function(e) {
+            const suggestions = browseSuggestionsContainer.querySelectorAll('.search-suggestion-item');
+            
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                browseFocus++;
+                if (browseFocus >= suggestions.length) browseFocus = 0;
+                setBrowseActive(suggestions);
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                browseFocus--;
+                if (browseFocus < 0) browseFocus = suggestions.length - 1;
+                setBrowseActive(suggestions);
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                if (browseFocus > -1 && suggestions[browseFocus]) {
+                    suggestions[browseFocus].click();
+                } else {
+                    // Submit the form normally
+                    browseSearchInput.closest('form').submit();
+                }
+            } else if (e.key === 'Escape') {
+                hideBrowseSuggestions();
+            }
+        });
+
+        // Hide suggestions when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!browseSearchInput.contains(e.target) && !browseSuggestionsContainer.contains(e.target)) {
+                hideBrowseSuggestions();
+            }
+        });
+    }
+
+    function fetchBrowseSuggestions(query) {
+        fetch(`{% url 'listings:search_suggestions' %}?q=${encodeURIComponent(query)}`)
+            .then(response => response.json())
+            .then(data => {
+                displayBrowseSuggestions(data.suggestions);
+            })
+            .catch(error => {
+                console.error('Error fetching suggestions:', error);
+                hideBrowseSuggestions();
+            });
+    }
+
+    function displayBrowseSuggestions(suggestions) {
+        if (suggestions.length === 0) {
+            hideBrowseSuggestions();
+            return;
+        }
+
+        let html = '';
+        
+        suggestions.forEach((suggestion, index) => {
+            if (suggestion.type === 'listing') {
+                html += `
+                    <div class="search-suggestion-item" data-url="${suggestion.url}">
+                        ${suggestion.image ? 
+                            `<img src="${suggestion.image}" alt="${suggestion.title}" class="suggestion-image">` :
+                            `<div class="suggestion-placeholder"><i class="fas fa-image"></i></div>`
+                        }
+                        <div class="suggestion-content">
+                            <div class="suggestion-title">${suggestion.title}</div>
+                            <div class="suggestion-details">
+                                <span class="suggestion-price">₾${suggestion.price}/day</span>
+                                ${suggestion.category ? `<span class="suggestion-category">${suggestion.category}</span>` : ''}
+                                <span class="suggestion-location">
+                                    <i class="fas fa-map-marker-alt"></i> ${suggestion.location}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (suggestion.type === 'category') {
+                html += `
+                    <div class="search-suggestion-item category-suggestion" data-url="${suggestion.url}">
+                        <i class="fas fa-tag"></i>
+                        <span>${suggestion.title}</span>
+                    </div>
+                `;
+            }
+        });
+
+        browseSuggestionsContainer.innerHTML = html;
+        browseSuggestionsContainer.style.display = 'block';
+        browseFocus = -1;
+
+        // Add click handlers
+        browseSuggestionsContainer.querySelectorAll('.search-suggestion-item').forEach(item => {
+            item.addEventListener('click', function() {
+                window.location.href = this.dataset.url;
+            });
+        });
+    }
+
+    function setBrowseActive(suggestions) {
+        suggestions.forEach((item, index) => {
+            item.classList.toggle('active', index === browseFocus);
+        });
+    }
+
+    function hideBrowseSuggestions() {
+        browseSuggestionsContainer.style.display = 'none';
+        browseFocus = -1;
     }
 });
 </script>
@@ -266,8 +504,12 @@ document.addEventListener('DOMContentLoaded', function() {
                     <form method="get" class="row g-3" id="filterForm">
                         <!-- Search -->
                         <div class="col-md-6">
-                            <input type="text" class="form-control" name="search" placeholder="{% trans 'Search listings...' %}" 
-                                   value="{{ current_filters.search }}">
+                            <div class="position-relative">
+                                <input type="text" class="form-control" name="search" id="browseSearchInput" placeholder="{% trans 'Search listings...' %}" 
+                                       value="{{ current_filters.search }}" autocomplete="off">
+                                <!-- Search Suggestions Dropdown -->
+                                <div id="browseSearchSuggestions" class="search-suggestions-dropdown"></div>
+                            </div>
                         </div>
                         
                         <!-- Category Filter (Hidden - controlled by category list) -->
@@ -275,8 +517,64 @@ document.addEventListener('DOMContentLoaded', function() {
                         
                         <!-- Location Filter -->
                         <div class="col-md-3">
-                            <input type="text" class="form-control" name="location" placeholder="{% trans 'City...' %}" 
-                                   value="{{ current_filters.location }}">
+                            <select name="location" class="form-select">
+                                <option value="">{% trans "All Cities" %}</option>
+                                <option value="თბილისი" {% if current_filters.location == 'თბილისი' %}selected{% endif %}>თბილისი</option>
+                                <option value="ბათუმი" {% if current_filters.location == 'ბათუმი' %}selected{% endif %}>ბათუმი</option>
+                                <option value="რუსთავი" {% if current_filters.location == 'რუსთავი' %}selected{% endif %}>რუსთავი</option>
+                                <option value="ქუთაისი" {% if current_filters.location == 'ქუთაისი' %}selected{% endif %}>ქუთაისი</option>
+                                <option value="გორი" {% if current_filters.location == 'გორი' %}selected{% endif %}>გორი</option>
+                                <option value="ფოთი" {% if current_filters.location == 'ფოთი' %}selected{% endif %}>ფოთი</option>
+                                <option value="ზუგდიდი" {% if current_filters.location == 'ზუგდიდი' %}selected{% endif %}>ზუგდიდი</option>
+                                <option value="მარნეული" {% if current_filters.location == 'მარნეული' %}selected{% endif %}>მარნეული</option>
+                                <option value="ხაშური" {% if current_filters.location == 'ხაშური' %}selected{% endif %}>ხაშური</option>
+                                <option value="სამტრედია" {% if current_filters.location == 'სამტრედია' %}selected{% endif %}>სამტრედია</option>
+                                <option value="ზესტაფონი" {% if current_filters.location == 'ზესტაფონი' %}selected{% endif %}>ზესტაფონი</option>
+                                <option value="თელავი" {% if current_filters.location == 'თელავი' %}selected{% endif %}>თელავი</option>
+                                <option value="ქობულეთი" {% if current_filters.location == 'ქობულეთი' %}selected{% endif %}>ქობულეთი</option>
+                                <option value="ახალციხე" {% if current_filters.location == 'ახალციხე' %}selected{% endif %}>ახალციხე</option>
+                                <option value="სენაკი" {% if current_filters.location == 'სენაკი' %}selected{% endif %}>სენაკი</option>
+                                <option value="ოზურგეთი" {% if current_filters.location == 'ოზურგეთი' %}selected{% endif %}>ოზურგეთი</option>
+                                <option value="კასპი" {% if current_filters.location == 'კასპი' %}selected{% endif %}>კასპი</option>
+                                <option value="ჭიათურა" {% if current_filters.location == 'ჭიათურა' %}selected{% endif %}>ჭიათურა</option>
+                                <option value="გარდაბანი" {% if current_filters.location == 'გარდაბანი' %}selected{% endif %}>გარდაბანი</option>
+                                <option value="ბორჯომი" {% if current_filters.location == 'ბორჯომი' %}selected{% endif %}>ბორჯომი</option>
+                                <option value="საგარეჯო" {% if current_filters.location == 'საგარეჯო' %}selected{% endif %}>საგარეჯო</option>
+                                <option value="ყვარელი" {% if current_filters.location == 'ყვარელი' %}selected{% endif %}>ყვარელი</option>
+                                <option value="ბოლნისი" {% if current_filters.location == 'ბოლნისი' %}selected{% endif %}>ბოლნისი</option>
+                                <option value="ტყიბული" {% if current_filters.location == 'ტყიბული' %}selected{% endif %}>ტყიბული</option>
+                                <option value="ხონი" {% if current_filters.location == 'ხონი' %}selected{% endif %}>ხონი</option>
+                                <option value="წყალტუბო" {% if current_filters.location == 'წყალტუბო' %}selected{% endif %}>წყალტუბო</option>
+                                <option value="ახალქალაქი" {% if current_filters.location == 'ახალქალაქი' %}selected{% endif %}>ახალქალაქი</option>
+                                <option value="მცხეთა" {% if current_filters.location == 'მცხეთა' %}selected{% endif %}>მცხეთა</option>
+                                <option value="გურჯაანი" {% if current_filters.location == 'გურჯაანი' %}selected{% endif %}>გურჯაანი</option>
+                                <option value="დუშეთი" {% if current_filters.location == 'დუშეთი' %}selected{% endif %}>დუშეთი</option>
+                                <option value="ქარელი" {% if current_filters.location == 'ქარელი' %}selected{% endif %}>ქარელი</option>
+                                <option value="ლანჩხუთი" {% if current_filters.location == 'ლანჩხუთი' %}selected{% endif %}>ლანჩხუთი</option>
+                                <option value="ახმეტა" {% if current_filters.location == 'ახმეტა' %}selected{% endif %}>ახმეტა</option>
+                                <option value="ლაგოდეხი" {% if current_filters.location == 'ლაგოდეხი' %}selected{% endif %}>ლაგოდეხი</option>
+                                <option value="საჩხერე" {% if current_filters.location == 'საჩხერე' %}selected{% endif %}>საჩხერე</option>
+                                <option value="დედოფლისწყარო" {% if current_filters.location == 'დედოფლისწყარო' %}selected{% endif %}>დედოფლისწყარო</option>
+                                <option value="ვალე" {% if current_filters.location == 'ვალე' %}selected{% endif %}>ვალე</option>
+                                <option value="თერჯოლა" {% if current_filters.location == 'თერჯოლა' %}selected{% endif %}>თერჯოლა</option>
+                                <option value="წნორი" {% if current_filters.location == 'წნორი' %}selected{% endif %}>წნორი</option>
+                                <option value="თეთრიწყარო" {% if current_filters.location == 'თეთრიწყარო' %}selected{% endif %}>თეთრიწყარო</option>
+                                <option value="აბაშა" {% if current_filters.location == 'აბაშა' %}selected{% endif %}>აბაშა</option>
+                                <option value="მარტვილი" {% if current_filters.location == 'მარტვილი' %}selected{% endif %}>მარტვილი</option>
+                                <option value="ნინოწმინდა" {% if current_filters.location == 'ნინოწმინდა' %}selected{% endif %}>ნინოწმინდა</option>
+                                <option value="წალკა" {% if current_filters.location == 'წალკა' %}selected{% endif %}>წალკა</option>
+                                <option value="ვანი" {% if current_filters.location == 'ვანი' %}selected{% endif %}>ვანი</option>
+                                <option value="ხობი" {% if current_filters.location == 'ხობი' %}selected{% endif %}>ხობი</option>
+                                <option value="დმანისი" {% if current_filters.location == 'დმანისი' %}selected{% endif %}>დმანისი</option>
+                                <option value="წალენჯიხა" {% if current_filters.location == 'წალენჯიხა' %}selected{% endif %}>წალენჯიხა</option>
+                                <option value="ბაღდათი" {% if current_filters.location == 'ბაღდათი' %}selected{% endif %}>ბაღდათი</option>
+                                <option value="ონი" {% if current_filters.location == 'ონი' %}selected{% endif %}>ონი</option>
+                                <option value="ჩხოროწყუ" {% if current_filters.location == 'ჩხოროწყუ' %}selected{% endif %}>ჩხოროწყუ</option>
+                                <option value="ამბროლაური" {% if current_filters.location == 'ამბროლაური' %}selected{% endif %}>ამბროლაური</option>
+                                <option value="სიღნაღი" {% if current_filters.location == 'სიღნაღი' %}selected{% endif %}>სიღნაღი</option>
+                                <option value="ჯვარი" {% if current_filters.location == 'ჯვარი' %}selected{% endif %}>ჯვარი</option>
+                                <option value="ცაგერი" {% if current_filters.location == 'ცაგერი' %}selected{% endif %}>ცაგერი</option>
+                            </select>
                         </div>
                         
                         <!-- Search Button -->
@@ -381,10 +679,23 @@ document.addEventListener('DOMContentLoaded', function() {
                             <p class="card-text flex-grow-1">{{ listing.description|truncatechars:80 }}</p>
                             
                             <div class="d-flex justify-content-between align-items-center mt-auto">
-                                <div class="small text-muted">
+                                <div class="small">
                                     {% if listing.average_rating > 0 %}
-                                        <i class="bi bi-star-fill text-warning"></i>
-                                        {{ listing.average_rating }} ({{ listing.total_reviews }})
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-1">
+                                                {% for i in "12345" %}
+                                                    {% if forloop.counter <= listing.average_rating %}
+                                                        <i class="bi bi-star-fill text-warning" style="font-size: 0.8rem;"></i>
+                                                    {% elif forloop.counter <= listing.average_rating|floatformat:0|add:"1" and listing.average_rating|floatformat:1|slice:"-1" != "0" %}
+                                                        <i class="bi bi-star-half text-warning" style="font-size: 0.8rem;"></i>
+                                                    {% else %}
+                                                        <i class="bi bi-star text-muted" style="font-size: 0.8rem;"></i>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                            <span class="text-dark fw-semibold">{{ listing.average_rating }}</span>
+                                            <span class="text-muted ms-1">({{ listing.total_reviews }})</span>
+                                        </div>
                                     {% else %}
                                         <span class="text-muted">{% trans "No reviews yet" %}</span>
                                     {% endif %}

@@ -1,35 +1,59 @@
 from django import forms
 from crispy_forms.helper import FormHelper
-from crispy_forms.layout import Layout, Field, Submit, Row, Column
-from .models import ContactMessage
+from crispy_forms.layout import Layout, Field, Submit
+from .models import FAQ, ContactMessage
 
 
 class ContactForm(forms.ModelForm):
+    CATEGORY_CHOICES = [
+        ('general', 'General Inquiry'),
+        ('support', 'Technical Support'),
+        ('billing', 'Billing Question'),
+        ('partnership', 'Partnership Inquiry'),
+        ('feedback', 'Feedback'),
+        ('other', 'Other'),
+    ]
+    
+    category = forms.ChoiceField(choices=CATEGORY_CHOICES, widget=forms.Select(attrs={'class': 'form-select'}))
+    
     class Meta:
         model = ContactMessage
         fields = ['name', 'email', 'category', 'subject', 'message']
         widgets = {
-            'message': forms.Textarea(attrs={'rows': 5}),
+            'name': forms.TextInput(attrs={'class': 'form-control'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control'}),
+            'subject': forms.TextInput(attrs={'class': 'form-control'}),
+            'message': forms.Textarea(attrs={'class': 'form-control', 'rows': 6}),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.helper = FormHelper()
         self.helper.layout = Layout(
-            Row(
-                Column('name', css_class='form-group col-md-6 mb-3'),
-                Column('email', css_class='form-group col-md-6 mb-3'),
-                css_class='form-row'
-            ),
-            Row(
-                Column('category', css_class='form-group col-md-6 mb-3'),
-                Column('subject', css_class='form-group col-md-6 mb-3'),
-                css_class='form-row'
-            ),
-            Field('message', css_class='form-group mb-3'),
+            Field('name'),
+            Field('email'),
+            Field('category'),
+            Field('subject'),
+            Field('message'),
             Submit('submit', 'Send Message', css_class='btn btn-primary')
         )
-        
-        # Add form control classes
-        for field in self.fields:
-            self.fields[field].widget.attrs['class'] = 'form-control' 
+
+
+class ContactOwnerForm(forms.Form):
+    message = forms.CharField(
+        widget=forms.Textarea(attrs={
+            'rows': 6,
+            'class': 'form-control',
+            'placeholder': 'Hi! I\'m interested in renting your item. Could you please provide more details about...'
+        }),
+        label='Your Message',
+        required=True
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.helper = FormHelper()
+        self.helper.layout = Layout(
+            Field('message'),
+            Submit('submit', 'Send Message', css_class='btn btn-primary')
+        ) 

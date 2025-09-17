@@ -19,6 +19,7 @@ urlpatterns = [
     path('my-bookings/', views.MyBookingsView.as_view(), name='my_bookings'),
     path('my-rentals/', views.MyRentalsView.as_view(), name='my_rentals'),
     path('earnings/', views.EarningsView.as_view(), name='earnings'),
+    path('notifications/', views.NotificationListView.as_view(), name='notifications'),
     
     # Verification
     path('verification/', views.VerificationView.as_view(), name='verification'),

@@ -1,0 +1,274 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Account Verification - Kiro{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- Page Header -->
+            <div class="text-center mb-4">
+                <h2><i class="bi bi-shield-check text-primary me-2"></i>Account Verification</h2>
+                <p class="text-muted">Verify your account to build trust with other users and unlock additional features.</p>
+            </div>
+
+            <!-- Verification Status -->
+            {% if user.userprofile.is_verified %}
+                <div class="alert alert-success text-center mb-4">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    <strong>Your account is verified!</strong> You have full access to all platform features.
+                </div>
+            {% else %}
+                <div class="alert alert-info text-center mb-4">
+                    <i class="bi bi-info-circle me-2"></i>
+                    <strong>Account not verified.</strong> Complete verification to gain user trust and access all features.
+                </div>
+            {% endif %}
+
+            <!-- Benefits of Verification -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-star me-2"></i>Benefits of Verification</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Verified badge on your profile</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Higher trust from other users</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Priority in search results</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Access to premium features</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Reduced security restrictions</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Enhanced account security</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Verification Form -->
+            {% if not user.userprofile.is_verified %}
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-upload me-2"></i>Submit Verification Request</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            
+                            <!-- Verification Type -->
+                            <div class="mb-3">
+                                <label for="{{ form.verification_type.id_for_label }}" class="form-label">Verification Type</label>
+                                {{ form.verification_type }}
+                                <div class="form-text">Choose the type of document you want to upload for verification.</div>
+                            </div>
+
+                            <!-- Document Upload -->
+                            <div class="mb-3">
+                                <label for="{{ form.document_image.id_for_label }}" class="form-label">Document Image</label>
+                                {{ form.document_image }}
+                                {% if form.document_image.help_text %}
+                                    <div class="form-text">{{ form.document_image.help_text }}</div>
+                                {% endif %}
+                                {% if form.document_image.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.document_image.errors.0 }}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Requirements -->
+                            <div class="alert alert-warning">
+                                <h6><i class="bi bi-exclamation-triangle me-2"></i>Document Requirements:</h6>
+                                <ul class="mb-0">
+                                    <li>Image must be clear and high quality</li>
+                                    <li>All text and details must be visible</li>
+                                    <li>Document must be valid and not expired</li>
+                                    <li>Accepted formats: JPG, PNG, PDF (max 5MB)</li>
+                                </ul>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-send me-2"></i>Submit Verification Request
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Previous Verification Requests -->
+            {% if verifications %}
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Verification History</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for verification in verifications %}
+                            <div class="d-flex justify-content-between align-items-center p-3 border rounded mb-3">
+                                <div>
+                                    <h6 class="mb-1">{{ verification.get_verification_type_display }}</h6>
+                                    <small class="text-muted">Submitted: {{ verification.submitted_at|date:"M d, Y H:i" }}</small>
+                                    {% if verification.reviewed_at %}
+                                        <br><small class="text-muted">Reviewed: {{ verification.reviewed_at|date:"M d, Y H:i" }}</small>
+                                    {% endif %}
+                                    {% if verification.notes %}
+                                        <br><small class="text-muted">Notes: {{ verification.notes }}</small>
+                                    {% endif %}
+                                </div>
+                                <div>
+                                    {% if verification.status == 'pending' %}
+                                        <span class="badge bg-warning">
+                                            <i class="bi bi-clock me-1"></i>Pending Review
+                                        </span>
+                                    {% elif verification.status == 'approved' %}
+                                        <span class="badge bg-success">
+                                            <i class="bi bi-check-circle me-1"></i>Approved
+                                        </span>
+                                    {% elif verification.status == 'rejected' %}
+                                        <span class="badge bg-danger">
+                                            <i class="bi bi-x-circle me-1"></i>Rejected
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Help Section -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-question-circle me-2"></i>Need Help?</h5>
+                </div>
+                <div class="card-body">
+                    <p>If you have questions about the verification process or need assistance, please contact our support team.</p>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <a href="{% url 'core:contact' %}" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-envelope me-2"></i>Contact Support
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <a href="{% url 'core:help' %}" class="btn btn-outline-secondary w-100">
+                                <i class="bi bi-book me-2"></i>Help Center
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.badge {
+    font-size: 0.9rem;
+}
+
+.alert {
+    border-radius: 10px;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+
+.card-header {
+    background: rgba(13, 110, 253, 0.1);
+    border-bottom: 1px solid rgba(13, 110, 253, 0.2);
+    border-radius: 10px 10px 0 0 !important;
+}
+
+.btn-lg {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+}
+
+.list-unstyled li {
+    padding: 2px 0;
+}
+
+.border {
+    border-color: rgba(0,0,0,0.1) !important;
+}
+
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    padding: 10px 15px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // File upload preview
+    const fileInput = document.querySelector('input[type="file"]');
+    if (fileInput) {
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const fileSize = (file.size / 1024 / 1024).toFixed(2);
+                if (fileSize > 5) {
+                    alert('File size must be less than 5MB');
+                    e.target.value = '';
+                    return;
+                }
+                
+                // Show file name
+                const fileName = file.name;
+                const fileInfo = document.createElement('small');
+                fileInfo.className = 'text-success d-block mt-1';
+                fileInfo.innerHTML = `<i class="bi bi-check-circle me-1"></i>Selected: ${fileName} (${fileSize}MB)`;
+                
+                // Remove any existing file info
+                const existingInfo = e.target.parentNode.querySelector('.text-success');
+                if (existingInfo) {
+                    existingInfo.remove();
+                }
+                
+                e.target.parentNode.appendChild(fileInfo);
+            }
+        });
+    }
+    
+    // Form submission confirmation
+    const form = document.querySelector('form[method="post"]');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const fileInput = form.querySelector('input[type="file"]');
+            if (fileInput && !fileInput.files.length) {
+                e.preventDefault();
+                alert('Please select a document to upload.');
+                return false;
+            }
+            
+            const submitBtn = form.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Submitting...';
+                submitBtn.disabled = true;
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

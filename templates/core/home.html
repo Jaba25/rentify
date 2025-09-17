@@ -1,215 +1,529 @@
-{% extends 'base.html' %}
-{% load static %}
+{% extends "base.html" %}
 {% load i18n %}
+{% load static %}
 {% load category_trans %}
 
-{% block title %}{% trans "Rentify Georgia - Need it once? Rent it instead." %}{% endblock %}
+{% block title %}{% trans "Kiro - Rent Everything You Need" %}{% endblock %}
 
 {% block content %}
+<style>
+/* TEMPORARY INLINE CSS TO REMOVE BLUE CIRCLES */
+.hero-card-image {
+    background: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+.hero-card-icon {
+    filter: none !important;
+}
+</style>
 <!-- Hero Section -->
 <section class="hero-section">
     <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-8 mx-auto text-center">
-                <h1 class="hero-title">{% trans "Need it once? Rent it instead." %}</h1>
-                <p class="hero-subtitle">
-                    {% trans "Discover thousands of items available for rent in Georgia. From tools to electronics, find what you need without buying." %}
-                </p>
-                
-                <!-- Search Bar -->
-                <div class="search-container row g-2 mx-auto" style="max-width: 600px;">
-                    <form class="d-flex" method="GET" action="{% url 'listings:browse' %}">
-                        <div class="col-md-4">
-                            <select name="category" class="form-select search-input">
-                                <option value="">{% trans "All Categories" %}</option>
-                                {% for category in categories %}
-                                    <option value="{{ category.slug }}">{{ category.name|translate_category }}</option>
-                                {% endfor %}
-                            </select>
+        <div class="row align-items-center min-vh-75">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <span class="hero-badge">
+                        <i class="fas fa-crown me-2"></i>{% trans "Georgia's #1 Rental Platform" %}
+                    </span>
+                    <h1 class="hero-title">
+                        {% trans "Rent Everything You Need" %}
+                        <span class="hero-title-highlight">{% trans "Anytime, Anywhere" %}</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        <i class="fas fa-check-circle me-2 text-success"></i>{% trans "From power tools to cameras, find and rent items from trusted locals." %}<br>
+                        <i class="fas fa-leaf me-2 text-success"></i>{% trans "Save money, space, and help the environment." %}
+                    </p>
+                    
+                    <!-- Search Bar -->
+                    <div class="hero-search">
+                        <form method="get" action="{% url 'listings:browse' %}" class="search-form">
+                            <div class="search-container">
+                                <div class="search-input-group position-relative">
+                                    <i class="fas fa-search search-icon"></i>
+                                    <input type="text" name="q" class="search-input" id="searchInput" placeholder="{% trans 'What do you need to rent?' %}" autocomplete="off" />
+                                    <!-- Search Suggestions Dropdown -->
+                                    <div id="searchSuggestions" class="search-suggestions-dropdown"></div>
+                                </div>
+                                <select name="location" class="location-select">
+                                    <option value="">
+                                        <i class="fas fa-map-marker-alt"></i> {% trans "All Cities" %}
+                                    </option>
+                                    <option value="თბილისი">📍 თბილისი</option>
+                                    <option value="ბათუმი">🏖️ ბათუმი</option>
+                                    <option value="რუსთავი">🏭 რუსთავი</option>
+                                    <option value="ქუთაისი">🏛️ ქუთაისი</option>
+                                    <option value="გორი">🏰 გორი</option>
+                                    <option value="ფოთი">⚓ ფოთი</option>
+                                    <option value="ზუგდიდი">🌿 ზუგდიდი</option>
+                                    <option value="მარნეული">🌾 მარნეული</option>
+                                    <option value="ხაშური">🚂 ხაშური</option>
+                                    <option value="სამტრედია">🏘️ სამტრედია</option>
+                                    <option value="ზესტაფონი">⛰️ ზესტაფონი</option>
+                                    <option value="თელავი">🍇 თელავი</option>
+                                    <option value="ქობულეთი">🏖️ ქობულეთი</option>
+                                    <option value="ახალციხე">🏔️ ახალციხე</option>
+                                    <option value="სენაკი">🌱 სენაკი</option>
+                                    <option value="ოზურგეთი">🌲 ოზურგეთი</option>
+                                    <option value="კასპი">🏞️ კასპი</option>
+                                    <option value="ჭიათურა">⛏️ ჭიათურა</option>
+                                    <option value="გარდაბანი">🏘️ გარდაბანი</option>
+                                    <option value="ბორჯომი">💧 ბორჯომი</option>
+                                    <option value="საგარეჯო">🍷 საგარეჯო</option>
+                                    <option value="ყვარელი">🍇 ყვარელი</option>
+                                    <option value="ბოლნისი">🏛️ ბოლნისი</option>
+                                    <option value="ტყიბული">🌲 ტყიბული</option>
+                                    <option value="ხონი">🌿 ხონი</option>
+                                    <option value="წყალტუბო">♨️ წყალტუბო</option>
+                                    <option value="ახალქალაქი">🏔️ ახალქალაქი</option>
+                                    <option value="მცხეთა">⛪ მცხეთა</option>
+                                    <option value="გურჯაანი">🍇 გურჯაანი</option>
+                                    <option value="დუშეთი">⛰️ დუშეთი</option>
+                                    <option value="ქარელი">🏞️ ქარელი</option>
+                                    <option value="ლანჩხუთი">🌿 ლანჩხუთი</option>
+                                    <option value="ახმეტა">🌲 ახმეტა</option>
+                                    <option value="ლაგოდეხი">🌳 ლაგოდეხი</option>
+                                    <option value="საჩხერე">🏞️ საჩხერე</option>
+                                    <option value="დედოფლისწყარო">🌾 დედოფლისწყარო</option>
+                                    <option value="ვალე">🏔️ ვალე</option>
+                                    <option value="თერჯოლა">🌿 თერჯოლა</option>
+                                    <option value="წნორი">🏞️ წნორი</option>
+                                    <option value="თეთრიწყარო">💧 თეთრიწყარო</option>
+                                    <option value="აბაშა">🌱 აბაშა</option>
+                                    <option value="მარტვილი">💧 მარტვილი</option>
+                                    <option value="ნინოწმინდა">🏔️ ნინოწმინდა</option>
+                                    <option value="წალკა">🏞️ წალკა</option>
+                                    <option value="ვანი">🏛️ ვანი</option>
+                                    <option value="ხობი">🌿 ხობი</option>
+                                    <option value="დმანისი">🏛️ დმანისი</option>
+                                    <option value="წალენჯიხა">🌲 წალენჯიხა</option>
+                                    <option value="ბაღდათი">🌿 ბაღდათი</option>
+                                    <option value="ონი">⛰️ ონი</option>
+                                    <option value="ჩხოროწყუ">🌊 ჩხოროწყუ</option>
+                                    <option value="ამბროლაური">🍇 ამბროლაური</option>
+                                    <option value="სიღნაღი">🍷 სიღნაღი</option>
+                                    <option value="ჯვარი">⛪ ჯვარი</option>
+                                    <option value="ცაგერი">🏔️ ცაგერი</option>
+                                </select>
+                                <button type="submit" class="search-btn">
+                                    <i class="fas fa-search me-2"></i>{% trans "Search" %}
+                                    <i class="fas fa-arrow-right ms-1"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Quick Stats -->
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-box-open stat-icon"></i>
+                            <span class="stat-number">5,000+</span>
+                            <span class="stat-label">{% trans "Items Available" %}</span>
                         </div>
-                        <div class="col-md-4">
-                            <input type="text" name="location" class="form-control search-input" placeholder="{% trans 'City or Location' %}">
+                        <div class="stat-item">
+                            <i class="fas fa-users stat-icon"></i>
+                            <span class="stat-number">2,500+</span>
+                            <span class="stat-label">{% trans "Happy Users" %}</span>
                         </div>
-                        <div class="col-md-4">
-                            <button type="submit" class="btn btn-warning search-btn w-100">
-                                <i class="bi bi-search me-2"></i>{% trans "Search" %}
-                            </button>
+                        <div class="stat-item">
+                            <i class="fas fa-map-marked-alt stat-icon"></i>
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">{% trans "Cities" %}</span>
                         </div>
-                    </form>
+                    </div>
                 </div>
-                
-                <!-- CTA Buttons -->
-                <div class="mt-4">
-                    <a href="{% url 'listings:create' %}" class="btn btn-outline-light btn-lg me-3">
-                        <i class="bi bi-plus-circle me-2"></i>{% trans "List Your Item" %}
-                    </a>
-                    <a href="{% url 'listings:browse' %}" class="btn btn-light btn-lg">
-                        <i class="bi bi-search me-2"></i>{% trans "Start Renting" %}
-                    </a>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image">
+                    <div class="hero-card floating">
+                        <div class="hero-card-image">
+                            <img src="{% static 'images/hero/power tools.png' %}" alt="{% trans 'Power Tools' %}" class="hero-card-icon">
+                        </div>
+                        <h4>{% trans "Power Tools" %}</h4>
+                        <p>₾15/{% trans "day" %}</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.9</span>
+                        </div>
+                    </div>
+                    <div class="hero-card floating-delayed">
+                        <div class="hero-card-image">
+                            <img src="{% static 'images/hero/camera.png' %}" alt="{% trans 'Camera' %}" class="hero-card-icon">
+                        </div>
+                        <h4>{% trans "Camera" %}</h4>
+                        <p>₾25/{% trans "day" %}</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.8</span>
+                        </div>
+                    </div>
+                    <div class="hero-card floating-delayed-2">
+                        <div class="hero-card-image">
+                            <img src="{% static 'images/hero/bicycle.png' %}" alt="{% trans 'Bicycle' %}" class="hero-card-icon">
+                        </div>
+                        <h4>{% trans "Bicycle" %}</h4>
+                        <p>₾10/{% trans "day" %}</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>4.7</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Decorative elements -->
+                    <div class="hero-decoration">
+                        <div class="floating-icon floating-icon-1">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="floating-icon floating-icon-2">
+                            <i class="fas fa-shield-check"></i>
+                        </div>
+                        <div class="floating-icon floating-icon-3">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Statistics Section -->
-<section class="stats-section">
+<!-- Popular Categories -->
+<section class="categories-section py-5">
     <div class="container">
-        <div class="row text-center">
-            <div class="col-md-3 col-6 mb-4">
-                <div class="stat-number">{{ stats.total_items }}+</div>
-                <div class="stat-label">{% trans "Items Available" %}</div>
-            </div>
-            <div class="col-md-3 col-6 mb-4">
-                <div class="stat-number">{{ stats.happy_users }}+</div>
-                <div class="stat-label">{% trans "Happy Users" %}</div>
-            </div>
-            <div class="col-md-3 col-6 mb-4">
-                <div class="stat-number">{{ stats.cities }}+</div>
-                <div class="stat-label">{% trans "Cities Covered" %}</div>
-            </div>
-            <div class="col-md-3 col-6 mb-4">
-                <div class="stat-number">{{ stats.avg_rating }}/5</div>
-                <div class="stat-label">{% trans "Average Rating" %}</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Featured Categories -->
-<section class="py-5">
-    <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="text-gradient">{% trans "Browse Popular Categories" %}</h2>
-            <p class="text-muted">{% trans "Find exactly what you're looking for" %}</p>
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">
+                <i class="fas fa-th-large me-3"></i>{% trans "Browse Popular Categories" %}
+            </h2>
+            <p class="section-subtitle">{% trans "Find exactly what you're looking for" %}</p>
         </div>
         
-        <div class="row">
+        <style>
+        /* FORCE SAME SIZE CATEGORY CARDS - INLINE CSS OVERRIDE */
+        .category-card,
+        .categories-section .category-card,
+        .col-6 .category-card,
+        .col-md-4 .category-card,
+        .col-lg-3 .category-card {
+            height: 350px !important;
+            min-height: 350px !important;
+            max-height: 350px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            box-sizing: border-box !important;
+            overflow: visible !important;
+            padding: 20px 15px !important;
+        }
+        
+        /* Ensure text content displays smoothly */
+        .category-card .category-title {
+            font-size: 1.1rem !important;
+            line-height: 1.3 !important;
+            margin: 10px 0 8px 0 !important;
+            text-align: center !important;
+            overflow: visible !important;
+            white-space: normal !important;
+            word-wrap: break-word !important;
+        }
+        
+        .category-card .category-description {
+            font-size: 0.85rem !important;
+            line-height: 1.4 !important;
+            margin: 0 0 10px 0 !important;
+            text-align: center !important;
+            overflow: visible !important;
+            white-space: normal !important;
+            word-wrap: break-word !important;
+            flex-grow: 1 !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+        
+        .category-card .category-count {
+            font-size: 0.8rem !important;
+            margin: 8px 0 0 0 !important;
+            text-align: center !important;
+        }
+        
+        .category-card .category-image {
+            margin-bottom: 15px !important;
+        }
+        
+        /* Remove blue circles and backgrounds from category images */
+        .category-card .category-image img {
+            background: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            border: none !important;
+            width: 100% !important;
+            height: auto !important;
+            max-width: 120px !important;
+            max-height: 120px !important;
+            object-fit: contain !important;
+        }
+        
+        .category-icon-fallback {
+            background: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            border: none !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 120px !important;
+            height: 120px !important;
+        }
+        
+        .category-icon-fallback i {
+            font-size: 3rem !important;
+            color: #007bff !important;
+        }
+        
+        @media (max-width: 991px) {
+            .category-card,
+            .categories-section .category-card,
+            .col-6 .category-card,
+            .col-md-4 .category-card,
+            .col-lg-3 .category-card {
+                height: 350px !important;
+                min-height: 350px !important;
+                max-height: 350px !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                box-sizing: border-box !important;
+                overflow: visible !important;
+                padding: 20px 15px !important;
+            }
+        }
+        @media (max-width: 575px) {
+            .category-card,
+            .categories-section .category-card,
+            .col-6 .category-card,
+            .col-md-4 .category-card,
+            .col-lg-3 .category-card {
+                height: 350px !important;
+                min-height: 350px !important;
+                max-height: 350px !important;
+                padding: 18px 12px !important;
+            }
+            
+            .category-card .category-title {
+                font-size: 1rem !important;
+                margin: 8px 0 6px 0 !important;
+            }
+            
+            .category-card .category-description {
+                font-size: 0.8rem !important;
+                line-height: 1.3 !important;
+                margin: 0 0 8px 0 !important;
+            }
+        }
+                 </style>
+
+        <script>
+        // JavaScript fallback to ensure all category cards are same size
+        function fixCategoryCardSizes() {
+            const cards = document.querySelectorAll('.category-card');
+            // Apply 350px height to all screen sizes
+            const targetHeight = '350px';
+            
+            cards.forEach(card => {
+                card.style.height = targetHeight;
+                card.style.minHeight = targetHeight;
+                card.style.maxHeight = targetHeight;
+                card.style.display = 'flex';
+                card.style.flexDirection = 'column';
+                card.style.justifyContent = 'space-between';
+                card.style.alignItems = 'center';
+                card.style.boxSizing = 'border-box';
+                card.style.overflow = 'visible';
+                card.style.setProperty('height', targetHeight, 'important');
+                card.style.setProperty('min-height', targetHeight, 'important');
+                card.style.setProperty('max-height', targetHeight, 'important');
+            });
+        }
+        
+        // Run on page load and resize
+        document.addEventListener('DOMContentLoaded', fixCategoryCardSizes);
+        window.addEventListener('resize', fixCategoryCardSizes);
+        // Run again after a short delay to ensure DOM is fully loaded
+        setTimeout(fixCategoryCardSizes, 100);
+        </script>
+        
+        <div class="row g-4">
             {% for category in categories %}
-            <div class="col-lg-3 col-md-4 col-6 mb-4">
-                <a href="{% url 'listings:category' category.slug %}" class="category-card d-block h-100 shadow-soft">
-                    <div class="category-icon">
-                        <i class="bi bi-{{ category.icon }}"></i>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="category-card" onclick="window.location.href='{% url 'listings:browse' %}?category={{ category.slug }}'">
+                        <div class="category-image">
+                            {% if category.name == "Baby & Kids" %}
+                                <img src="{% static 'images/categories/baby items.png' %}" alt="{{ category.name }}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            {% elif category.name == "Vehicles & Mobility" %}
+                                <img src="{% static 'images/categories/vehicles & transportation.png' %}" alt="{{ category.name }}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            {% elif category.name == "Home & Living" %}
+                                <img src="{% static 'images/categories/home & living.png' %}" alt="{{ category.name }}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            {% elif category.name == "Electronics & Tech" %}
+                                <img src="{% static 'images/categories/electronics.png' %}" alt="{{ category.name }}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            {% elif category.name == "Events & Party Equipment" %}
+                                <img src="{% static 'images/categories/events & parties.png' %}" alt="{{ category.name }}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            {% elif category.name == "Business & Office" %}
+                                <img src="{% static 'images/categories/business & office.png' %}" alt="{{ category.name }}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            {% elif category.name == "Tools & Construction" %}
+                                <img src="{% static 'images/categories/tools-equipment.png' %}" alt="{{ category.name }}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            {% elif category.name == "Outdoor & Adventure" %}
+                                <img src="{% static 'images/categories/outdoor & adventure.png' %}" alt="{{ category.name }}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            {% else %}
+                                <div class="category-icon-fallback">
+                                    <i class="{{ category.icon }}"></i>
+                                </div>
+                            {% endif %}
+                            <div class="category-icon-fallback" style="display: none;">
+                                <i class="{{ category.icon }}"></i>
+                            </div>
+                        </div>
+                        <h5 class="category-title">{{ category.name|translate_category }}</h5>
+                        <p class="category-description">
+                            {% for child in category.get_all_children|slice:":4" %}
+                                {{ child.name|translate_category }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                            {% if category.get_all_children|length > 4 %}...{% endif %}
+                        </p>
+                        <p class="category-count">
+                            <i class="fas fa-box me-1"></i>{{ category.get_listings_count }}+ {% trans "items" %}
+                        </p>
+                        <div class="category-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
                     </div>
-                    <h5 class="mb-0">{{ category.name|translate_category }}</h5>
-                </a>
-            </div>
-            {% empty %}
-            <!-- Default categories if none exist -->
-            <div class="col-lg-3 col-md-4 col-6 mb-4">
-                <a href="{% url 'listings:browse' %}?category=electronics" class="category-card d-block h-100 shadow-soft">
-                    <div class="category-icon">
-                        <i class="bi bi-laptop"></i>
-                    </div>
-                    <h5 class="mb-0">{% trans "Electronics" %}</h5>
-                </a>
-            </div>
-            <div class="col-lg-3 col-md-4 col-6 mb-4">
-                <a href="{% url 'listings:browse' %}?category=tools" class="category-card d-block h-100 shadow-soft">
-                    <div class="category-icon">
-                        <i class="bi bi-tools"></i>
-                    </div>
-                    <h5 class="mb-0">{% trans "Tools" %}</h5>
-                </a>
-            </div>
-            <div class="col-lg-3 col-md-4 col-6 mb-4">
-                <a href="{% url 'listings:browse' %}?category=vehicles" class="category-card d-block h-100 shadow-soft">
-                    <div class="category-icon">
-                        <i class="bi bi-car-front"></i>
-                    </div>
-                    <h5 class="mb-0">{% trans "Vehicles" %}</h5>
-                </a>
-            </div>
-            <div class="col-lg-3 col-md-4 col-6 mb-4">
-                <a href="{% url 'listings:browse' %}?category=sports" class="category-card d-block h-100 shadow-soft">
-                    <div class="category-icon">
-                        <i class="bi bi-bicycle"></i>
-                    </div>
-                    <h5 class="mb-0">{% trans "Sports" %}</h5>
-                </a>
-            </div>
+                </div>
             {% endfor %}
         </div>
     </div>
 </section>
 
-<!-- How it Works -->
-<section class="py-5 bg-light">
+<!-- How It Works -->
+<section class="how-it-works-section py-5 bg-light">
     <div class="container">
-        <div class="text-center mb-5">
-            <h2>{% trans "How Rentify Works" %}</h2>
-            <p class="text-muted">{% trans "Three simple steps to start renting" %}</p>
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">
+                <i class="fas fa-cogs me-3"></i>{% trans "How Kiro Works" %}
+            </h2>
+            <p class="section-subtitle">{% trans "Renting made simple in 3 easy steps" %}</p>
         </div>
         
-        <div class="row">
-            <div class="col-md-4 text-center mb-4">
-                <div class="step-number">1</div>
-                <h4>{% trans "Search & Browse" %}</h4>
-                <p class="text-muted">{% trans "Find the perfect item for your needs. Filter by location, price, and category." %}</p>
+        <div class="row g-5">
+            <div class="col-md-4">
+                <div class="step-card text-center">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="bi bi-search"></i>
+                    </div>
+                    <h4 class="step-title">{% trans "Search & Discover" %}</h4>
+                    <p class="step-description">{% trans "Browse thousands of items available for rent in your city. Use filters to find exactly what you need." %}</p>
+                </div>
             </div>
-            <div class="col-md-4 text-center mb-4">
-                <div class="step-number">2</div>
-                <h4>{% trans "Book & Pay" %}</h4>
-                <p class="text-muted">{% trans "Select your dates, send a booking request, and pay securely through our platform." %}</p>
+            
+            <div class="col-md-4">
+                <div class="step-card text-center">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                    <h4 class="step-title">{% trans "Book & Pay Securely" %}</h4>
+                    <p class="step-description">{% trans "Select your rental dates, send a booking request, and pay securely through our protected platform." %}</p>
+                </div>
             </div>
-            <div class="col-md-4 text-center mb-4">
-                <div class="step-number">3</div>
-                <h4>{% trans "Pickup & Enjoy" %}</h4>
-                <p class="text-muted">{% trans "Coordinate pickup or delivery with the owner and enjoy your rental!" %}</p>
+            
+            <div class="col-md-4">
+                <div class="step-card text-center">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="bi bi-truck"></i>
+                    </div>
+                    <h4 class="step-title">{% trans "Pick Up & Enjoy" %}</h4>
+                    <p class="step-description">{% trans "Meet the owner, pick up your item, and enjoy! Return it clean and on time for a great review." %}</p>
+                </div>
             </div>
         </div>
         
-        <div class="text-center mt-4">
-            <a href="{% url 'core:how_it_works' %}" class="btn btn-primary">{% trans "Learn More" %}</a>
+        <div class="text-center mt-5">
+            <a href="/how-it-works/" class="btn btn-outline-primary btn-lg">
+                {% trans "Learn More" %} <i class="fas fa-arrow-right ms-2"></i>
+            </a>
         </div>
     </div>
 </section>
 
 <!-- Featured Listings -->
 {% if featured_listings %}
-<section class="py-5">
+<section class="featured-section py-5">
     <div class="container">
-        <div class="text-center mb-5">
-            <h2>{% trans "Featured Listings" %}</h2>
-            <p class="text-muted">{% trans "Popular items available for rent" %}</p>
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">{% trans "Featured Rentals" %}</h2>
+            <p class="section-subtitle">{% trans "Popular items available for rent right now" %}</p>
         </div>
         
-        <div class="row">
+        <div class="row g-4">
             {% for listing in featured_listings %}
-            <div class="col-lg-4 col-md-6 mb-4">
-                <div class="card h-100">
-                    {% if listing.images.exists %}
-                        <img src="{{ listing.images.first.image.url }}" class="card-img-top" alt="{{ listing.title }}">
-                    {% else %}
-                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
-                            <i class="bi bi-image text-muted" style="font-size: 3rem;"></i>
-                        </div>
-                    {% endif %}
-                    
-                    <div class="card-body d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-start mb-2">
-                            <span class="badge bg-primary">{{ listing.category.name|translate_category }}</span>
+            <div class="col-md-6 col-lg-4">
+                <div class="listing-card">
+                    <div class="listing-image">
+                        {% if listing.images.exists %}
+                            <img src="{{ listing.images.first.image.url }}" alt="{{ listing.title }}" />
+                        {% else %}
+                            <div class="listing-placeholder">
+                                <i class="fas fa-image"></i>
+                            </div>
+                        {% endif %}
+                        <div class="listing-badges">
+                            <span class="badge badge-featured">{% trans "Featured" %}</span>
                             {% if listing.owner.userprofile.is_verified %}
                                 <span class="badge badge-verified">
-                                    <i class="bi bi-shield-check me-1"></i>{% trans "Verified" %}
+                                    <i class="fas fa-shield-check"></i> {% trans "Verified" %}
                                 </span>
                             {% endif %}
                         </div>
+                        <div class="listing-favorite">
+                            <i class="far fa-heart"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="listing-content">
+                        <div class="listing-category">{{ listing.category.name }}</div>
+                        <h5 class="listing-title">{{ listing.title }}</h5>
+                        <p class="listing-description">{{ listing.description|truncatewords:12 }}</p>
                         
-                        <h5 class="card-title">{{ listing.title }}</h5>
-                        <p class="card-text text-muted">{{ listing.description|truncatewords:15 }}</p>
-                        
-                        <div class="mt-auto">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <span class="price">₾{{ listing.price_per_day }}</span>
-                                    <span class="price-small">/{% trans "day" %}</span>
-                                </div>
-                                <div class="text-muted">
-                                    <i class="bi bi-geo-alt me-1"></i>{{ listing.city }}
-                                </div>
+                        <div class="listing-details">
+                            <div class="listing-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                {{ listing.city }}
                             </div>
-                            <a href="{{ listing.get_absolute_url }}" class="btn btn-outline-primary w-100 mt-2">
+                            <div class="listing-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                        
+                        <div class="listing-footer">
+                            <div class="listing-price">
+                                <span class="price">₾{{ listing.price_per_day }}</span>
+                                <span class="period">/{% trans "day" %}</span>
+                            </div>
+                            <a href="{{ listing.get_absolute_url }}" class="btn btn-primary btn-sm">
                                 {% trans "View Details" %}
                             </a>
                         </div>
@@ -219,77 +533,139 @@
             {% endfor %}
         </div>
         
-        <div class="text-center mt-4">
-            <a href="{% url 'listings:browse' %}" class="btn btn-primary">{% trans "View All Listings" %}</a>
+        <div class="text-center mt-5">
+            <a href="{% url 'listings:browse' %}" class="btn btn-primary btn-lg">
+                {% trans "View All Listings" %} <i class="fas fa-arrow-right ms-2"></i>
+            </a>
         </div>
     </div>
 </section>
 {% endif %}
 
-<!-- Testimonials -->
-<section class="py-5 bg-light">
+<!-- Trust & Safety -->
+<section class="trust-section py-5 bg-light">
     <div class="container">
-        <div class="text-center mb-5">
-            <h2>{% trans "What Our Users Say" %}</h2>
-            <p class="text-muted">{% trans "Real experiences from the Rentify community" %}</p>
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">
+                <i class="fas fa-shield-check me-3"></i>{% trans "Rent with Confidence" %}
+            </h2>
+            <p class="section-subtitle">{% trans "Your safety and security are our top priorities" %}</p>
         </div>
         
-        <div class="row">
-            <div class="col-md-4 mb-4">
-                <div class="testimonial-card text-center">
-                    <div class="testimonial-rating mb-3">
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="trust-card text-center">
+                    <div class="trust-icon">
+                        <i class="bi bi-person-check"></i>
                     </div>
-                    <p class="mb-3">"{% trans "Amazing platform! I rented a camera for my wedding and saved hundreds. The owner was super helpful and the process was seamless." %}"</p>
-                    <div class="d-flex align-items-center justify-content-center">
-                        <img src="{% static 'images/user1.jpg' %}" class="profile-img me-3" alt="Nana K." onerror="this.src='https://via.placeholder.com/40x40?text=NK'">
-                        <div>
-                            <strong>Nana K.</strong><br>
-                            <small class="text-muted">{% trans "Tbilisi" %}</small>
+                    <h5 class="trust-title">{% trans "Verified Users" %}</h5>
+                    <p class="trust-description">{% trans "All users are verified with ID and phone number for your safety." %}</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="trust-card text-center">
+                    <div class="trust-icon">
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
+                    <h5 class="trust-title">{% trans "Secure Payments" %}</h5>
+                    <p class="trust-description">{% trans "All payments are processed securely through encrypted channels." %}</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="trust-card text-center">
+                    <div class="trust-icon">
+                        <i class="bi bi-umbrella"></i>
+                    </div>
+                    <h5 class="trust-title">{% trans "Damage Protection" %}</h5>
+                    <p class="trust-description">{% trans "Items are covered against damage with our protection program." %}</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="trust-card text-center">
+                    <div class="trust-icon">
+                        <i class="bi bi-headset"></i>
+                    </div>
+                    <h5 class="trust-title">{% trans "24/7 Support" %}</h5>
+                    <p class="trust-description">{% trans "Our customer support team is here to help you anytime." %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section py-5">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">{% trans "What Our Users Say" %}</h2>
+            <p class="section-subtitle">{% trans "Real experiences from the Kiro community" %}</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"{% trans 'Amazing platform! I rented a professional camera for my wedding and saved hundreds of lari. The owner was super helpful.' %}"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b742?w=50&h=50&fit=crop&crop=face" alt="Nana K." />
+                        </div>
+                        <div class="author-info">
+                            <div class="author-name">Nana K.</div>
+                            <div class="author-location">{% trans "Tbilisi" %}</div>
                         </div>
                     </div>
                 </div>
             </div>
             
-            <div class="col-md-4 mb-4">
-                <div class="testimonial-card text-center">
-                    <div class="testimonial-rating mb-3">
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
                     </div>
-                    <p class="mb-3">"{% trans "I list my tools on Rentify and make great extra income. The platform is user-friendly and the support team is excellent." %}"</p>
-                    <div class="d-flex align-items-center justify-content-center">
-                        <img src="{% static 'images/user2.jpg' %}" class="profile-img me-3" alt="Giorgi M." onerror="this.src='https://via.placeholder.com/40x40?text=GM'">
-                        <div>
-                            <strong>Giorgi M.</strong><br>
-                            <small class="text-muted">{% trans "Batumi" %}</small>
+                    <p class="testimonial-text">"{% trans 'I list my tools on Kiro and make great extra income. The platform is user-friendly and the support team is excellent.' %}"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face" alt="Giorgi M." />
+                        </div>
+                        <div class="author-info">
+                            <div class="author-name">Giorgi M.</div>
+                            <div class="author-location">{% trans "Batumi" %}</div>
                         </div>
                     </div>
                 </div>
             </div>
             
-            <div class="col-md-4 mb-4">
-                <div class="testimonial-card text-center">
-                    <div class="testimonial-rating mb-3">
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
                     </div>
-                    <p class="mb-3">"{% trans "Perfect for someone like me who moves a lot. I can rent furniture and appliances instead of buying. Highly recommend!" %}"</p>
-                    <div class="d-flex align-items-center justify-content-center">
-                        <img src="{% static 'images/user3.jpg' %}" class="profile-img me-3" alt="Ana S." onerror="this.src='https://via.placeholder.com/40x40?text=AS'">
-                        <div>
-                            <strong>Ana S.</strong><br>
-                            <small class="text-muted">{% trans "Kutaisi" %}</small>
+                    <p class="testimonial-text">"{% trans 'Perfect for someone like me who moves frequently. I can rent furniture and appliances instead of buying. Highly recommend!' %}"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face" alt="Ana S." />
+                        </div>
+                        <div class="author-info">
+                            <div class="author-name">Ana S.</div>
+                            <div class="author-location">{% trans "Kutaisi" %}</div>
                         </div>
                     </div>
                 </div>
@@ -299,18 +675,288 @@
 </section>
 
 <!-- Call to Action -->
-<section class="py-5 bg-primary text-white">
-    <div class="container text-center">
-        <h2>{% trans "Ready to Start Renting?" %}</h2>
-        <p class="lead mb-4">{% trans "Join thousands of users who are already saving money and space with Rentify." %}</p>
-        <div>
-            <a href="{% url 'users:register' %}" class="btn btn-light btn-lg me-3">
-                <i class="bi bi-person-plus me-2"></i>{% trans "Sign Up Now" %}
-            </a>
-            <a href="{% url 'listings:create' %}" class="btn btn-outline-light btn-lg">
-                <i class="bi bi-plus-circle me-2"></i>{% trans "List an Item" %}
-            </a>
+<section class="cta-section py-5">
+    <div class="container">
+        <div class="cta-content text-center">
+            <h2 class="cta-title">{% trans "Turn Your Unused Items into Income" %}</h2>
+            <p class="cta-subtitle">{% trans "Join thousands of Georgians who are earning money by renting out items they don't use every day." %}</p>
+            
+            <div class="cta-stats">
+                <div class="stat-item">
+                    <span class="stat-number">₾2,500</span>
+                    <span class="stat-label">{% trans "Average monthly earnings" %}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5 {% trans "min" %}</span>
+                    <span class="stat-label">{% trans "To list your first item" %}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">0₾</span>
+                    <span class="stat-label">{% trans "Listing fees" %}</span>
+                </div>
+            </div>
+            
+            <div class="cta-buttons">
+                {% if user.is_authenticated %}
+                    <a href="/listings/create/" class="btn btn-primary btn-lg me-3" style="text-decoration: none;">
+                        <i class="fas fa-plus-circle me-2"></i>{% trans "List Your First Item" %}
+                    </a>
+                {% else %}
+                    <a href="/auth/register/" class="btn btn-primary btn-lg me-3" style="text-decoration: none;">
+                        <i class="fas fa-user-plus me-2"></i>{% trans "Join & List Items" %}
+                    </a>
+                {% endif %}
+                <a href="/listings/" class="btn btn-outline-primary btn-lg" style="text-decoration: none;">
+                    <i class="fas fa-search me-2"></i>{% trans "Start Renting" %}
+                </a>
+            </div>
         </div>
     </div>
 </section>
+
+<!-- Enhanced Search Autocomplete Styles -->
+<style>
+.search-suggestions-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e9ecef;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 1000;
+    max-height: 400px;
+    overflow-y: auto;
+    display: none;
+}
+
+.search-suggestion-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f3f4;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.search-suggestion-item:hover,
+.search-suggestion-item.active {
+    background-color: #f8f9fa;
+}
+
+.search-suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.suggestion-placeholder {
+    width: 50px;
+    height: 50px;
+    border-radius: 6px;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+    flex-shrink: 0;
+}
+
+.suggestion-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.suggestion-title {
+    font-weight: 500;
+    color: #212529;
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.suggestion-details {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.suggestion-price {
+    font-weight: 600;
+    color: #28a745;
+}
+
+.suggestion-category {
+    color: #007bff;
+    font-size: 11px;
+    background: #e3f2fd;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+.suggestion-location {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.category-suggestion {
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.category-suggestion .fas {
+    color: #007bff;
+}
+</style>
+
+<!-- Enhanced Search Autocomplete JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchInput');
+    const suggestionsContainer = document.getElementById('searchSuggestions');
+    let currentFocus = -1;
+    let searchTimeout;
+
+    if (!searchInput || !suggestionsContainer) return;
+
+    searchInput.addEventListener('input', function() {
+        const query = this.value.trim();
+        
+        clearTimeout(searchTimeout);
+        
+        if (query.length < 2) {
+            hideSuggestions();
+            return;
+        }
+
+        searchTimeout = setTimeout(() => {
+            fetchSuggestions(query);
+        }, 300);
+    });
+
+    searchInput.addEventListener('keydown', function(e) {
+        const suggestions = suggestionsContainer.querySelectorAll('.search-suggestion-item');
+        
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            currentFocus++;
+            if (currentFocus >= suggestions.length) currentFocus = 0;
+            setActive(suggestions);
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            currentFocus--;
+            if (currentFocus < 0) currentFocus = suggestions.length - 1;
+            setActive(suggestions);
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (currentFocus > -1 && suggestions[currentFocus]) {
+                suggestions[currentFocus].click();
+            } else {
+                // Submit the form normally
+                searchInput.closest('form').submit();
+            }
+        } else if (e.key === 'Escape') {
+            hideSuggestions();
+        }
+    });
+
+    // Hide suggestions when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!searchInput.contains(e.target) && !suggestionsContainer.contains(e.target)) {
+            hideSuggestions();
+        }
+    });
+
+    function fetchSuggestions(query) {
+        fetch(`{% url 'listings:search_suggestions' %}?q=${encodeURIComponent(query)}`)
+            .then(response => response.json())
+            .then(data => {
+                displaySuggestions(data.suggestions);
+            })
+            .catch(error => {
+                console.error('Error fetching suggestions:', error);
+                hideSuggestions();
+            });
+    }
+
+    function displaySuggestions(suggestions) {
+        if (suggestions.length === 0) {
+            hideSuggestions();
+            return;
+        }
+
+        let html = '';
+        
+        suggestions.forEach((suggestion, index) => {
+            if (suggestion.type === 'listing') {
+                html += `
+                    <div class="search-suggestion-item" data-url="${suggestion.url}">
+                        ${suggestion.image ? 
+                            `<img src="${suggestion.image}" alt="${suggestion.title}" class="suggestion-image">` :
+                            `<div class="suggestion-placeholder"><i class="fas fa-image"></i></div>`
+                        }
+                        <div class="suggestion-content">
+                            <div class="suggestion-title">${suggestion.title}</div>
+                            <div class="suggestion-details">
+                                <span class="suggestion-price">₾${suggestion.price}/day</span>
+                                ${suggestion.category ? `<span class="suggestion-category">${suggestion.category}</span>` : ''}
+                                <span class="suggestion-location">
+                                    <i class="fas fa-map-marker-alt"></i> ${suggestion.location}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (suggestion.type === 'category') {
+                html += `
+                    <div class="search-suggestion-item category-suggestion" data-url="${suggestion.url}">
+                        <i class="fas fa-tag"></i>
+                        <span>${suggestion.title}</span>
+                    </div>
+                `;
+            }
+        });
+
+        suggestionsContainer.innerHTML = html;
+        suggestionsContainer.style.display = 'block';
+        currentFocus = -1;
+
+        // Add click handlers
+        suggestionsContainer.querySelectorAll('.search-suggestion-item').forEach(item => {
+            item.addEventListener('click', function() {
+                window.location.href = this.dataset.url;
+            });
+        });
+    }
+
+    function setActive(suggestions) {
+        suggestions.forEach((item, index) => {
+            item.classList.toggle('active', index === currentFocus);
+        });
+    }
+
+    function hideSuggestions() {
+        suggestionsContainer.style.display = 'none';
+        currentFocus = -1;
+    }
+});
+</script>
+
 {% endblock %} 

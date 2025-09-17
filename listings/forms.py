@@ -3,10 +3,77 @@ from .models import Listing, Review, Category
 
 
 class ListingForm(forms.ModelForm):
+    # Georgian cities choices
+    CITY_CHOICES = [
+        ('', 'Select City'),
+        ('თბილისი', 'თბილისი'),
+        ('ბათუმი', 'ბათუმი'),
+        ('რუსთავი', 'რუსთავი'),
+        ('ქუთაისი', 'ქუთაისი'),
+        ('გორი', 'გორი'),
+        ('ფოთი', 'ფოთი'),
+        ('ზუგდიდი', 'ზუგდიდი'),
+        ('მარნეული', 'მარნეული'),
+        ('ხაშური', 'ხაშური'),
+        ('სამტრედია', 'სამტრედია'),
+        ('ზესტაფონი', 'ზესტაფონი'),
+        ('თელავი', 'თელავი'),
+        ('ქობულეთი', 'ქობულეთი'),
+        ('ახალციხე', 'ახალციხე'),
+        ('სენაკი', 'სენაკი'),
+        ('ოზურგეთი', 'ოზურგეთი'),
+        ('კასპი', 'კასპი'),
+        ('ჭიათურა', 'ჭიათურა'),
+        ('გარდაბანი', 'გარდაბანი'),
+        ('ბორჯომი', 'ბორჯომი'),
+        ('საგარეჯო', 'საგარეჯო'),
+        ('ყვარელი', 'ყვარელი'),
+        ('ბოლნისი', 'ბოლნისი'),
+        ('ტყიბული', 'ტყიბული'),
+        ('ხონი', 'ხონი'),
+        ('წყალტუბო', 'წყალტუბო'),
+        ('ახალქალაქი', 'ახალქალაქი'),
+        ('მცხეთა', 'მცხეთა'),
+        ('გურჯაანი', 'გურჯაანი'),
+        ('დუშეთი', 'დუშეთი'),
+        ('ქარელი', 'ქარელი'),
+        ('ლანჩხუთი', 'ლანჩხუთი'),
+        ('ახმეტა', 'ახმეტა'),
+        ('ლაგოდეხი', 'ლაგოდეხი'),
+        ('საჩხერე', 'საჩხერე'),
+        ('დედოფლისწყარო', 'დედოფლისწყარო'),
+        ('ვალე', 'ვალე'),
+        ('თერჯოლა', 'თერჯოლა'),
+        ('წნორი', 'წნორი'),
+        ('თეთრიწყარო', 'თეთრიწყარო'),
+        ('აბაშა', 'აბაშა'),
+        ('მარტვილი', 'მარტვილი'),
+        ('ნინოწმინდა', 'ნინოწმინდა'),
+        ('წალკა', 'წალკა'),
+        ('ვანი', 'ვანი'),
+        ('ხობი', 'ხობი'),
+        ('დმანისი', 'დმანისი'),
+        ('წალენჯიხა', 'წალენჯიხა'),
+        ('ბაღდათი', 'ბაღდათი'),
+        ('ონი', 'ონი'),
+        ('ჩხოროწყუ', 'ჩხოროწყუ'),
+        ('ამბროლაური', 'ამბროლაური'),
+        ('სიღნაღი', 'სიღნაღი'),
+        ('ჯვარი', 'ჯვარი'),
+        ('ცაგერი', 'ცაგერი'),
+    ]
+    
     images = forms.ImageField(
         required=False,
         help_text='Select an image for your listing',
         widget=forms.ClearableFileInput(attrs={'class': 'form-control'})
+    )
+    
+    city = forms.ChoiceField(
+        choices=CITY_CHOICES,
+        widget=forms.Select(attrs={'class': 'form-select'}),
+        required=True,
+        help_text='Select the city where your item is located'
     )
     
     class Meta:
@@ -28,7 +95,6 @@ class ListingForm(forms.ModelForm):
             'price_per_day': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.01', 'min': '0.01', 'placeholder': '10.00'}),
             'price_per_week': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.01', 'min': '0', 'placeholder': '60.00'}),
             'security_deposit': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.01', 'min': '0', 'placeholder': '0.00'}),
-            'city': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'e.g., Tbilisi'}),
             'address': forms.Textarea(attrs={'class': 'form-control', 'rows': 2, 'placeholder': 'Approximate address or district'}),
             'delivery_option': forms.Select(attrs={'class': 'form-select'}),
             'delivery_fee': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.01', 'min': '0', 'placeholder': '0.00'}),
@@ -40,20 +106,86 @@ class ListingForm(forms.ModelForm):
 
 
 class ReviewForm(forms.ModelForm):
+    rating = forms.IntegerField(
+        min_value=1,
+        max_value=5,
+        widget=forms.HiddenInput(attrs={'id': 'rating-input'})
+    )
+    
     class Meta:
         model = Review
         fields = ['rating', 'comment']
         widgets = {
-            'rating': forms.RadioSelect(choices=[(i, i) for i in range(1, 6)]),
             'comment': forms.Textarea(attrs={
                 'class': 'form-control',
                 'rows': 4, 
-                'placeholder': 'Share your experience with this rental...'
+                'placeholder': 'Share your experience with this rental...',
+                'required': True
             }),
         }
 
 
 class ListingSearchForm(forms.Form):
+    # Use the same city choices as ListingForm
+    CITY_CHOICES = [
+        ('', 'All Cities'),
+        ('თბილისი', 'თბილისი'),
+        ('ბათუმი', 'ბათუმი'),
+        ('რუსთავი', 'რუსთავი'),
+        ('ქუთაისი', 'ქუთაისი'),
+        ('გორი', 'გორი'),
+        ('ფოთი', 'ფოთი'),
+        ('ზუგდიდი', 'ზუგდიდი'),
+        ('მარნეული', 'მარნეული'),
+        ('ხაშური', 'ხაშური'),
+        ('სამტრედია', 'სამტრედია'),
+        ('ზესტაფონი', 'ზესტაფონი'),
+        ('თელავი', 'თელავი'),
+        ('ქობულეთი', 'ქობულეთი'),
+        ('ახალციხე', 'ახალციხე'),
+        ('სენაკი', 'სენაკი'),
+        ('ოზურგეთი', 'ოზურგეთი'),
+        ('კასპი', 'კასპი'),
+        ('ჭიათურა', 'ჭიათურა'),
+        ('გარდაბანი', 'გარდაბანი'),
+        ('ბორჯომი', 'ბორჯომი'),
+        ('საგარეჯო', 'საგარეჯო'),
+        ('ყვარელი', 'ყვარელი'),
+        ('ბოლნისი', 'ბოლნისი'),
+        ('ტყიბული', 'ტყიბული'),
+        ('ხონი', 'ხონი'),
+        ('წყალტუბო', 'წყალტუბო'),
+        ('ახალქალაქი', 'ახალქალაქი'),
+        ('მცხეთა', 'მცხეთა'),
+        ('გურჯაანი', 'გურჯაანი'),
+        ('დუშეთი', 'დუშეთი'),
+        ('ქარელი', 'ქარელი'),
+        ('ლანჩხუთი', 'ლანჩხუთი'),
+        ('ახმეტა', 'ახმეტა'),
+        ('ლაგოდეხი', 'ლაგოდეხი'),
+        ('საჩხერე', 'საჩხერე'),
+        ('დედოფლისწყარო', 'დედოფლისწყარო'),
+        ('ვალე', 'ვალე'),
+        ('თერჯოლა', 'თერჯოლა'),
+        ('წნორი', 'წნორი'),
+        ('თეთრიწყარო', 'თეთრიწყარო'),
+        ('აბაშა', 'აბაშა'),
+        ('მარტვილი', 'მარტვილი'),
+        ('ნინოწმინდა', 'ნინოწმინდა'),
+        ('წალკა', 'წალკა'),
+        ('ვანი', 'ვანი'),
+        ('ხობი', 'ხობი'),
+        ('დმანისი', 'დმანისი'),
+        ('წალენჯიხა', 'წალენჯიხა'),
+        ('ბაღდათი', 'ბაღდათი'),
+        ('ონი', 'ონი'),
+        ('ჩხოროწყუ', 'ჩხოროწყუ'),
+        ('ამბროლაური', 'ამბროლაური'),
+        ('სიღნაღი', 'სიღნაღი'),
+        ('ჯვარი', 'ჯვარი'),
+        ('ცაგერი', 'ცაგერი'),
+    ]
+    
     search = forms.CharField(
         max_length=255,
         required=False,
@@ -68,13 +200,10 @@ class ListingSearchForm(forms.Form):
         empty_label="All Categories",
         widget=forms.Select(attrs={'class': 'form-select'})
     )
-    location = forms.CharField(
-        max_length=100,
+    location = forms.ChoiceField(
+        choices=CITY_CHOICES,
         required=False,
-        widget=forms.TextInput(attrs={
-            'placeholder': 'City or location',
-            'class': 'form-control'
-        })
+        widget=forms.Select(attrs={'class': 'form-select'})
     )
     min_price = forms.DecimalField(
         max_digits=8,
